@@ -321,25 +321,6 @@
         "featured": false
       },
       {
-        "id": "bunt-shrine-la-lasers",
-        "slug": "bunt-shrine-la-lasers",
-        "title": "Laser Support for BUNT at The Shrine",
-        "client": "The Shrine",
-        "location": "Los Angeles, CA",
-        "eventDate": "2024-07-19",
-        "services": [
-          "lasers"
-        ],
-        "description": "Laser package deployment for BUNT at The Shrine in Los Angeles.",
-        "longDescription": "Our team coordinated with touring departments to deploy and operate lasers safely, delivering clean aerial looks that fit the artist's pacing and scene changes.",
-        "mainImageUrl": "/logo.png",
-        "gallery": [
-          "/logo.png",
-          "/logo-icon.png"
-        ],
-        "featured": false
-      },
-      {
         "id": "noizu-phi-delt-boulder",
         "slug": "noizu-phi-delt-boulder",
         "title": "Noizu at Phi Delt",
@@ -619,6 +600,23 @@
           "artfox-1500w-professional-hazer"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/high-power-10w-rgb-laser-projector.webp",
+        "order": 2
+      },
+      {
+        "id": "lightspace-unicorn-40w-fb4",
+        "slug": "lightspace-unicorn-40w-fb4",
+        "name": "LightSpace Unicorn 40W FB4",
+        "category": "lasers",
+        "brand": "LightSpace",
+        "description": "Full-color RGB laser projector with Pangolin FB4 control for concerts, festivals and corporate events. Contact Hot Beam with your event date and venue for availability and a rental quote.",
+        "specs": [
+          "Laser power: 40 W",
+          "Laser type: Full-color RGB",
+          "Control: Pangolin FB4",
+          "Ingress protection: IP65"
+        ],
+        "frequentlyRentedTogether": [],
+        "imageUrl": "",
         "order": 2
       },
       {
