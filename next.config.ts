@@ -109,6 +109,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/work/bunt-shrine-la-lasers",
+        destination: "/work",
+        permanent: true,
+      },
+      {
         source: "/sitemap",
         destination: "/sitemap.xml",
         permanent: true,
