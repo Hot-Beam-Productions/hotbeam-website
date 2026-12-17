@@ -56,6 +56,7 @@ firebase-debug.log
 
 # Isolated private preview data
 .hotbeam/
+/posthog.json
 
 # Keep local operating notes and search reports out of the public repository.
 /docs/launch.md

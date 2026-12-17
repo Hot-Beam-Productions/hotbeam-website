@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { link, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { FieldValue, type Firestore, type Transaction } from "@google-cloud/firestore";
+import { integrationsFor } from "./lead-integrations";
 import {
   counterKeys,
   day,
@@ -137,7 +138,7 @@ export class LiveLeads {
     this.db = db;
   }
 
-  accept(data: Submission, now: Date) {
+  accept(data: Submission, now: Date, visitId?: string) {
     const db = this.db;
     const ref = db.collection(inbox).doc(data.id);
     const row = newRecord(
@@ -146,6 +147,8 @@ export class LiveLeads {
       process.env.HB_DELIVERY_MODE !== "live",
       process.env.HB_SMS_ENABLED === "true",
     );
+    const jobs = integrationsFor(visitId);
+    if (jobs) row.integrations = jobs;
     return db.runTransaction(async (tx) => {
       const saved = (await tx.get(ref)).data() as RecordData | undefined;
       if (saved) {

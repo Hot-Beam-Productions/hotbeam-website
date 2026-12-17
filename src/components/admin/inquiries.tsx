@@ -48,6 +48,8 @@ const timestamp = new Intl.DateTimeFormat("en-US", {
 
 function RecordDetail({ record }: { record: Inquiry }) {
   const alerts: [string, DeliveryStatus][] = [["Email to shared inbox", record.emailStatus]];
+  if (record.hubspotStatus) alerts.push(["HubSpot contact", record.hubspotStatus]);
+  if (record.posthogStatus) alerts.push(["PostHog inquiry", record.posthogStatus]);
   if (record.smsStatus.every((state) => state === "disabled")) {
     alerts.push(["Text alerts", "disabled"]);
   } else {
@@ -75,7 +77,7 @@ function RecordDetail({ record }: { record: Inquiry }) {
         </p>
       </section>
       <section>
-        <h3>Team alerts</h3>
+        <h3>Notifications and integrations</h3>
         <dl>
           {alerts.map(([label, state]) => (
             <Fragment key={label}>

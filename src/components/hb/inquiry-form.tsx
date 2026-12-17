@@ -62,8 +62,10 @@ export function InquiryForm({
     const form = new FormData(e.currentTarget);
     try {
       id.current ||= crypto.randomUUID();
+      const visit = attribution();
       const body = {
-        ...attribution(),
+        ...visit,
+        visitId: visit.id,
         id: id.current,
         type,
         name: form.get("name"),

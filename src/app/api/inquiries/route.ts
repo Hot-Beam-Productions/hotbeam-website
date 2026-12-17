@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       }
       return error("Please complete verification again.", 400);
     }
-    const accepted = await store().accept(submission, new Date());
+    const accepted = await store().accept(submission, new Date(), parsed.visitId);
     if (accepted && !isLocal() && process.env.HB_DELIVERY_MODE === "live") {
       after(async () => {
         try {

@@ -2,6 +2,7 @@ import { createHmac, randomUUID } from "node:crypto";
 import type { Firestore } from "@google-cloud/firestore";
 import { day, type Delivery, type RecordData } from "./leads-core";
 import { inbox } from "./leads-storage";
+import { syncIntegrations } from "./lead-integrations";
 import { inquiryMailbox as mailbox, type Submission } from "./leads-types";
 
 const minute = 60_000;
@@ -203,7 +204,7 @@ export async function dispatch(record: RecordData, now: Date, send = fetch): Pro
   );
 }
 
-export async function deliver(db: Firestore, id: string) {
+export async function deliver(db: Firestore, id: string, send = fetch) {
   if (process.env.HB_DELIVERY_MODE !== "live") return;
   const ref = db.collection(inbox).doc(id);
   const lease = randomUUID();
@@ -222,13 +223,17 @@ export async function deliver(db: Firestore, id: string) {
     return { ...data, deliveries };
   });
   if (!record) return;
-  const deliveries = await dispatch(record, now);
+  const [deliveries, integrations] = await Promise.all([
+    dispatch(record, now, send),
+    syncIntegrations(record, now, send),
+  ]);
   const nextAttempt =
-    deliveries
+    [...deliveries, ...Object.values(integrations)]
       .map((v) => v.retryAt)
       .filter(Boolean)
       .sort()[0] ?? null;
   await db.runTransaction(async (tx) => {
-    if ((await tx.get(ref)).data()?.lease === lease) tx.update(ref, { deliveries, nextAttempt });
+    if ((await tx.get(ref)).data()?.lease === lease)
+      tx.update(ref, { deliveries, nextAttempt, ...(record.integrations && { integrations }) });
   });
 }

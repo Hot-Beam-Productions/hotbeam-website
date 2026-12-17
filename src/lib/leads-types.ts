@@ -41,6 +41,8 @@ export interface Inquiry extends Submission {
   emailStatus: DeliveryStatus;
   /** One per recipient in the order Daniel, Beau, Camdan. */
   smsStatus: DeliveryStatus[];
+  hubspotStatus?: DeliveryStatus;
+  posthogStatus?: DeliveryStatus;
 }
 
 export interface ReportRow {

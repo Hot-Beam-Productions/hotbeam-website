@@ -39,6 +39,7 @@ export const visitSchema = z.object({
 });
 
 const inquirySchema = visitSchema.extend({
+  visitId: z.uuid().optional().catch(undefined),
   type: z.enum(inquiryTypes),
   name: field(120).refine(Boolean),
   email: z.string().trim().max(254).email(),
@@ -91,9 +92,9 @@ export function parseInquiry(body: unknown) {
   }
   const parsed = inquirySchema.safeParse(payload);
   if (!parsed.success) return null;
-  const { turnstileToken, ...submission } = parsed.data;
+  const { turnstileToken, visitId, ...submission } = parsed.data;
   if (submission.type !== "rental") submission.sourceItem = "";
-  return { submission, turnstileToken, action: legacy ? "contact_form" : "contact" };
+  return { submission, visitId, turnstileToken, action: legacy ? "contact_form" : "contact" };
 }
 
 export class SubmissionConflict extends Error {}
@@ -131,6 +132,10 @@ export interface RecordData extends Submission {
   submittedAt: string;
   expiresAt: string;
   deliveries: Delivery[];
+  integrations?: {
+    hubspot?: Delivery & { portalId: string };
+    posthog?: Delivery & { project: string; session: string };
+  };
   nextAttempt: string | null;
   lease?: string;
   sortKey?: string;
@@ -174,7 +179,13 @@ export function historyRecord(record: RecordData): Inquiry {
     landingPage: record.landingPage,
     campaign: record.campaign,
   };
-  return { ...entry, emailStatus: deliveries[0].status, smsStatus: deliveries.slice(1).map((v) => v.status) };
+  return {
+    ...entry,
+    emailStatus: deliveries[0].status,
+    smsStatus: deliveries.slice(1).map((v) => v.status),
+    ...(record.integrations?.hubspot && { hubspotStatus: record.integrations.hubspot.status }),
+    ...(record.integrations?.posthog && { posthogStatus: record.integrations.posthog.status }),
+  };
 }
 
 type Counts = Record<string, number>;
