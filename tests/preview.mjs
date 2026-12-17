@@ -20,6 +20,12 @@ async function go(path) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + " overflows");
 }
 async function checkImageFrames(images, fit) {
+  // A lazy photo far below a mobile viewport may never begin loading until it is approached.
+  for (const image of await images.all()) {
+    if (await image.evaluate((el) => el.loading === "lazy" && !el.complete)) {
+      await image.scrollIntoViewIfNeeded();
+    }
+  }
   const results = await images.evaluateAll((list) =>
     Promise.all(
       list.map(async (image) => {
