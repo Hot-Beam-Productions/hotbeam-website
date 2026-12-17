@@ -154,15 +154,30 @@ test("matching equipment by model and spec tolerates spaces, casing and punctuat
     inquiryRental(items, "Alpha Theta CDJ-3000x Professional DJ Multi Player")?.name,
     "AlphaTheta CDJ-3000X DJ Player",
   );
-  const laser = "lightspace-unicorn-40w-fb4";
+  const laser = "unity-elite-pro-40-fb4";
   assert.deepEqual(
-    findEquipment(items, "lasers", "40 w UNICORN fb-4").map((item) => item.slug),
+    findEquipment(items, "lasers", "40 w UNITY elite pro fb-4").map((item) => item.slug),
     [laser],
   );
-  assert.equal(findEquipment(items, "lighting", "unicorn").length, 0);
-  assert.equal(findEquipment(items, "all", "unicorn IP65").length, 1);
+  assert.equal(findEquipment(items, "lighting", "unity").length, 0);
+  assert.equal(findEquipment(items, "all", "Unity Elite 40 Pro IP65").length, 1);
   assert.equal(findEquipment(items, "all", "").length, items.length);
   assert.ok(findEquipment(items, "lasers", "fb3").some((item) => item.brand === "Pangolin"));
+});
+
+test("the Unity replaces the LightSpace without breaking old rental inquiries", () => {
+  const former = "lightspace-unicorn-40w-fb4";
+  const unity = items.find((item) => item.slug === "unity-elite-pro-40-fb4")!;
+  assert.equal(unity.brand, "Unity");
+  assert.equal(unity.name, "Unity Elite Pro 40 FB4");
+  assert.equal(unity.imageUrl, "/equipment/unity-elite-pro-40-fb4.webp");
+  assert.equal(referenceOnly(unity), false);
+  assert(retired(former));
+  assert.doesNotMatch(JSON.stringify(items), /lightspace|unicorn/i);
+  for (const value of [former, "LightSpace Unicorn 40W FB4"]) {
+    assert.equal(inquiryRental(items, value), unity);
+    assert.equal(inquiryRental([{ ...unity, hidden: true }], value), undefined);
+  }
 });
 
 test("credits never require a project photo or a made-up date", () => {

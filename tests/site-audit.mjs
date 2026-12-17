@@ -103,6 +103,16 @@ for (const url of urls) {
   }
   assert.doesNotMatch(html, /Coming up|Upcoming ·|Today ·|hb-next/);
   const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(html, /lightspace|unicorn/i, path);
+  if (["/lasers", "/rentals", "/site-map"].includes(path)) {
+    assert(html.includes('href="/rentals/unity-elite-pro-40-fb4"'), path);
+  }
+  if (path === "/rentals/unity-elite-pro-40-fb4") {
+    assert.match(title, /Unity Elite Pro 40 FB4 Laser Rental/);
+    assert.match(visible, /Unity Elite Pro 40 FB4/);
+    assert(html.includes(origin + "/equipment/unity-elite-pro-40-fb4.webp"));
+    assert(html.includes("item=unity-elite-pro-40-fb4"));
+  }
   assert.doesNotMatch(html, /\bCU Boulder\b/i, path);
   if (["/work", "/college-concerts", "/work/proppa-sae-boulder", "/site-map"].includes(path)) {
     assert.match(visible, /Proppa at the University of Colorado Boulder/, path);
@@ -233,6 +243,14 @@ for (const image of ["10w-rgb-projector-reference.webp", "led-panel-500.webp", "
   const res = await get("/equipment/" + image);
   assert.equal(res.status, 200);
   assert.match(res.headers.get("x-robots-tag") || "", /noindex/);
+}
+assert(!urls.has(origin + "/rentals/lightspace-unicorn-40w-fb4"));
+for (const prefix of ["/rentals/", "/admin/rentals/"]) {
+  const oldLaser = await get(prefix + "lightspace-unicorn-40w-fb4?utm_source=show");
+  assert.equal(oldLaser.status, 308);
+  const newLaser = new URL(oldLaser.headers.get("location"), host);
+  assert.equal(newLaser.pathname, prefix + "unity-elite-pro-40-fb4");
+  assert.equal(newLaser.searchParams.get("utm_source"), "show");
 }
 const oldTruss = await get("/rentals/1-5m-f34-aluminum-square-truss");
 assert.equal(oldTruss.status, 308);

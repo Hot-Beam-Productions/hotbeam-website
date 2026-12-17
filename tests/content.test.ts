@@ -52,7 +52,7 @@ test("each starting page, project and equipment record can round-trip through th
     assert.equal((await previewSection(nonce, ticket))?.published?.title, title);
     assert.equal(await previewSection(nonce, ""), null);
     assert.equal(await previewSection("other", ticket), null);
-    const other = all.find((p) => p.key === "rental:lightspace-unicorn-40w-fb4")!;
+    const other = all.find((p) => p.key === "rental:unity-elite-pro-40-fb4")!;
     const draft = await changeSection({
       action: "save",
       key: other.key,
@@ -150,7 +150,7 @@ test("an outage preserves published changes, excludes drafts and denies cached m
   const { publicationReader } = await import("../src/lib/content-store");
   const { seed, itemSection } = await import("../src/lib/catalogue-seed");
   t.mock.method(console, "error", () => {});
-  const laser = seed.find((s) => s.key === "rental:lightspace-unicorn-40w-fb4")!;
+  const laser = seed.find((s) => s.key === "rental:unity-elite-pro-40-fb4")!;
   const credit = seed.find((s) => s.key === "project:fort-collins-video-wall")!;
   const retired = itemSection("project:bunt-shrine-la-lasers", { title: "Retired" });
   const draft = itemSection("project:test-unpublished", null);

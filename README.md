@@ -6,7 +6,7 @@ The public website and staff admin run together in Next.js. Visitors can request
 
 1. Use Node.js 22 or 24 with npm. From this checkout, run `npm ci`.
 2. Run `npm run preview` and keep the terminal open. No credentials are needed.
-3. Open the [homepage](http://127.0.0.1:3210/), [corporate events](http://127.0.0.1:3210/corporate-events), [laser inventory](http://127.0.0.1:3210/rentals/lightspace-unicorn-40w-fb4) or [admin](http://127.0.0.1:3210/admin). Try a draft, preview it on a phone and desktop, then publish it locally.
+3. Open the [homepage](http://127.0.0.1:3210/), [corporate events](http://127.0.0.1:3210/corporate-events), [laser inventory](http://127.0.0.1:3210/rentals/unity-elite-pro-40-fb4) or [admin](http://127.0.0.1:3210/admin). Try a draft, preview it on a phone and desktop, then publish it locally.
 4. Use invented details for inquiries. The local server simulates email and text delivery, bypasses the sign-in and spam checks, and keeps drafts, uploads and inquiries in the ignored `.hotbeam/` directory. Stop the server and move that directory aside to start fresh. Keep this preview on loopback. Do not tunnel it to the internet.
 5. To check an editor without inquiry access, stop the server and run `HB_LOCAL_ROLE=editor npm run preview`. Restart without the flag to restore local history access.
 

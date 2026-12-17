@@ -39,7 +39,7 @@ const rentals = {
   equipmentOnlyNote:
     "Qualified clients can rent lasers without an operator. We verify qualifications by email after your inquiry.",
   responseNote: "Inquiries do not reserve equipment.",
-  featuredEquipment: "lightspace-unicorn-40w-fb4",
+  featuredEquipment: "unity-elite-pro-40-fb4",
   featuredLabel: "Featured rental",
   featuredLink: "Rental details",
   heading: {
@@ -86,6 +86,7 @@ export function itemSection(key: string, value: Data | null) {
 }
 
 export const retired = (slug: string) =>
+  slug === "lightspace-unicorn-40w-fb4" ||
   slug === "1-5m-f34-aluminum-square-truss" ||
   slug === "premium-led-video-wall-system-2-8mm-vx400" ||
   /(^|-)bunt(-|$)/i.test(slug);

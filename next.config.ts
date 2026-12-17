@@ -125,6 +125,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/rentals/lightspace-unicorn-40w-fb4",
+        destination: "/rentals/unity-elite-pro-40-fb4",
+        permanent: true,
+      },
+      {
+        source: "/admin/rentals/lightspace-unicorn-40w-fb4",
+        destination: "/admin/rentals/unity-elite-pro-40-fb4",
+        permanent: true,
+      },
+      {
         source: "/rentals/1-5m-f34-aluminum-square-truss",
         destination: "/rentals/2m-f34-aluminum-square-truss",
         permanent: true,

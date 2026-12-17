@@ -760,23 +760,26 @@
         "seoDescription": "Rent a 10W RGB laser projector in Colorado with ILDA and DMX512 control. Hot Beam verifies qualifications for equipment-only rentals."
       },
       {
-        "id": "lightspace-unicorn-40w-fb4",
-        "slug": "lightspace-unicorn-40w-fb4",
-        "name": "LightSpace Unicorn 40W FB4",
+        "id": "unity-elite-pro-40-fb4",
+        "slug": "unity-elite-pro-40-fb4",
+        "name": "Unity Elite Pro 40 FB4",
         "category": "lasers",
-        "brand": "LightSpace",
-        "description": "The Unicorn pairs a 40 W RGB laser with built-in Pangolin FB4 control. Its IP65 enclosure suits both indoor concert stages and outdoor festival rigs.",
+        "brand": "Unity",
+        "description": "The Unity Elite Pro 40 is a 40 W RGB laser projector for arena shows and outdoor festivals. Its built-in Pangolin FB4 lets you run cues from a lighting console or a computer.",
         "specs": [
           "Laser power: 40 W",
           "Laser type: Full-color RGB",
-          "Control: Pangolin FB4",
-          "Ingress protection: IP65"
+          "Control: Pangolin FB4 with Ethernet, Art-Net, sACN and DMX",
+          "Scan speed: 30 kpps at 8°",
+          "Scan angle: 45°",
+          "Ingress protection: IP65",
+          "Weight: 22 kg (48.5 lb)"
         ],
         "frequentlyRentedTogether": [],
-        "imageUrl": "/equipment/lightspace-unicorn-40w-fb4.webp",
+        "imageUrl": "/equipment/unity-elite-pro-40-fb4.webp",
         "order": 2,
-        "seoTitle": "LightSpace Unicorn 40W FB4 Laser Rental",
-        "seoDescription": "LightSpace Unicorn 40W RGB laser rental with Pangolin FB4 control. Available with an operator or to qualified crews after verification."
+        "seoTitle": "Unity Elite Pro 40 FB4 Laser Rental",
+        "seoDescription": "Rent a Unity Elite Pro 40 FB4 in Colorado. This IP65-rated 40 W RGB laser is available with a Hot Beam operator or to verified, qualified crews."
       },
       {
         "id": "alpha-theta-cdj-3000x-professional-dj-multi-player",

@@ -202,7 +202,7 @@ test("older forms keep product context without storing the challenge", () => {
   const old = {
     name: payload.name,
     email: payload.email,
-    sourceItem: "LightSpace Unicorn 40W FB4",
+    sourceItem: "Unity Elite Pro 40 FB4",
     message: "Two units",
     turnstileToken: "example",
   };
@@ -214,8 +214,8 @@ test("older forms keep product context without storing the challenge", () => {
   const email = mailContent(mapped.submission);
   assert.deepEqual(email.to, [inquiryMailbox]);
   assert.equal(email.reply_to, payload.email);
-  assert.match(email.subject, /LightSpace Unicorn 40W FB4/);
-  assert.match(email.text, /LightSpace Unicorn 40W FB4/);
+  assert.match(email.subject, /Unity Elite Pro 40 FB4/);
+  assert.match(email.text, /Unity Elite Pro 40 FB4/);
   assert.equal(
     parseInquiry({
       id: randomUUID(),

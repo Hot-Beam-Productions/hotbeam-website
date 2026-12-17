@@ -137,8 +137,8 @@ try {
   await page.waitForURL("**/contact?**");
   assert.equal(await page.locator('[name="eventType"]').inputValue(), "Corporate Events");
   await complete("Please send an event proposal.");
-  await go("/rentals/lightspace-unicorn-40w-fb4");
-  await page.getByRole("img", { name: "LightSpace Unicorn 40W FB4" }).evaluate((image) => image.decode());
+  await go("/rentals/unity-elite-pro-40-fb4");
+  await page.getByRole("img", { name: "Unity Elite Pro 40 FB4" }).evaluate((image) => image.decode());
   await page.locator('main a[href*="item="]').first().click();
   await page.waitForURL("**/contact?**");
   assert.match(await page.locator("main").innerText(), /verify qualifications privately/);
@@ -158,7 +158,7 @@ try {
     assert.equal(r.emailStatus, "simulated");
   }
   assert.equal(own.find((i) => i.type === "production").eventType, "Corporate Events");
-  assert.match(own.find((i) => i.type === "rental").sourceItem, /LightSpace Unicorn 40W FB4/);
+  assert.match(own.find((i) => i.type === "rental").sourceItem, /Unity Elite Pro 40 FB4/);
   await go("/admin/inquiries");
   await page
     .getByText("Preview " + runId, { exact: false })
@@ -341,7 +341,7 @@ try {
     await checkImageFrames(page.locator('main img[src*="f34-2m-reference"]'), "contain");
     await checkImageFrames(page.locator('main img[src*="led-panel-500"]'), "contain");
     await checkImageFrames(page.locator('main img[src*="novastar-vx400"]'), "contain");
-    await checkImageFrames(page.locator('aside img[src*="lightspace"]'), "contain");
+    await checkImageFrames(page.locator('aside img[src*="unity-elite-pro-40-fb4"]'), "contain");
   }
   await page.getByRole("searchbox").fill("10W");
   const reference = page.locator('main a[href="/rentals/high-power-10w-rgb-laser-projector"]');

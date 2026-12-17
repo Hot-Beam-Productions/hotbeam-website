@@ -44,6 +44,8 @@ export function rentalInquiry(item: RentalItem) {
 
 // Past quote links used names and slugs. Resolve only against visible inventory.
 const formerRentals = new Map([
+  ["lightspace-unicorn-40w-fb4", "unity-elite-pro-40-fb4"],
+  ["LightSpace Unicorn 40W FB4", "unity-elite-pro-40-fb4"],
   ["Alpha Theta CDJ-3000x Professional DJ Multi Player", "alpha-theta-cdj-3000x-professional-dj-multi-player"],
   [
     "6.5 x 9.8ft Premium LED Video Wall System (2.8mm) with Novastar VX400",
