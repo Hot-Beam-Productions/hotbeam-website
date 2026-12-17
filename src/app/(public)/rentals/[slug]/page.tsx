@@ -1,199 +1,155 @@
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { CmsImage } from "@/components/cms-image";
-import { GlowButton } from "@/components/glow-button";
-import { MediaPlaceholder } from "@/components/media-placeholder";
-import { getPublicRentalsData, getPublicBrandData } from "@/lib/public-site-data";
-import { isPublishedMediaUrl, stripMediaUrlDecorators } from "@/lib/media-url";
+import { notFound } from "next/navigation";
+import { ChevronRight } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
-import { buildSeoTitle, clampSeoDescription } from "@/lib/seo";
+import { CatalogHeader } from "@/components/catalog/catalog-header";
+import { Structured } from "@/components/hb/structure";
+import { CatalogMedia } from "@/components/catalog/catalog-media";
+import { referenceOnly, rentalInquiry, services, usableMedia } from "@/components/catalog/entries";
+import { isSupportedVideoUrl, stripMediaUrlDecorators } from "@/lib/media-url";
+import { getSite, pageMeta } from "@/lib/site";
+import styles from "@/components/catalog/catalog.module.css";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-function toAbsoluteUrl(baseUrl: string, pathOrUrl: string): string {
-  try {
-    return new URL(pathOrUrl, `${baseUrl}/`).toString();
-  } catch {
-    return pathOrUrl;
-  }
-}
-
-function toPropertyValue(spec: string): { "@type": "PropertyValue"; name?: string; value: string } {
-  const [name, ...rest] = spec.split(":");
-  if (rest.length === 0) {
-    return { "@type": "PropertyValue", value: spec };
-  }
-
-  return {
-    "@type": "PropertyValue",
-    name: name.trim(),
-    value: rest.join(":").trim(),
-  };
-}
-
-export async function generateStaticParams() {
-  const { rentals } = await getPublicRentalsData();
-  return rentals.items.map((item) => ({ slug: item.slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function getItem({ params }: Props) {
   const { slug } = await params;
-  const [{ rentals }, { brand }] = await Promise.all([getPublicRentalsData(), getPublicBrandData()]);
-  const item = rentals.items.find((entry) => entry.slug === slug);
-
-  if (!item) return { title: "Not Found" };
-  const canonicalPath = `/rentals/${item.slug}`;
-  const imageUrl = isPublishedMediaUrl(item.imageUrl)
-    ? toAbsoluteUrl(brand.url, stripMediaUrlDecorators(item.imageUrl))
-    : null;
-  const title = buildSeoTitle(item.name, brand.name);
-  const description = clampSeoDescription(item.description);
-
-  return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: canonicalPath },
-    openGraph: {
-      title,
-      description,
-      url: canonicalPath,
-      images: [{ url: imageUrl ?? toAbsoluteUrl(brand.url, "/og-default.jpg") }],
-    },
-  };
-}
-
-export default async function RentalDetailPage({ params }: Props) {
-  const { slug } = await params;
-  const [{ rentals }, { brand }] = await Promise.all([getPublicRentalsData(), getPublicBrandData()]);
+  const { rentals, brand, contact, pages } = await getSite();
   const item = rentals.items.find((entry) => entry.slug === slug);
   if (!item) notFound();
-
-  const relatedItems = rentals.items.filter((entry) => item.frequentlyRentedTogether?.includes(entry.id));
-  const itemInquiryHref = `/contact?item=${encodeURIComponent(item.name)}#contact-form`;
-
-  const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${brand.url}/rentals/${item.slug}#product`,
-    name: item.name,
-    sku: item.id,
-    category: item.category,
-    url: `${brand.url}/rentals/${item.slug}`,
-    description: item.description,
-    brand: { "@type": "Brand", name: item.brand },
-    ...(isPublishedMediaUrl(item.imageUrl)
-      ? { image: toAbsoluteUrl(brand.url, stripMediaUrlDecorators(item.imageUrl)) }
-      : {}),
-    additionalProperty: item.specs.map(toPropertyValue),
-    offers: {
-      "@type": "Offer",
-      url: `${brand.url}/rentals/${item.slug}`,
-      seller: {
-        "@type": "Organization",
-        "@id": `${brand.url}/#organization`,
-        name: brand.name,
-      },
-      businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
-    },
+  const image =
+    !referenceOnly(item) && usableMedia(item.imageUrl) && !isSupportedVideoUrl(item.imageUrl)
+      ? stripMediaUrlDecorators(item.imageUrl)
+      : undefined;
+  const service =
+    item.category === "video" || item.category === "lighting" || item.category === "lasers"
+      ? item.category
+      : "production";
+  return {
+    rentals,
+    item,
+    brand,
+    contact,
+    service,
+    serviceName: pages[service].title,
+    image,
+    path: `/rentals/${item.slug}`,
   };
+}
 
+export async function generateMetadata(props: Props) {
+  const { path, item, image } = await getItem(props);
+  return pageMeta(
+    path,
+    item.seoTitle || `${item.name} Rental`,
+    item.seoDescription || item.description,
+    image || "/og-default.jpg",
+  );
+}
+
+export default async function RentalDetailPage(props: Props) {
+  const { brand, rentals, item, path, image, contact, service, serviceName } = await getItem(props);
+  const related = rentals.items.filter(
+    (entry) => entry.id !== item.id && item.frequentlyRentedTogether?.includes(entry.id),
+  );
+  const department =
+    rentals.categories.find(({ value }) => value === item.category)?.label || services[item.category];
   return (
-    <div className="px-6 pb-24 pt-28 md:pt-32">
-      <div className="mx-auto max-w-5xl">
-        <BreadcrumbJsonLd
-          baseUrl={brand.url}
-          items={[
-            { name: "Home", href: "/" },
-            { name: "Inventory", href: "/rentals" },
-            { name: item.name, href: `/rentals/${item.slug}` },
-          ]}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, "\\u003c") }}
-        />
-        <Link
-          href="/rentals"
-          className="mono-label mb-10 inline-flex items-center gap-2 !text-muted transition-colors hover:!text-laser-cyan"
-        >
-          <ArrowLeft className="h-3 w-3" />
-          Back to inventory
-        </Link>
-
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-          <div className="overflow-hidden border border-border bg-surface">
-            {isPublishedMediaUrl(item.imageUrl) ? (
-              <div className="relative aspect-square w-full">
-                <CmsImage
-                  src={item.imageUrl}
-                  alt={item.name}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            ) : (
-              <MediaPlaceholder label="Inventory image" aspect="square" />
-            )}
-          </div>
-
-          <article>
-            <p className="mono-label !text-laser-cyan">{item.brand}</p>
-            <h1 className="mt-2 font-heading text-5xl leading-[0.95] tracking-tight text-foreground md:text-6xl">
-              {item.name}
-            </h1>
-            <section className="mt-6 border border-border bg-surface p-5">
-              <p className="mono-label mb-3 !text-foreground">Overview</p>
-              <p className="text-base leading-relaxed text-muted">{item.description}</p>
-            </section>
-
-            {item.specs.length > 0 && (
-              <section className="mt-7 border border-border bg-surface p-5">
-                <p className="mono-label mb-3 !text-foreground">Technical Specs</p>
-                <ul className="space-y-2">
-                  {item.specs.map((spec) => (
-                    <li key={spec} className="flex items-start gap-2 text-sm text-muted-light">
-                      <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-laser-cyan" />
-                      <span>{spec}</span>
+    <main id="main" className={styles.catalog}>
+      <BreadcrumbJsonLd
+        baseUrl={brand.url}
+        items={[
+          { name: "Home", href: "/" },
+          { name: rentals.heading.title, href: "/rentals" },
+          { name: item.name, href: path },
+        ]}
+      />
+      <Structured
+        value={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": brand.url + path + "#rental",
+          name: `${item.name} Rental`,
+          serviceType: "Event equipment rental",
+          category: department,
+          description: item.description,
+          url: brand.url + path,
+          provider: { "@id": brand.url + "/#organization" },
+          ...(image ? { image: new URL(image, brand.url).href } : {}),
+        }}
+      />
+      <CatalogHeader title={item.name} back={{ href: "/rentals#inventory", label: rentals.heading.title }} />
+      <div className={`${styles.wrap} ${styles.split}`}>
+        <article className={styles.productCopy}>
+          <span className={styles.label}>{department}</span>
+          <p>{item.description}</p>
+          {referenceOnly(item) ? (
+            <figure className={styles.example}>
+              <CatalogMedia kind="product" src={item.imageUrl} alt={"Example of a " + item.name} priority />
+              <figcaption>
+                Reference photo only.{" "}
+                {item.category === "lasers"
+                  ? "The rental unit is a different model."
+                  : "Hardware may vary. Contact us for the exact model."}
+              </figcaption>
+            </figure>
+          ) : (
+            <CatalogMedia kind="product" src={item.imageUrl} alt={item.name} priority />
+          )}
+          {item.specs.length > 0 && (
+            <section className={styles.specs}>
+              <h2>Specifications</h2>
+              <ul>
+                {item.specs.map((spec, i) => {
+                  const split = spec.indexOf(":");
+                  return (
+                    <li key={i}>
+                      {split > 0 ? (
+                        <>
+                          <strong>{spec.slice(0, split)}</strong>
+                          <span>{spec.slice(split + 1).trim()}</span>
+                        </>
+                      ) : (
+                        spec
+                      )}
                     </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {relatedItems.length > 0 && (
-              <section className="mt-7 border border-border bg-surface p-5">
-                <p className="mono-label mb-3 !text-foreground">Common Pairings</p>
-                <ul className="space-y-2">
-                  {relatedItems.map((related) => (
-                    <li key={related.id}>
-                      <Link className="text-sm text-laser-cyan hover:underline" href={`/rentals/${related.slug}`}>
-                        {related.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            <section className="mt-7 border border-border bg-surface p-5">
-              <p className="mono-label mb-3 !text-foreground">Inquiry</p>
-              <p className="text-sm text-muted-light">
-                Need this item in your build? Send the show details and we will scope the right package.
-              </p>
-              <div className="mt-5 border-t border-border pt-5">
-                <GlowButton href={itemInquiryHref} variant="primary">
-                  Ask About This Item
-                </GlowButton>
-              </div>
+                  );
+                })}
+              </ul>
             </section>
-          </article>
-        </div>
+          )}
+        </article>
+        <aside className={styles.aside}>
+          <h2>{rentals.stockHeading}</h2>
+          <p>{contact.rentalHelp}</p>
+          <Link href={rentalInquiry(item)} className="hb-button">
+            {rentals.inquiryLabel}
+          </Link>
+          <p className={styles.note}>{rentals.responseNote}</p>
+          {item.category === "lasers" && (
+            <>
+              <h2>{rentals.equipmentOnlyHeading}</h2>
+              <p>{rentals.equipmentOnlyNote}</p>
+            </>
+          )}
+          <Link href={"/" + service} className={styles.direct}>
+            {serviceName} <ChevronRight aria-hidden="true" />
+          </Link>
+          {related.length > 0 && (
+            <nav className={styles.related} aria-label="Related equipment">
+              <h2>Related equipment</h2>
+              {related.map((entry) => (
+                <Link key={entry.id} href={`/rentals/${entry.slug}`}>
+                  {entry.name}
+                  <ChevronRight aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
+          )}
+        </aside>
       </div>
-    </div>
+    </main>
   );
 }

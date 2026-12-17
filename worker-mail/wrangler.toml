@@ -1,0 +1,9 @@
+name = "hotbeam-inquiry-mail"
+main = "index.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "info@hotbeamproductions.com"

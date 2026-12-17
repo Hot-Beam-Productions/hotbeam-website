@@ -1,0 +1,199 @@
+// Inspect rendered public pages of the compiled application on loopback.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const host = "http://127.0.0.1:3211";
+const origin = "https://www.hotbeamproductions.com";
+const get = (path, extra = {}) => fetch(host + path, { redirect: "manual", ...extra });
+const robots = await (await get("/robots.txt")).text();
+assert.match(robots, /^Allow: \/api\/media\/$/m);
+assert.match(robots, /^Disallow: \/admin/m);
+assert.match(robots, /^Disallow: \/api\/$/m);
+assert(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
+const sitemap = await (await get("/sitemap.xml")).text();
+const addresses = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
+const urls = new Set(addresses);
+assert.equal(urls.size, 59);
+assert.equal(addresses.length, urls.size);
+const data = JSON.parse(readFileSync("src/data/data.json", "utf8"));
+for (const path of [
+  "/",
+  "/work",
+  "/about",
+  "/contact",
+  "/rentals",
+  "/conference-av",
+  "/college-concerts",
+  "/privacy-policy",
+  "/terms-of-use",
+  "/site-map",
+  ...data.work.projects.map((p) => "/work/" + p.slug),
+  ...data.rentals.items.map((p) => "/rentals/" + p.slug),
+]) {
+  assert(urls.has(origin + path), path);
+}
+const titles = new Set(),
+  descriptions = new Set();
+for (const url of urls) {
+  const path = new URL(url).pathname;
+  const res = await get(path, { headers: { "User-Agent": "Googlebot" } });
+  assert.equal(res.status, 200, path);
+  assert.doesNotMatch(res.headers.get("x-robots-tag") || "", /noindex|nosnippet|none/i, path);
+  const html = await res.text();
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && description, "Missing fields on " + path);
+  assert(!titles.has(title), "Duplicate title " + title);
+  assert(!descriptions.has(description), "Duplicate description " + description);
+  titles.add(title);
+  descriptions.add(description);
+  assert.equal(new URL(html.match(/rel="canonical" href="([^"]+)"/)?.[1]).href, url, path + " canonical");
+  assert(!html.match(/<meta name="robots" content="noindex/), path);
+  assert(!html.includes("we regularly work in Denver and Fort Collins"));
+  if (path === "/about") {
+    assert.doesNotMatch(html, /Core team members|States served/i);
+    assert(html.includes("Camdan Mead"));
+    assert.match(html, /Daniel Mankin/);
+    assert.match(html, /Beau Davis/);
+    assert.equal((html.match(/>Laser Safety Officer \(LSO\)<\/p>/g) || []).length, 3);
+    assert.doesNotMatch(html, /FDA LSO|Technical Director|\/team\//);
+    assert.doesNotMatch(html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "", /<img\b/);
+  }
+  assert.doesNotMatch(html, /Coming up|Upcoming ·|Today ·|hb-next/);
+  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(html, /\bCU Boulder\b/i, path);
+  if (["/work", "/college-concerts", "/work/proppa-sae-boulder", "/site-map"].includes(path)) {
+    assert.match(visible, /Proppa at the University of Colorado Boulder/, path);
+  }
+  assert.doesNotMatch(visible, /©\s*\d{4}|\b20\d\d-\d\d-\d\d\b|\b[A-Z][a-z]+ (?:\d{1,2}, )?20\d\d\b/, path);
+  assert.doesNotMatch(html, /<time\b|2026-12-31|2025-03-29|2025-10-22|2024-11-16/, path);
+  if (path === "/work/louis-the-child-new-years-eve-vail") {
+    assert.match(html, /managed production and operations/);
+  }
+  if (path === "/work/omnom-a-sig-indiana-university") {
+    assert(html.includes(origin + "/shows/omnom/indiana-university.webp"));
+  }
+  if (path === "/work/odd-mob-fox-boulder") {
+    assert(html.includes(origin + "/shows/odd-mob/fox-theatre.webp"));
+  }
+  if (path === "/work/proppa-sae-boulder") {
+    assert.match(title, /Proppa at the University of Colorado Boulder/);
+    assert(html.includes(origin + "/shows/proppa/stage.webp"));
+    assert(html.includes("/shows/proppa/booth.webp"));
+  }
+  if (path === "/rentals/high-power-10w-rgb-laser-projector") {
+    assert.match(html, /Reference photo only/);
+    assert.doesNotMatch(html, /\b(?:generic|unity|starshine)\b/i);
+    assert.doesNotMatch(html, /<meta [^>]*content="[^"]*10w-rgb-projector-reference/);
+  }
+  if (path === "/work") {
+    const featured = [...html.matchAll(/<a\b[^>]*?href="(\/work\/[^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(featured, [
+      "/work/louis-the-child-new-years-eve-vail",
+      "/work/omnom-a-sig-indiana-university",
+      "/work/private-client-timecoded-light-show-peak-crested-butte",
+      "/work/foam-wonderland-denver",
+      "/work/proppa-sae-boulder",
+    ]);
+  }
+  assert(!html.match(/\bbunt\b|one business day|Denver-based|book now|under construction/i), path);
+  assert.equal(html.match(/<h1[ >]/g)?.length, 1, path + " h1");
+  const structured = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+    (match) => JSON.parse(match[1]),
+  );
+  assert(structured.length > 0, path + " structured data");
+  const org = structured
+    .flatMap((node) => node["@graph"] || [])
+    .find((node) => node["@type"] === "Organization");
+  assert.equal(org?.["@id"], origin + "/#organization", path);
+  assert.equal(org.email, data.brand.email);
+  assert.equal(org.telephone, data.brand.phoneHref);
+  assert(!org.address, "Service-area company has no public address");
+  for (const name of ["Boulder", "Denver", "Fort Collins", "Colorado", "United States"]) {
+    assert(
+      org.areaServed.some((place) => place.name === name),
+      name,
+    );
+  }
+  if (path === "/corporate-events" || path === "/concerts-touring") {
+    assert(
+      html.includes(path === "/corporate-events" ? 'href="/conference-av"' : 'href="/college-concerts"'),
+    );
+  }
+  if (path === "/video" || path === "/conference-av") {
+    assert(html.includes('href="/rentals/led-video-wall-panel-500mm-2-9mm"'));
+    assert(html.includes('href="/rentals/novastar-vx400"'));
+  }
+  if (path.startsWith("/work/")) {
+    assert.equal(structured.find((node) => node["@type"] === "CreativeWork")?.["@id"], url + "#project");
+  }
+  if (html.includes("data-dept=")) {
+    const service = structured.find((node) => node["@type"] === "Service");
+    assert.equal(service?.["@id"], url + "#service");
+    assert.equal(service.provider["@id"], org["@id"]);
+    for (const credit of service.subjectOf || []) {
+      assert(urls.has(credit.url));
+      assert(html.includes('href="' + new URL(credit.url).pathname + '"'));
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(structured), /10w-rgb-projector-reference|led-panel-500\.webp/);
+  for (const [, href] of html.matchAll(/<a\b[^>]*?href="(\/[^"]*)"/g)) {
+    const dest = new URL(href, origin);
+    assert(urls.has(origin + dest.pathname), "Broken link " + path + " -> " + href);
+  }
+}
+for (const bot of ["bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot"]) {
+  for (const page of [
+    "/",
+    "/corporate-events",
+    "/conference-av",
+    "/college-concerts",
+    "/lasers",
+    "/video",
+    "/rentals",
+  ]) {
+    const res = await get(page, { headers: { "User-Agent": bot } });
+    assert.equal(res.status, 200, bot + " " + page);
+    assert.doesNotMatch(res.headers.get("x-robots-tag") || "", /noindex|nosnippet|none/i);
+    const html = await res.text();
+    assert.match(html, /<main[\s\S]*?<h1[ >][\s\S]*?<\/h1>/);
+    const head = html.slice(0, html.indexOf("</head>"));
+    const canonical = head.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(canonical, "Missing canonical for " + bot + " " + page);
+    assert.equal(new URL(canonical).href, new URL(page, origin).href, bot + " " + page);
+    assert.doesNotMatch(html, /<meta name="robots" content="(?:noindex|nosnippet)/);
+  }
+}
+for (const image of ["10w-rgb-projector-reference.webp", "led-panel-500.webp"]) {
+  const res = await get("/equipment/" + image);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("x-robots-tag") || "", /noindex/);
+}
+const oldTruss = await get("/rentals/1-5m-f34-aluminum-square-truss");
+assert.equal(oldTruss.status, 308);
+assert.equal(
+  new URL(oldTruss.headers.get("location"), host).pathname,
+  "/rentals/2m-f34-aluminum-square-truss",
+);
+assert(!urls.has(origin + "/rentals/1-5m-f34-aluminum-square-truss"));
+const formerWall = "/rentals/premium-led-video-wall-system-2-8mm-vx400";
+const oldWall = await get(formerWall + "?utm_source=show");
+assert.equal(oldWall.status, 308);
+const newWall = new URL(oldWall.headers.get("location"), host);
+assert.equal(newWall.pathname, "/rentals/led-video-wall-panel-500mm-2-9mm");
+assert.equal(newWall.searchParams.get("utm_source"), "show");
+assert(!urls.has(origin + formerWall));
+assert.equal((await get("/work/bunt-shrine-la-lasers")).status, 308);
+assert.equal((await get("/work/no-such-credit")).status, 404);
+assert.equal((await get("/rentals/unknown")).status, 404);
+assert.equal((await get("/admin")).headers.get("x-robots-tag")?.includes("noindex"), true);
+assert.equal((await get("/api/admin/content")).status, 403);
+assert.equal((await get("/api/admin/inquiries")).status, 403);
+assert.equal((await get("/api/cron/inquiries")).status, 403);
+const directory = await (await get("/llms.txt")).text();
+assert.match(directory, /Proppa at the University of Colorado Boulder/);
+assert.doesNotMatch(directory, /one business day|Denver-based|\bbunt\b|\bCU Boulder\b/i);
+console.log(
+  "Checked " +
+    urls.size +
+    " canonical pages with unique titles and descriptions, valid structured data, links, retired pages and restricted routes.",
+);

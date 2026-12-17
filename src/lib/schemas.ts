@@ -51,11 +51,12 @@ export const projectSchema = z.object({
 });
 
 export const rentalSchema = z.object({
+  referencePhoto: z.boolean().optional(),
   id: z.string().min(1),
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
   category: serviceCategory,
-  brand: z.string().min(1),
+  brand: z.string(),
   description: z.string().min(1),
   specs: z.array(z.string()),
   frequentlyRentedTogether: z.array(z.string()).optional(),
@@ -65,6 +66,7 @@ export const rentalSchema = z.object({
 });
 
 export const teamMemberSchema = z.object({
+  laserSafetyOfficer: z.boolean().optional(),
   id: z.string().min(1),
   name: z.string().min(1),
   role: z.string().min(1),
@@ -104,7 +106,7 @@ export const homeServiceSchema = z.object({
 });
 
 const defaultHomeQuickDecisionSignals = [
-  "Typical first response within one business day",
+  "We reply within three business days",
   "No-obligation first scope and staffing plan",
   "One accountable team from prep through strike",
 ];
@@ -204,7 +206,7 @@ export const contactSchema = z.object({
   heading: sectionHeadingSchema,
   nextSteps: z.array(z.string()).min(1).default([
     "We review your scope and constraints.",
-    "You get a right-sized production plan within one business day.",
+    "We’ll reply within three business days.",
     "If it fits, we lock crew, gear, and timeline with you.",
   ]),
   urgentCallout: z.object({

@@ -53,3 +53,13 @@ next-env.d.ts
 firebase-debug.log
 **/.wrangler/
 .claude/
+
+# Isolated private preview data
+.hotbeam/
+
+# Keep local operating notes and search reports out of the public repository.
+/docs/launch.md
+/docs/lead-setup.md
+/docs/equipment-media.md
+/docs/media-setup.md
+/docs/search-and-inquiries.md

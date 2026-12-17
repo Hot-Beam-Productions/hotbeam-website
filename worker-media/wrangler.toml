@@ -1,0 +1,13 @@
+name = "hotbeam-private-media"
+main = "index.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "hotbeam-website-private"
+
+# Set HB_MEDIA_SIGNING_SECRET as a Worker secret. Signed query strings must stay out of logs.
+[observability]
+enabled = false

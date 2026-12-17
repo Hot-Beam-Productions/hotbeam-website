@@ -1,6 +1,7 @@
 import "server-only";
 
 import fallbackMetricsData from "@/data/firestore-metrics.json";
+import { getGoogleAccessToken } from "@/lib/hb-server";
 import type {
   FirestoreMetricTotals,
   FirestoreMetricsResponse,
@@ -92,8 +93,8 @@ let cachedAccessToken:
 
 let privateKeyPromise: Promise<CryptoKey> | null = null;
 
-function hasGoogleAuthCredentials(): boolean {
-  return Boolean(process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim());
+function hasWorkloadIdentity(): boolean {
+  return Boolean(process.env.HB_GCP_PROVIDER?.trim() && process.env.HB_GCP_SERVICE_ACCOUNT?.trim());
 }
 
 function encodeBase64Url(input: string | Uint8Array): string {
@@ -169,11 +170,11 @@ function isServiceAccountCredentials(
   return "client_email" in credentials && "private_key" in credentials;
 }
 
-function getProjectId(credentials: GoogleAuthCredentials): string {
+function getProjectId(credentials?: GoogleAuthCredentials): string {
   const projectId =
     process.env.FIREBASE_PROJECT_ID?.trim() ||
     process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim() ||
-    (isServiceAccountCredentials(credentials) ? credentials.project_id?.trim() : undefined);
+    (credentials && isServiceAccountCredentials(credentials) ? credentials.project_id?.trim() : undefined);
 
   if (!projectId) {
     throw new FirestoreMetricsConfigError(
@@ -390,10 +391,10 @@ function summarizeMetric(points: MonitoringPoint[], dayStartMs: number): Firesto
 }
 
 export async function getFirestoreMetrics(): Promise<FirestoreMetricsResponse> {
-  const credentials = getGoogleAuthCredentials();
-  const projectId = getProjectId(credentials);
+  const workload = hasWorkloadIdentity();
+  const projectId = getProjectId(workload ? undefined : getGoogleAuthCredentials());
   const databaseId = getDatabaseId();
-  const accessToken = await getMonitoringAccessToken();
+  const accessToken = workload ? await getGoogleAccessToken() : await getMonitoringAccessToken();
 
   const windowEnd = new Date();
   const windowStart = new Date(windowEnd.getTime() - WEEK_WINDOW_MS);
@@ -432,5 +433,5 @@ export function getFirestoreMetricsSnapshot(): FirestoreMetricsResponse | null {
 }
 
 export function canLoadLiveFirestoreMetrics(): boolean {
-  return hasGoogleAuthCredentials();
+  return hasWorkloadIdentity() || Boolean(process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim());
 }

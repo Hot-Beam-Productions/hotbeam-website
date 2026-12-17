@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { AdminProviders } from "@/components/admin/admin-providers";
+import { isLocal } from "@/lib/hb-server";
+import { Workspace } from "@/components/admin/workspace";
+import "./admin.css";
 
 export const metadata: Metadata = {
-  title: "Admin",
-  robots: { index: false, follow: false },
+  title: { absolute: "Website admin | Hot Beam Productions" },
+  robots: { index: false, follow: false, noarchive: true },
 };
 
-export default function AdminLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return <AdminProviders>{children}</AdminProviders>;
+export const dynamic = "force-dynamic";
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  return <Workspace local={isLocal()}>{children}</Workspace>;
 }

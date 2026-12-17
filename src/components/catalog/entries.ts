@@ -1,0 +1,130 @@
+import type { ProjectItem, RentalItem, ServiceCategory } from "@/lib/types";
+
+export const services: Record<ServiceCategory, string> = {
+  lasers: "Lasers",
+  lighting: "Lighting",
+  video: "Video",
+  "audio-dj": "Audio & DJ",
+  staging: "Staging",
+  rigging: "Rigging",
+  power: "Power",
+  sfx: "Special effects",
+  atmospherics: "Atmospherics",
+};
+
+const events = [
+  { path: "concerts-touring", label: "Concerts & touring", credit: "Concert" },
+  { path: "corporate-events", label: "Corporate events", credit: "Corporate event" },
+  { path: "festivals", label: "Festivals", credit: "Festival" },
+];
+
+export function referenceOnly(item: RentalItem) {
+  return (
+    !!item.imageUrl && (item.referencePhoto || item.imageUrl.split(/[?#]/)[0].endsWith("-reference.webp"))
+  );
+}
+
+export function eventFor(project: ProjectItem) {
+  return events.find(({ path }) => path === project.eventType);
+}
+
+export function productionInquiry(project: ProjectItem) {
+  const event = eventFor(project);
+  const query = new URLSearchParams({ type: "production" });
+  if (event) query.set("event", event.path);
+  if (project.services.length === 1 && ["lighting", "lasers", "video"].includes(project.services[0])) {
+    query.set("service", project.services[0]);
+  }
+  return `/contact?${query}`;
+}
+
+export function rentalInquiry(item: RentalItem) {
+  return `/contact?type=rental&item=${encodeURIComponent(item.slug)}`;
+}
+
+// Past quote links used names and slugs. Resolve only against visible inventory.
+const formerRentals = new Map([
+  ["Alpha Theta CDJ-3000x Professional DJ Multi Player", "alpha-theta-cdj-3000x-professional-dj-multi-player"],
+  [
+    "6.5 x 9.8ft Premium LED Video Wall System (2.8mm) with Novastar VX400",
+    "led-video-wall-panel-500mm-2-9mm",
+  ],
+  ["6.5 × 9.8 ft LED Video Wall (2.8 mm) with NovaStar VX400", "led-video-wall-panel-500mm-2-9mm"],
+  ["premium-led-video-wall-system-2-8mm-vx400", "led-video-wall-panel-500mm-2-9mm"],
+  ["High-Power 10W RGB Laser Projector", "high-power-10w-rgb-laser-projector"],
+  ["1.5m (4.92ft) F34 Aluminum Square Truss", "2m-f34-aluminum-square-truss"],
+]);
+
+export function inquiryRental(items: RentalItem[], item: unknown) {
+  if (typeof item !== "string" || !item) return;
+  const slug = formerRentals.get(item) ?? item;
+  return items.find((r) => !r.hidden && (r.slug === slug || r.name === item));
+}
+
+// Legacy entries used one of the three company logos in place of show photos.
+export function usableMedia(url: string): boolean {
+  return (
+    Boolean(url?.trim()) && !/pub-XXXX|(?:^|\/)logo(?:-icon|-dark)?\.(png|jpe?g|webp)(?:[?#]|$)/i.test(url)
+  );
+}
+
+export function projectMedia(project: Pick<ProjectItem, "mainImageUrl" | "gallery">) {
+  return [...new Set([project.mainImageUrl, ...project.gallery].filter(usableMedia))];
+}
+
+// Pin descriptions to the actual files so a replacement never inherits the old caption.
+const showPhotos: Record<string, string> = {
+  "/shows/proppa/stage.webp":
+    "Magenta lasers over the crowd during Proppa’s outdoor set at the University of Colorado Boulder",
+  "/shows/proppa/booth.webp":
+    "White lasers above the courtyard at the University of Colorado Boulder, seen from behind Proppa’s DJ booth",
+  "/shows/crested-butte/projection.webp":
+    "Violet, red and white laser beams fanning out above the field in Crested Butte",
+  "/shows/crested-butte/animation.webp":
+    "A frame of the laser animation in blue and gold against the trees in Crested Butte",
+  "/shows/omnom/indiana-university.webp":
+    "Red lasers crossing above the crowd during OMNOM’s set at Indiana University",
+  "/shows/omnom/stage.webp":
+    "The stage before OMNOM’s set, with a central LED wall, blue light bars and overhead truss",
+  "/shows/odd-mob/fox-theatre.webp":
+    "White laser beams over the Fox Theatre crowd, seen from behind the DJ booth at Odd Mob",
+  "/shows/odd-mob/audience.webp": "Blue laser beams over the front row at Odd Mob’s Fox Theatre show",
+};
+
+export function projectImageAlt(project: ProjectItem, src: string, index = 0) {
+  return (
+    showPhotos[src.split(/[?#]/)[0]] ??
+    `${project.title} in ${project.location}${index ? `, view ${index + 1}` : ""}`
+  );
+}
+
+function simplify(text: string) {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replaceAll("×", "x")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+// A search for 2m truss should match its length, never a 2mm wall thickness.
+const metrePattern = /\b(\d+(?:\.\d+)?)\s*m(?:eters?|etres?)?\b/gi;
+
+function metres(text: string) {
+  return Array.from(text.matchAll(metrePattern), ([, length]) => Number(length));
+}
+
+export function findEquipment(items: RentalItem[], category: string, text: string) {
+  const lengths = metres(text);
+  const tokens = text.replace(metrePattern, " ").trim().split(/\s+/).map(simplify).filter(Boolean);
+  return items.filter((item) => {
+    if (category !== "all" && item.category !== category) return false;
+    if (!tokens.length && !lengths.length) return true;
+    const fields = [item.name, item.brand, services[item.category], item.description, ...item.specs];
+    if (lengths.length) {
+      const dimensions = metres(fields.join(" "));
+      if (!lengths.every((length) => dimensions.includes(length))) return false;
+    }
+    const haystack = fields.map(simplify).join(" ");
+    return tokens.every((token) => haystack.includes(token));
+  });
+}

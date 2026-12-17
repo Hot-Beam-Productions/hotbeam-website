@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyAdminToken } from "@/lib/auth-helpers";
+import { isLocal, requireEditor } from "@/lib/hb-server";
 import {
   canLoadLiveFirestoreMetrics,
   FirestoreMetricsApiError,
@@ -19,13 +19,9 @@ function unauthorizedResponse() {
 }
 
 export async function GET(request: NextRequest) {
-  const authHeader = request.headers.get("authorization");
-  if (!authHeader?.startsWith("Bearer ")) {
-    return unauthorizedResponse();
-  }
-
+  if (isLocal()) return unauthorizedResponse();
   try {
-    await verifyAdminToken(authHeader.slice(7));
+    await requireEditor(request);
   } catch {
     return unauthorizedResponse();
   }
@@ -61,7 +57,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    console.error("Unexpected Firestore metrics error", error);
+    console.error("Unexpected Firestore metrics error");
     return NextResponse.json(
       { error: "Unexpected error while loading Firestore metrics.", code: "unknown_error" },
       { status: 500, headers: NO_STORE_HEADERS }

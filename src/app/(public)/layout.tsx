@@ -1,31 +1,57 @@
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
-import { SiteProgressModal } from "@/components/site-progress-modal";
-import { TechNoticeBanner } from "@/components/tech-notice-banner";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { getPublicShellData } from "@/lib/public-site-data";
+import { getSite, serviceArea } from "@/lib/site";
+import { Header } from "@/components/hb/navigation";
+import { Footer, Structured } from "@/components/hb/structure";
+import { Visit } from "@/components/hb/tracking";
+import "./public.css";
 
-export default async function PublicLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  const { brand, footer, navigation } = await getPublicShellData();
-
+export const dynamic = "force-dynamic";
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  const site = await getSite();
+  const { brand: b } = site;
+  const org = b.url + "/#organization";
   return (
-    <>
-      <SmoothScroll />
-      <a
-        href="#main-content"
-        className="sr-only z-[100] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:rounded-sm focus:border focus:border-laser-cyan focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-laser-cyan focus:shadow-lg focus:outline-none"
-      >
-        Skip to main content
-      </a>
-      <Navbar brand={brand} navigation={navigation} />
-      <SiteProgressModal />
-      <main id="main-content" className="min-h-screen">
-        {children}
-      </main>
-      <Footer brand={brand} footer={footer} navigation={navigation} />
-      <TechNoticeBanner />
-    </>
+    <div className="hb-public">
+      {site.releases.length > 0 && <meta name="hotbeam-release" content={site.releases.join(",")} />}
+      <Structured
+        value={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": org,
+              url: b.url,
+              name: b.name,
+              alternateName: b.shortName,
+              email: b.email,
+              telephone: b.phoneHref,
+              logo: new URL(b.heroLogo, b.url).href,
+              ...(b.instagramUrl && { sameAs: [b.instagramUrl] }),
+              description: b.valueProposition || site.home.description,
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "Production and rental inquiries",
+                url: b.url + "/contact",
+                email: b.email,
+                telephone: b.phoneHref,
+              },
+              location: { "@type": "Place", name: b.location },
+              areaServed: serviceArea,
+            },
+            {
+              "@type": "WebSite",
+              "@id": b.url + "/#website",
+              url: b.url,
+              name: b.name,
+              inLanguage: "en-US",
+              publisher: { "@id": org },
+            },
+          ],
+        }}
+      />
+      <Header navigation={site.navigation} logo={b.heroLogo} />
+      {children}
+      <Footer site={site} />
+      {!site.preview && <Visit />}
+    </div>
   );
 }

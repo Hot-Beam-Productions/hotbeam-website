@@ -53,6 +53,11 @@ export interface HomeService {
 }
 
 export interface ProjectItem {
+  role?: string;
+  performer?: string;
+  partner?: string;
+  photoCredit?: string;
+  eventType?: string;
   id: string;
   slug: string;
   title: string;
@@ -66,10 +71,14 @@ export interface ProjectItem {
   gallery: string[];
   featured: boolean;
   order?: number;
+  hidden?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
   updatedAt?: string;
 }
 
 export interface RentalItem {
+  referencePhoto?: boolean;
   id: string;
   slug: string;
   name: string;
@@ -80,10 +89,14 @@ export interface RentalItem {
   frequentlyRentedTogether?: string[];
   imageUrl: string;
   order?: number;
+  hidden?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
   updatedAt?: string;
 }
 
 export interface TeamMember {
+  laserSafetyOfficer?: boolean;
   id: string;
   name: string;
   role: string;

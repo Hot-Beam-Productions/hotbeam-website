@@ -1,0 +1,153 @@
+.hb-inquire {
+  display: grid;
+  grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+  gap: var(--gap);
+  padding: var(--section) var(--gutter) calc(var(--section) * 1.35);
+  font-size: var(--prose);
+}
+.hb-inquire h1 + p {
+  margin-top: 1em;
+  color: var(--body);
+}
+.hb-direct {
+  border-left: 1px solid #c9ccce;
+  padding-left: min(3vw, 42px);
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+.hb-direct h2 {
+  margin-bottom: 0.6em;
+}
+.hb-direct h3 {
+  margin: 2em 0 0.3em;
+  font-weight: 700;
+}
+.hb-direct a {
+  display: block;
+  font-weight: 700;
+  width: fit-content;
+  color: var(--accent);
+  padding: 0.22em 0;
+}
+.hb-inquire form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1em 1.5em;
+  font-size: clamp(16px, 1.22vw, 17px);
+}
+.hb-inquire .span {
+  grid-column: 1/-1;
+}
+.hb-tabs {
+  display: flex;
+  gap: min(2.55vw, 36px);
+  margin: 1.25em 0;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.hb-tabs button {
+  text-align: left;
+  min-height: 46px;
+  border-bottom: 3px solid #d6d6d7;
+  padding: 0.4em 0;
+}
+.hb-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.hb-tabs button:hover,
+.hb-model,
+.hb-inquire [role="alert"] {
+  color: var(--accent);
+}
+.hb-inquire :is(label, legend),
+.hb-model {
+  font-weight: 700;
+}
+.hb-inquire :is(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  width: 100%;
+  border: 1px solid #979aa0;
+  padding: 0.62em 0.75em;
+  border-radius: 0;
+  background: white;
+  font-weight: 500;
+  font-size: 1em;
+  margin-top: 0.38em;
+  color: var(--ink);
+}
+.hb-inquire :is(textarea, input)::placeholder {
+  color: #62666f;
+}
+.hb-inquire fieldset > div,
+.hb-submit {
+  display: flex;
+  align-items: center;
+  gap: 0.55em 1.4em;
+  flex-wrap: wrap;
+}
+.hb-inquire fieldset > div {
+  margin-top: 0.65em;
+}
+.hb-inquire fieldset label {
+  font-weight: 500;
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  cursor: pointer;
+}
+.hb-inquire fieldset input {
+  accent-color: var(--accent);
+  width: 1em;
+  height: 1em;
+}
+.hb-inquire form a,
+.hb-thanks button {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.hb-hint p + p,
+.hb-thanks p {
+  margin-top: 0.6em;
+}
+.hb-thanks {
+  margin: 2em 0;
+  border-top: 3px solid var(--accent);
+  padding-top: 1.5em;
+}
+.hb-thanks button {
+  margin-top: 1.5em;
+  color: var(--accent);
+}
+.hb-submit small {
+  font-size: 15px;
+  color: #424754;
+}
+@media (max-width: 850px) {
+  .hb-inquire {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 7vw;
+  }
+  .hb-direct {
+    border: 0;
+    border-top: 1px solid #c9ccce;
+    padding: 6vw 0;
+  }
+  .hb-direct h3 {
+    margin-top: 1em;
+  }
+}
+@media (max-width: 560px) {
+  .hb-inquire form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hb-tabs {
+    gap: 4vw;
+    font-size: 15px;
+  }
+  .hb-submit button {
+    width: 100%;
+  }
+  .hb-inquire form label {
+    min-height: 32px;
+  }
+}

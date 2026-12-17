@@ -1,39 +1,19 @@
-rules_version='2';
-
+rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Helper: check if the user is a Hot Beam admin
-    function isAdmin() {
+    function isEditor() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email.matches('.*@hotbeamproductions[.]com$');
     }
 
-    // Private admin hub settings
+    // Private staff shortcuts are the only collection edited directly by a browser.
     match /site/adminHub {
-      allow read, write: if isAdmin();
+      allow read, write: if isEditor();
     }
 
-    // Site singleton documents (home, about, contact, brand, etc.)
-    match /site/{docId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Portfolio projects
-    match /projects/{projectId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Rental items
-    match /rentals/{rentalId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // Deny everything else by default
+    // The new site, private drafts, visit counters, delivery jobs and inquiry
+    // history go through the authenticated server. Never expose legacy snapshots.
     match /{document=**} {
       allow read, write: if false;
     }

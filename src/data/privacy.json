@@ -1,0 +1,16 @@
+{
+  "title": "Privacy Policy",
+  "date": "",
+  "seoTitle": "Website Privacy Policy",
+  "seoDescription": "How Hot Beam Productions uses contact details, inquiry history and website traffic information.",
+  "sections": [
+    {"title":"Information you share","description":"When you send an inquiry, we collect your name, email address and message, along with any phone number, event details or equipment requests you choose to include. Please do not send sensitive documents through the form."},
+    {"title":"How we use your information","description":"We use your information to respond, estimate costs, plan production and arrange rentals. We do not sell your personal information. We share it with service providers as needed to host our site, protect the form, store inquiries and send notifications."},
+    {"title":"Messages and internal alerts","description":"We receive inquiries in our shared Google Workspace inbox. If staff text alerts are enabled, they contain only the inquiry type, a short reference and instructions to check the inbox. We do not text you or subscribe you to marketing messages when you submit a form."},
+    {"title":"Website measurement","description":"We use session storage to remember the first page of your visit and how you found us. We count visits and accepted inquiries by source, campaign, landing page and request type. We keep your contact details and message out of these reports."},
+    {"title":"Hosting and abuse prevention","description":"Our website uses hosting and storage services including Vercel, Cloudflare and Google Firebase. Cloudflare Turnstile checks submissions for abuse and may process technical information such as your IP address and browser characteristics."},
+    {"title":"How long we keep inquiries","description":"We delete inquiry records from the website’s admin system 24 months after submission. Follow-up emails do not extend that period. We manage email correspondence and records from our previous website separately."},
+    {"title":"Children’s privacy","description":"Our services are intended for businesses and event organizers. We do not knowingly collect personal information from children under 13. Please contact us if you believe a child submitted information."},
+    {"title":"Your choices","description":"To ask about your information, correct it or request deletion, contact us using the details below."}
+  ]
+}

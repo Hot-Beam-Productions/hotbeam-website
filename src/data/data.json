@@ -5,7 +5,7 @@
     "url": "https://hotbeamproductions.com",
     "location": "Boulder, Colorado",
     "region": "Front Range + Nationwide",
-    "phoneDisplay": "(720) 955 8929",
+    "phoneDisplay": "(720) 955-8929",
     "phoneHref": "+17209558929",
     "email": "info@hotbeamproductions.com",
     "instagramHandle": "@hotbeamproductions",
@@ -36,9 +36,9 @@
     }
   ],
   "seo": {
-    "defaultTitle": "Hot Beam Productions | Denver Live Event Production",
+    "defaultTitle": "Hot Beam Productions | Colorado Live Event Production",
     "titleTemplate": "%s | Hot Beam Productions",
-    "description": "Denver-based live event production partner for concerts, brand activations, and corporate stages. Lighting, lasers, video, and special effects designed and executed by one accountable team.",
+    "description": "Boulder-based live event production company for concerts, brand activations, and corporate stages. Lighting, lasers, video, and special effects designed and executed by one accountable team.",
     "keywords": [
       "colorado av production company",
       "denver concert lighting and laser production",
@@ -65,7 +65,7 @@
       }
     },
     "quickDecisionSignals": [
-      "Typical first response within one business day",
+      "We reply within three business days",
       "No-obligation first scope and staffing plan",
       "One accountable team from prep through strike"
     ],
@@ -182,303 +182,401 @@
     },
     "projects": [
       {
-        "id": "omnom-a-sig-indiana-university",
-        "slug": "omnom-a-sig-indiana-university",
-        "title": "OMNOM at A-Sig Indiana University",
-        "client": "A-Sig Indiana University",
-        "location": "Bloomington, IN",
-        "eventDate": "2025-02-08",
+        "id": "louis-the-child-new-years-eve-vail",
+        "slug": "louis-the-child-new-years-eve-vail",
+        "title": "Louis the Child at Dobson Arena",
+        "client": "",
+        "location": "Vail, Colorado",
+        "eventDate": "2026-12-31",
         "services": [
+          "rigging",
           "lighting",
           "lasers"
         ],
-        "description": "Lighting and laser support for OMNOM at Indiana University, built for a packed student venue.",
-        "longDescription": "We designed and operated a combined lighting and laser package for OMNOM at A-Sig, syncing cues to set dynamics while staying within venue constraints and safety requirements.",
-        "mainImageUrl": "/logo-dark.jpg",
-        "gallery": [
-          "/logo-dark.jpg",
-          "/logo.png"
+        "description": "Hot Beam managed production and operations for the New Year’s Eve show, including lighting and laser design.",
+        "longDescription": "We staffed the production, handled the rigging and operated the laser show live for Louis the Child.",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": true,
+        "eventType": "concerts-touring",
+        "performer": "Louis the Child",
+        "seoTitle": "Louis the Child at Dobson Arena",
+        "seoDescription": "Hot Beam managed production for Louis the Child at Dobson Arena in Vail, including rigging, crew, lighting design and laser operation.",
+        "role": "Production management, staffing, rigging, lighting design and laser operation"
+      },
+      {
+        "id": "omnom-a-sig-indiana-university",
+        "slug": "omnom-a-sig-indiana-university",
+        "title": "OMNOM at Indiana University",
+        "client": "",
+        "location": "Bloomington, Indiana",
+        "eventDate": "2025-03-29",
+        "services": [
+          "staging",
+          "rigging",
+          "lighting",
+          "lasers",
+          "video"
         ],
-        "featured": true
+        "description": "We led the full production for OMNOM, building the stage around a central LED wall and a canopy of red lasers.",
+        "longDescription": "Our crew handled rigging and backline and programmed the lighting, lasers and video. Our audio partner supplied the sound system and engineers.",
+        "mainImageUrl": "/shows/omnom/indiana-university.webp",
+        "gallery": [
+          "/shows/omnom/stage.webp"
+        ],
+        "featured": true,
+        "eventType": "concerts-touring",
+        "performer": "OMNOM",
+        "partner": "Audio production",
+        "seoTitle": "OMNOM at Indiana University",
+        "seoDescription": "Explore Hot Beam’s full concert production for OMNOM at Indiana University in Bloomington, including staging, lighting, lasers and LED video.",
+        "role": "Full concert production and show design"
+      },
+      {
+        "id": "private-client-timecoded-light-show-peak-crested-butte",
+        "slug": "private-client-timecoded-light-show-peak-crested-butte",
+        "title": "Mountaintop Laser Projection",
+        "client": "Private corporate client",
+        "location": "Crested Butte, Colorado",
+        "eventDate": "2024-03-02",
+        "services": [
+          "lasers"
+        ],
+        "description": "We set a 30-minute laser animation to music and projected it from one mountain peak onto another.",
+        "longDescription": "A corporate client commissioned the piece for a private event in Crested Butte. We animated their story scene by scene and used timecode to synchronize the projection with the soundtrack.",
+        "mainImageUrl": "/shows/crested-butte/projection.webp",
+        "gallery": [
+          "/shows/crested-butte/animation.webp"
+        ],
+        "featured": true,
+        "eventType": "corporate-events",
+        "seoTitle": "Mountaintop Laser Show in Crested Butte",
+        "seoDescription": "A private corporate laser show in Crested Butte, Colorado. Hot Beam created a 30-minute animation set to music and projected it onto a neighboring peak.",
+        "role": "Animation, laser programming and projection"
+      },
+      {
+        "id": "fort-collins-video-wall",
+        "slug": "fort-collins-video-wall",
+        "client": "Private corporate client",
+        "eventDate": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": false,
+        "eventType": "corporate-events",
+        "title": "Corporate LED Video Wall",
+        "location": "Fort Collins, Colorado",
+        "services": [
+          "video"
+        ],
+        "description": "Our LED video wall carried promotional films, company branding and sponsor graphics throughout the program.",
+        "longDescription": "",
+        "seoTitle": "Corporate LED Video Wall in Fort Collins",
+        "seoDescription": "Hot Beam supplied an LED video wall for corporate events in Fort Collins, Colorado, featuring brand films, sponsor logos and company graphics.",
+        "role": "LED video wall"
+      },
+      {
+        "id": "foam-wonderland-denver",
+        "slug": "foam-wonderland-denver",
+        "client": "",
+        "eventDate": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": true,
+        "eventType": "festivals",
+        "title": "Foam Wonderland",
+        "location": "Denver, Colorado",
+        "services": [
+          "lasers"
+        ],
+        "description": "Hot Beam provided the laser effects for the festival’s Denver stop.",
+        "longDescription": "",
+        "seoTitle": "Foam Wonderland Denver Laser Show",
+        "seoDescription": "Hot Beam provided festival lasers for Foam Wonderland in Denver, Colorado. Explore laser design and production for festival stages.",
+        "role": "Festival lasers"
       },
       {
         "id": "odd-mob-fox-boulder",
         "slug": "odd-mob-fox-boulder",
-        "title": "Odd Mob at The Fox",
-        "client": "The Fox Theatre",
-        "location": "Boulder, CO",
-        "eventDate": "2025-01-18",
+        "title": "Odd Mob at the Fox Theatre",
+        "client": "",
+        "location": "Boulder, Colorado",
+        "eventDate": "2025-10-22",
         "services": [
           "lighting",
           "lasers"
         ],
-        "description": "Lighting and laser direction for Odd Mob at The Fox Theatre in Boulder.",
-        "longDescription": "Our team programmed and operated a club-forward visual system for Odd Mob, balancing high-impact beam looks with clean transitions and reliable execution all night.",
-        "mainImageUrl": "/logo.png",
+        "description": "Fans of white and blue laser light stretched across the Fox Theatre during Odd Mob’s set. We programmed and ran both lighting and lasers.",
+        "longDescription": "",
+        "mainImageUrl": "/shows/odd-mob/fox-theatre.webp",
         "gallery": [
-          "/logo.png",
-          "/logo-icon.png"
+          "/shows/odd-mob/audience.webp"
         ],
-        "featured": true
+        "featured": false,
+        "eventType": "concerts-touring",
+        "performer": "Odd Mob",
+        "seoTitle": "Odd Mob at the Fox Theatre in Boulder",
+        "seoDescription": "See Odd Mob at the Fox Theatre in Boulder from the booth and the front row. Hot Beam programmed and operated the stage lighting and lasers.",
+        "role": "Lighting and laser programming, live operation"
+      },
+      {
+        "id": "its-murph-mission-ballroom-lasers",
+        "slug": "its-murph-mission-ballroom-lasers",
+        "title": "it’s murph at Mission Ballroom",
+        "client": "",
+        "location": "Denver, Colorado",
+        "eventDate": "2024-08-24",
+        "services": [
+          "lasers"
+        ],
+        "description": "We integrated lasers into the stage design for it’s murph at Denver’s Mission Ballroom and ran the cues live.",
+        "longDescription": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": false,
+        "eventType": "concerts-touring",
+        "performer": "it’s murph",
+        "seoTitle": "Lasers for it’s murph at Mission Ballroom",
+        "seoDescription": "Hot Beam joined the production for it’s murph at Mission Ballroom in Denver to integrate and operate the show’s laser system.",
+        "role": "Laser integration and live operation"
       },
       {
         "id": "proppa-sae-boulder",
         "slug": "proppa-sae-boulder",
-        "title": "Proppa at SAE",
-        "client": "SAE Boulder",
-        "location": "Boulder, CO",
-        "eventDate": "2024-11-16",
+        "title": "Proppa at the University of Colorado Boulder",
+        "client": "",
+        "location": "Boulder, Colorado",
+        "eventDate": "",
         "services": [
           "lighting",
           "lasers"
         ],
-        "description": "Visual production for Proppa at SAE Boulder with synchronized lighting and lasers.",
-        "longDescription": "We delivered a tightly timed lighting and laser show that emphasized key drops, maintained atmosphere between moments, and ran efficiently from load-in through strike.",
-        "mainImageUrl": "/logo-icon.png",
+        "description": "We programmed the lighting and lasers for Proppa’s outdoor set in the Sigma Alpha Epsilon courtyard.",
+        "longDescription": "",
+        "mainImageUrl": "/shows/proppa/stage.webp",
         "gallery": [
-          "/logo-icon.png",
-          "/logo-dark.jpg"
+          "/shows/proppa/booth.webp"
         ],
-        "featured": true
+        "featured": true,
+        "eventType": "concerts-touring",
+        "performer": "Proppa",
+        "seoTitle": "Proppa at the University of Colorado Boulder",
+        "seoDescription": "Hot Beam programmed lighting and lasers for Proppa’s outdoor concert at the University of Colorado Boulder. See the show from the crowd and the DJ booth.",
+        "role": "Lighting and laser programming"
       },
       {
         "id": "gudfella-hanger-new-orleans",
         "slug": "gudfella-hanger-new-orleans",
-        "title": "Gudfella at The Hanger",
-        "client": "The Hanger",
-        "location": "New Orleans, LA",
+        "title": "GUDFELLA at The Hangar",
+        "client": "",
+        "location": "New Orleans, Louisiana",
         "eventDate": "2024-10-12",
         "services": [
           "lighting",
           "lasers"
         ],
-        "description": "Full visual support for Gudfella at The Hanger in New Orleans.",
-        "longDescription": "We built and ran a venue-specific lighting and laser package for Gudfella, optimizing placement, programming, and show flow for a high-energy room.",
-        "mainImageUrl": "/logo-dark.jpg",
-        "gallery": [
-          "/logo-dark.jpg",
-          "/logo.png"
-        ],
-        "featured": false
+        "description": "We designed the lighting and laser layout for GUDFELLA at The Hangar in New Orleans and ran both systems live.",
+        "longDescription": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": false,
+        "eventType": "concerts-touring",
+        "performer": "GUDFELLA",
+        "seoTitle": "GUDFELLA at The Hangar in New Orleans",
+        "seoDescription": "Stage lighting and lasers for GUDFELLA at The Hangar in New Orleans, Louisiana. Hot Beam designed the rig, programmed the cues and operated the show.",
+        "role": "Lighting and laser programming and operation"
       },
       {
         "id": "gudfella-chi-psi-boulder",
         "slug": "gudfella-chi-psi-boulder",
-        "title": "Gudfella at Chi Psi",
-        "client": "Chi Psi Boulder",
-        "location": "Boulder, CO",
+        "title": "GUDFELLA at Chi Psi",
+        "client": "",
+        "location": "Boulder, Colorado",
         "eventDate": "2024-09-21",
         "services": [
           "lighting",
           "lasers"
         ],
-        "description": "Lighting and laser production for Gudfella at Chi Psi Boulder.",
-        "longDescription": "This fast-turn campus show required quick deployment and precise operation; we delivered synchronized looks that kept impact high without overbuilding the rig.",
-        "mainImageUrl": "/logo.png",
-        "gallery": [
-          "/logo.png",
-          "/logo-icon.png"
-        ],
-        "featured": false
+        "description": "Our crew installed the rig during a short load-in and ran synchronized lighting and lasers for GUDFELLA’s set.",
+        "longDescription": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": false,
+        "eventType": "concerts-touring",
+        "performer": "GUDFELLA",
+        "seoTitle": "GUDFELLA at Chi Psi in Boulder",
+        "seoDescription": "Hot Beam supplied and operated stage lighting and lasers for GUDFELLA’s college concert at Chi Psi in Boulder, Colorado.",
+        "role": "Lighting and lasers"
       },
       {
         "id": "twin-diplomacy-zbt-boulder",
         "slug": "twin-diplomacy-zbt-boulder",
         "title": "Twin Diplomacy at ZBT",
-        "client": "ZBT Boulder",
-        "location": "Boulder, CO",
+        "client": "",
+        "location": "Boulder, Colorado",
         "eventDate": "2024-09-07",
         "services": [
           "lighting",
           "lasers"
         ],
-        "description": "Compact lighting and laser package for Twin Diplomacy at ZBT Boulder.",
-        "longDescription": "We engineered a high-output setup with a small footprint, focused on fast load-in, efficient cueing, and consistent visual coverage across the room.",
-        "mainImageUrl": "/logo-icon.png",
-        "gallery": [
-          "/logo-icon.png",
-          "/logo-dark.jpg"
-        ],
-        "featured": false
-      },
-      {
-        "id": "its-murph-mission-ballroom-lasers",
-        "slug": "its-murph-mission-ballroom-lasers",
-        "title": "Laser Support for it’s murph at Mission Ballroom",
-        "client": "Mission Ballroom",
-        "location": "Denver, CO",
-        "eventDate": "2024-08-24",
-        "services": [
-          "lasers"
-        ],
-        "description": "Laser system support and operation for it's murph at Mission Ballroom.",
-        "longDescription": "We integrated laser systems into the existing show infrastructure at Mission Ballroom and operated with strict variance-compliant procedures throughout the performance.",
-        "mainImageUrl": "/logo-dark.jpg",
-        "gallery": [
-          "/logo-dark.jpg",
-          "/logo.png"
-        ],
-        "featured": false
+        "description": "We designed a lighting and laser rig specifically for the room at ZBT, extending the look of the stage across the floor.",
+        "longDescription": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": false,
+        "eventType": "concerts-touring",
+        "performer": "Twin Diplomacy",
+        "seoTitle": "Twin Diplomacy at ZBT in Boulder",
+        "seoDescription": "Hot Beam designed and installed lighting and lasers for Twin Diplomacy’s college show at ZBT in Boulder, Colorado.",
+        "role": "Lighting and laser system design"
       },
       {
         "id": "noizu-phi-delt-boulder",
         "slug": "noizu-phi-delt-boulder",
         "title": "Noizu at Phi Delt",
-        "client": "Phi Delt Boulder",
-        "location": "Boulder, CO",
+        "client": "",
+        "location": "Boulder, Colorado",
         "eventDate": "2024-06-15",
         "services": [
           "lighting",
           "lasers"
         ],
-        "description": "Lighting and laser production support for Noizu at Phi Delt Boulder.",
-        "longDescription": "We delivered a tight-footprint visual build for a high-density audience environment, with dynamic cue structure and reliable operation from open to close.",
-        "mainImageUrl": "/logo-icon.png",
-        "gallery": [
-          "/logo-icon.png",
-          "/logo-dark.jpg"
-        ],
-        "featured": false
-      },
-      {
-        "id": "private-client-timecoded-light-show-peak-crested-butte",
-        "slug": "private-client-timecoded-light-show-peak-crested-butte",
-        "title": "Custom Timecoded Light Show for Private Client",
-        "client": "Private Client",
-        "location": "Peak of Crested Butte, CO",
-        "eventDate": "2024-03-02",
-        "services": [
-          "lighting"
-        ],
-        "description": "Custom timecoded lighting show for a private event in Crested Butte.",
-        "longDescription": "We designed and programmed a fully timecoded show tailored to the music and mountain setting, then executed onsite with detailed pre-production and safety planning.",
-        "mainImageUrl": "/logo-dark.jpg",
-        "gallery": [
-          "/logo-dark.jpg",
-          "/logo.png"
-        ],
-        "featured": false
+        "description": "For Noizu’s set, we kept the lighting and laser rig close to the stage to leave the floor open for the crowd.",
+        "longDescription": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": false,
+        "eventType": "concerts-touring",
+        "performer": "Noizu",
+        "seoTitle": "Noizu at Phi Delt in Boulder",
+        "seoDescription": "Hot Beam supplied and operated a compact stage lighting and laser system for Noizu at Phi Delt in Boulder, Colorado.",
+        "role": "Stage lighting and lasers"
       },
       {
         "id": "charlie-wonder-fox-boiler-room-boulder",
         "slug": "charlie-wonder-fox-boiler-room-boulder",
         "title": "Charlie Wonder at Fox Boiler Room",
-        "client": "Fox Theatre Boiler Room",
-        "location": "Boulder, CO",
+        "client": "",
+        "location": "Boulder, Colorado",
         "eventDate": "2024-04-20",
         "services": [
           "lighting",
           "lasers"
         ],
-        "description": "Lighting and laser execution for Charlie Wonder at the Fox Boiler Room.",
-        "longDescription": "We aligned cueing to the artist set and venue limitations, delivering fast deployment and polished visual moments throughout the event.",
-        "mainImageUrl": "/logo.png",
-        "gallery": [
-          "/logo.png",
-          "/logo-icon.png"
-        ],
-        "featured": false
+        "description": "We ran lighting and laser cues live for Charlie Wonder’s set at Boulder’s Fox Theatre.",
+        "longDescription": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": false,
+        "eventType": "concerts-touring",
+        "performer": "Charlie Wonder",
+        "seoTitle": "Charlie Wonder at Boulder’s Fox Theatre",
+        "seoDescription": "Lighting and lasers for Charlie Wonder’s Fox Boiler Room set at the Fox Theatre in Boulder, Colorado, operated live by Hot Beam Productions.",
+        "role": "Lighting and laser operation"
       },
       {
         "id": "goodneighburs-theta-chi-boulder",
         "slug": "goodneighburs-theta-chi-boulder",
         "title": "Goodneighburs at Theta Chi",
-        "client": "Theta Chi Boulder",
-        "location": "Boulder, CO",
+        "client": "",
+        "location": "Boulder, Colorado",
         "eventDate": "2024-05-11",
         "services": [
           "lighting",
           "lasers"
         ],
-        "description": "Lighting and laser production for Goodneighburs at Theta Chi Boulder.",
-        "longDescription": "We produced a clean, artist-aligned visual program with efficient setup, strong beam architecture, and consistent show control from load-in through final cue.",
-        "mainImageUrl": "/logo-dark.jpg",
-        "gallery": [
-          "/logo-dark.jpg",
-          "/logo.png"
-        ],
-        "featured": false
+        "description": "Hot Beam installed and ran the lighting and lasers for Goodneighburs at Theta Chi in Boulder.",
+        "longDescription": "",
+        "mainImageUrl": "",
+        "gallery": [],
+        "featured": false,
+        "eventType": "concerts-touring",
+        "performer": "Goodneighburs",
+        "seoTitle": "Goodneighburs at Theta Chi in Boulder",
+        "seoDescription": "Hot Beam Productions supplied lighting and lasers for Goodneighburs at Theta Chi in Boulder, Colorado, including setup and live operation.",
+        "role": "Lighting and laser operation"
       }
     ]
   },
   "about": {
     "heading": {
-      "label": "Our Creative Vision",
-      "title": "Built to be Remembered ",
-      "subtitle": "Two best friends with a drive to bring production to a memorial experience. "
+      "label": "About Hot Beam",
+      "title": "Hot Beam Productions",
+      "subtitle": "We’re a full-service live event production company working with artists, promoters, agencies and corporate event teams across the United States."
     },
-    "storyTitle": "Two Lights, Two Friends, One Vision",
+    "storyTitle": "Our work",
     "story": [
-      "Hot Beam is a small, founder-led production team built by working crew who wanted partners that deliver clear plans and fewer surprises.",
-      "The people who scope your show are the same people onsite calling cues and solving problems in real time — one accountable team from first call to final strike.",
-      "We are growing deliberately, taking on the shows we can deliver to a perfect standard, and backing every booking with disciplined communication and reliable follow-through."
+      "Our work takes us from the floor of Boulder’s Fox Theatre to the peaks of Crested Butte. For Odd Mob, we programmed the room’s lighting and lasers. For a private corporate event, we turned a mountainside into a projection screen.",
+      "The people who design our shows also run them. That connection shapes how we plan a stage, light a presenter for camera or adapt a touring show to a new venue."
     ],
     "stats": [
       {
-        "label": "Shows Delivered",
-        "value": "300+"
+        "value": "200+",
+        "label": "Events produced"
       },
       {
-        "label": "Show Completion Rate",
-        "value": "100%"
+        "value": "10",
+        "label": "Core team members"
       },
       {
-        "label": "Certified Laser Safety",
-        "value": "FDA LSO"
+        "value": "10+",
+        "label": "Years operating"
       },
       {
-        "label": "States Toured",
-        "value": "4+"
+        "value": "5",
+        "label": "States served"
       }
     ],
     "values": [
       {
-        "title": "Technical Rigor",
-        "description": "We read riders carefully, model systems before load-in, and document every step. The prep is the show."
+        "title": "Lighting",
+        "description": "We design and program lighting for the stage and the camera, from a touring artist’s set to a keynote address."
       },
       {
-        "title": "Single-Team Accountability",
-        "description": "The team that scopes your show is the team that delivers it. Fewer layers, faster decisions, zero finger-pointing."
+        "title": "Lasers",
+        "description": "Our laser designers create live effects, timecoded shows and custom animations for large-scale projection."
       },
       {
-        "title": "Creative Discipline",
-        "description": "Every design decision follows the show — sightlines, camera needs, cue timing, and the audience experience come first."
+        "title": "Video",
+        "description": "We build LED walls into the stage design and run live cameras, presentations and concert visuals."
       }
     ],
     "partners": [
       {
         "id": "daniel",
         "name": "Daniel Mankin",
-        "role": "Co-Founder · Technical Director",
-        "bio": "Daniel leads system architecture, laser operations, and show programming.",
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/team/1772174172261-22220c4a.jpg",
-        "email": "daniel@hotbeamproductions.com"
+        "role": "Co-Founder · Production Manager",
+        "bio": "Daniel oversees production budgets, technical planning and show operations.",
+        "imageUrl": "",
+        "email": "daniel@hotbeamproductions.com",
+        "laserSafetyOfficer": true
       },
       {
         "id": "beau",
         "name": "Beau Davis",
-        "role": "Co-Founder · Production Manager",
-        "bio": "Beau leads logistics, staffing, and day-of operations, keeping schedules, vendors, and crews aligned from prep through strike. He is FDA LSO certified.",
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/team/1772174206131-4157c605.jpg",
-        "email": "beau@hotbeamproductions.com"
+        "role": "Co-Founder · Laser Designer",
+        "bio": "Beau leads laser design and programming for live performances and custom projection projects.",
+        "imageUrl": "",
+        "email": "beau@hotbeamproductions.com",
+        "laserSafetyOfficer": true
       }
     ],
     "crew": [
       {
         "id": "cam",
-        "name": "Cam",
-        "role": "Production Manager & Lighting Designer",
-        "bio": "Cam runs production logistics and lighting design, from planning through show-day execution.",
+        "name": "Camdan Mead",
+        "role": "Operations Manager & Lighting Designer",
+        "bio": "Camdan oversees operations and leads lighting design and programming.",
         "imageUrl": "",
-        "email": "cam@hotbeamproductions.com"
+        "email": "cam@hotbeamproductions.com",
+        "laserSafetyOfficer": true
       }
     ],
     "closingCta": {
-      "title": "Let's Talk About Your Next Show",
-      "description": "Send us your venue, timeline, and goals. We'll come back with a clear technical plan and a straightforward budget.",
+      "title": "Work with Hot Beam",
+      "description": "Contact our production team about an upcoming show, tour or corporate event.",
       "button": {
-        "label": "Start a Conversation",
-        "href": "/contact"
+        "label": "Request a proposal",
+        "href": "/contact?type=production"
       }
     }
   },
@@ -513,51 +611,83 @@
     "footerNote": "Need a complete list? Request the current inventory sheet and package pricing.",
     "items": [
       {
-        "id": "premium-led-video-wall-system-2-8mm-vx400",
-        "slug": "premium-led-video-wall-system-2-8mm-vx400",
-        "name": "6.5 x 9.8ft Premium LED Video Wall System (2.8mm) with Novastar VX400",
+        "id": "led-video-wall-panel-500mm-2-9mm",
+        "slug": "led-video-wall-panel-500mm-2-9mm",
+        "name": "500 × 500 mm LED Video Wall Panel (2.9 mm)",
         "category": "video",
-        "brand": "Hot Beam Productions",
-        "description": "24-panel 2.8mm LED wall package with Novastar VX400 processing for flicker-free camera and audience playback.",
+        "brand": "",
+        "description": "These square panels fit together in half-meter increments for a single presentation screen or a full stage backdrop. Video processors rent separately.",
         "specs": [
-          "Panel Pixel Pitch: 2.8mm",
-          "Diode Type / Density: SMD1515 / 123,904 pixels per sqm",
-          "Refresh Rate: 3840Hz (Broadcast Standard)",
-          "VX400 Loading Capacity: 2.9 Million Pixels",
-          "VX400 Video Inputs: 2x HDMI 1.3, 2x DVI, 1x 3G-SDI",
-          "VX400 Data Outputs: 4x Gigabit Ethernet, 2x Fiber OPT"
+          "Panel dimensions: 500 × 500 mm",
+          "Pixel pitch: 2.9 mm"
         ],
         "frequentlyRentedTogether": [
+          "novastar-vx400",
           "3m-f34-aluminum-square-truss",
           "heavy-duty-truss-lift-crank-stand",
           "3x3ft-heavy-duty-f34-base-plate"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/premium-led-video-wall-system-2-8mm-vx400.webp",
-        "order": 0
+        "imageUrl": "/equipment/led-panel-500.webp",
+        "referencePhoto": true,
+        "order": 0,
+        "seoTitle": "2.9 mm LED Video Wall Panel Rental",
+        "seoDescription": "Rent 500 × 500 mm LED video wall panels with a 2.9 mm pixel pitch for conferences, concerts and live events in Colorado. Video processing is separate."
+      },
+      {
+        "id": "novastar-vx400",
+        "slug": "novastar-vx400",
+        "name": "NovaStar VX400 LED Video Processor",
+        "category": "video",
+        "brand": "NovaStar",
+        "description": "The VX400 takes video from cameras, computers and playback systems and drives an LED wall of up to 2.6 million pixels.",
+        "specs": [
+          "Pixel capacity: Up to 2.6 million pixels",
+          "Video inputs: 2 × HDMI 1.3, 1 × DVI, 1 × 3G-SDI",
+          "Data outputs: 4 × Gigabit Ethernet, 2 × optical fiber"
+        ],
+        "frequentlyRentedTogether": [
+          "led-video-wall-panel-500mm-2-9mm"
+        ],
+        "imageUrl": "/equipment/novastar-vx400.webp",
+        "order": 0,
+        "seoTitle": "NovaStar VX400 Video Processor Rental",
+        "seoDescription": "Rent a NovaStar VX400 LED wall controller and video processor in Colorado. Supports HDMI, DVI and 3G-SDI sources and up to 2.6 million pixels."
       },
       {
         "id": "pangolin-fb3-laser-control-hardware",
         "slug": "pangolin-fb3-laser-control-hardware",
         "name": "Pangolin FB3 Laser Control Hardware",
-        "category": "lighting",
+        "category": "lasers",
         "brand": "Pangolin",
-        "description": "Pangolin FB3 Laser Control Hardware. One FB3 available with Beyond Essentials License. ",
-        "specs": [],
+        "description": "The FB3 links a computer’s USB port to a laser projector’s ILDA input. The rental includes Pangolin BEYOND Essentials for programming and playback.",
+        "specs": [
+          "Computer connection: USB",
+          "Projector connection: ILDA",
+          "Included license: Pangolin BEYOND Essentials"
+        ],
         "frequentlyRentedTogether": [],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772580949548-c56fe1de.webp",
-        "order": 0
+        "order": 0,
+        "seoTitle": "Pangolin FB3 Laser Controller Rental",
+        "seoDescription": "Pangolin FB3 laser controller rental with a BEYOND Essentials license. Connect a computer to an ILDA projector for laser programming and playback."
       },
       {
         "id": "pangolin-fb4-external",
         "slug": "pangolin-fb4-external",
-        "name": "Pangolin FB4 External ",
+        "name": "Pangolin FB4 External",
         "category": "lasers",
         "brand": "Pangolin",
-        "description": "Pangolin FB4 External with Beyond Advanced License.",
-        "specs": [],
+        "description": "The FB4 External brings an ILDA projector onto the show network. Run laser cues from a lighting console or a computer with the included BEYOND Advanced license.",
+        "specs": [
+          "Controller inputs: Ethernet, Art-Net, DMX",
+          "Projector connection: ILDA",
+          "Included license: Pangolin BEYOND Advanced"
+        ],
         "frequentlyRentedTogether": [],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772580818177-7845c47d.webp",
-        "order": 0
+        "order": 0,
+        "seoTitle": "Pangolin FB4 External Rental",
+        "seoDescription": "Rent the Pangolin FB4 External for network control of ILDA laser projectors. Supports DMX and Art-Net and includes a BEYOND Advanced license."
       },
       {
         "id": "able-archer-20w-rgb-laser-projector-fb4-integrated",
@@ -565,14 +695,14 @@
         "name": "Able Archer 20W RGB Laser Projector (FB4 Integrated)",
         "category": "lasers",
         "brand": "Able",
-        "description": "Command the skyline and dominate festival stages with the Able Archer 20W RGB Laser. Engineered for mega-scale events, this IP65-rated weatherproof projector delivers an immense 20,000mW of pristine laser energy. With an integrated Pangolin FB4 media server, you can trigger complex shows, liquid skies, and custom animations directly via Art-Net, sACN, or Ethernet without the need for cumbersome ILDA cables. The projector features a razor-tight <1.2mrad beam divergence for extreme long-throw visibility and utilizes 30Kpps high-speed scanners for perfectly smooth geometric rendering.",
+        "description": "The Able Archer houses a 20 W RGB laser and Pangolin FB4 controller in a single IP65 enclosure. It accepts cues from the show network or a lighting console.",
         "specs": [
-          "Total Optical Power: ≥20,000mW",
-          "Laser Diode Distribution: 6.4W Red, 6.4W Green, 8W Blue",
-          "Scanning Speed: 30Kpps @ 8°",
-          "Beam Divergence: <1.2mrad",
-          "Control Interfaces: FB4, Art-Net, Ethernet, DMX, ILDA",
-          "Ingress Protection: IP65"
+          "Total optical power: ≥20,000 mW",
+          "Diode power: 6.4 W red, 6.4 W green, 8 W blue",
+          "Scan speed: 30 kpps at 8°",
+          "Beam divergence: <1.2 mrad",
+          "Control: FB4, Art-Net, Ethernet, DMX, ILDA",
+          "Ingress protection: IP65"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer",
@@ -580,27 +710,32 @@
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228428519-8d8ad55c.webp#fp=49.7%2C65.2",
-        "order": 1
+        "order": 1,
+        "seoTitle": "Able Archer 20W FB4 Laser Rental",
+        "seoDescription": "Rent the Able Archer 20W RGB laser with integrated Pangolin FB4 control. Available with a Hot Beam operator or to qualified crews after verification."
       },
       {
         "id": "high-power-10w-rgb-laser-projector",
         "slug": "high-power-10w-rgb-laser-projector",
-        "name": "High-Power 10W RGB Laser Projector",
+        "name": "10W RGB Laser Projector",
         "category": "lasers",
-        "brand": "Generic",
-        "description": "10W RGB laser projector for indoor venues and clubs, with ILDA and DMX control plus smooth color blending.",
+        "brand": "",
+        "description": "This full-color show laser supports ILDA and DMX512 control. Hot Beam also provides laser programming and operation.",
         "specs": [
-          "Total Optical Power: 10,000mW",
-          "Laser Diode Distribution: 3W Red, 3W Green, 4W Blue",
-          "Scanning Speed: 30Kpps @ 8°",
-          "Beam Divergence: <1.5mrad",
-          "Control Interfaces: ILDA, DMX512, Auto, Sound"
+          "Total optical power: 10,000 mW",
+          "Diode power: 3 W red, 3 W green, 4 W blue",
+          "Scan speed: 30 kpps at 8°",
+          "Beam divergence: <1.5 mrad",
+          "Control: ILDA, DMX512, automatic and sound modes"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/high-power-10w-rgb-laser-projector.webp",
-        "order": 2
+        "imageUrl": "/equipment/10w-rgb-projector-reference.webp",
+        "referencePhoto": true,
+        "order": 2,
+        "seoTitle": "10W RGB Laser Projector Rental",
+        "seoDescription": "Rent a 10W RGB laser projector in Colorado with ILDA and DMX512 control. Hot Beam verifies qualifications for equipment-only rentals."
       },
       {
         "id": "lightspace-unicorn-40w-fb4",
@@ -608,7 +743,7 @@
         "name": "LightSpace Unicorn 40W FB4",
         "category": "lasers",
         "brand": "LightSpace",
-        "description": "Full-color RGB laser projector with Pangolin FB4 control for concerts, festivals and corporate events. Contact Hot Beam with your event date and venue for availability and a rental quote.",
+        "description": "The Unicorn pairs a 40 W RGB laser with built-in Pangolin FB4 control. Its IP65 enclosure suits both indoor concert stages and outdoor festival rigs.",
         "specs": [
           "Laser power: 40 W",
           "Laser type: Full-color RGB",
@@ -616,28 +751,32 @@
           "Ingress protection: IP65"
         ],
         "frequentlyRentedTogether": [],
-        "imageUrl": "",
-        "order": 2
+        "imageUrl": "/equipment/lightspace-unicorn-40w-fb4.webp",
+        "order": 2,
+        "seoTitle": "LightSpace Unicorn 40W FB4 Laser Rental",
+        "seoDescription": "LightSpace Unicorn 40W RGB laser rental with Pangolin FB4 control. Available with an operator or to qualified crews after verification."
       },
       {
         "id": "alpha-theta-cdj-3000x-professional-dj-multi-player",
         "slug": "alpha-theta-cdj-3000x-professional-dj-multi-player",
-        "name": "Alpha Theta CDJ-3000x Professional DJ Multi Player",
+        "name": "AlphaTheta CDJ-3000X DJ Player",
         "category": "audio-dj",
-        "brand": "Alpha Theta",
-        "description": "Step into the booth with the undisputed global standard in DJ performance technology. The Alpha Theta CDJ-3000x is driven by an advanced multi-core MPU, ensuring lightning-fast track loading and flawless performance reliability. Navigate your sets intuitively on the massive 10.1-inch capacitive touchscreen, and experience unparalleled sonic purity thanks to the onboard ESS 32-bit DAC, which delivers a breathtaking 115 dB signal-to-noise ratio. With Gigabit PRO DJ LINK networking, dual USB-C ports, and Wi-Fi capability for CloudDirectPlay, the CDJ-3000x is built to command the world's largest festival stages.",
+        "brand": "AlphaTheta",
+        "description": "The CDJ-3000X puts track selection on a 10.1-inch touchscreen. PRO DJ LINK connects multiple players in the booth.",
         "specs": [
-          "Audio Processing Resolution: 96kHz / 32-bit ESS DAC",
-          "Signal-to-Noise Ratio: 115 dB",
-          "Total Harmonic Distortion: 0.0018%",
+          "Audio processing: 96 kHz, 32-bit ESS DAC",
+          "Signal-to-noise ratio: 115 dB",
+          "Total harmonic distortion: 0.0018%",
           "Connectivity: Gigabit PRO DJ LINK, Wi-Fi, USB-C",
-          "Performance Dimensions: 13.6 x 19.3 x 5.1 in"
+          "Dimensions: 13.6 × 19.3 × 5.1 in"
         ],
         "frequentlyRentedTogether": [
           "pioneer-dj-djm-a9-4-channel-professional-mixer"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228695647-a0a4dd17.webp",
-        "order": 3
+        "order": 3,
+        "seoTitle": "AlphaTheta CDJ-3000X DJ Player Rental",
+        "seoDescription": "Rent AlphaTheta CDJ-3000X players for DJ backline in Colorado. Pair multiple decks with a Pioneer DJ DJM-A9 mixer for back-to-back sets."
       },
       {
         "id": "cryofx-co2-jet",
@@ -645,16 +784,18 @@
         "name": "CryoFX CO2 Jet",
         "category": "sfx",
         "brand": "CryoFX",
-        "description": "DMX-driven cryo cannon for stage-impact moments and timed audience hits.",
+        "description": "The CryoFX jet fires short bursts of CO₂ on cue from a lighting console. Use is subject to venue restrictions on special effects.",
         "specs": [
-          "DMX 512",
-          "25 ft Blast",
-          "Liquid CO2 Feed",
-          "IP44"
+          "Control: DMX512",
+          "Plume length: 25 ft",
+          "Supply: Liquid CO₂",
+          "Ingress protection: IP44"
         ],
         "frequentlyRentedTogether": [],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772580740998-dcea3b53.webp",
-        "order": 3
+        "order": 3,
+        "seoTitle": "CryoFX CO2 Jet Rental in Colorado",
+        "seoDescription": "CryoFX CO2 jet rental for concerts and festivals in Colorado. DMX control lets the lighting operator time bursts of CO2 to the show."
       },
       {
         "id": "pioneer-dj-djm-a9-4-channel-professional-mixer",
@@ -662,19 +803,21 @@
         "name": "Pioneer DJ DJM-A9 4-Channel Professional Mixer",
         "category": "audio-dj",
         "brand": "Pioneer DJ",
-        "description": "The heartbeat of the modern DJ booth. The Pioneer DJ DJM-A9 is a next-generation 4-channel mixer engineered for absolute sonic excellence. Utilizing 32-bit ESS Technology A/D and D/A converters, it delivers crystal-clear, high-resolution audio to both the dancefloor and the booth monitors. Designed for seamless artist transitions, the A9 features dual independent headphone outputs for effortless back-to-back sets, a phantom-powered microphone input for studio-grade condenser mics, and an expanded Sound Color FX section. Integrated Bluetooth and Wi-Fi capabilities ensure you are always connected, making this the ultimate mixing hub for any professional deployment.",
+        "description": "Two DJs can cue tracks independently during a back-to-back set. The four-channel DJM-A9 also supplies phantom power for a condenser microphone.",
         "specs": [
-          "Audio Processing Resolution: 96kHz / 32-bit ESS AD/DA",
-          "Signal-to-Noise Ratio: 105 dB (Line)",
-          "Total Harmonic Distortion: <0.005%",
+          "Audio processing: 96 kHz, 32-bit ESS AD/DA",
+          "Signal-to-noise ratio: 105 dB (line)",
+          "Total harmonic distortion: 0.005% (line to master 1)",
           "Connectivity: Dual USB-B/C, Bluetooth, Wi-Fi",
-          "Performance Dimensions: 16.4 x 18.4 x 4.25 in"
+          "Dimensions: 16.4 × 18.4 × 4.25 in"
         ],
         "frequentlyRentedTogether": [
           "alpha-theta-cdj-3000x-professional-dj-multi-player"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228684666-0190df58.webp",
-        "order": 4
+        "order": 4,
+        "seoTitle": "Pioneer DJ DJM-A9 Mixer Rental",
+        "seoDescription": "Rent a Pioneer DJ DJM-A9 four-channel mixer with independent headphone monitoring for two DJs. CDJ-3000X players are also available."
       },
       {
         "id": "artfox-ipstrobe-m-motorized-strobe-wash-ip65",
@@ -682,13 +825,12 @@
         "name": "Artfox IPStrobe M Motorized Strobe & Wash (IP65)",
         "category": "lighting",
         "brand": "Artfox",
-        "description": "Deliver devastating visual impact with the Artfox IPStrobe M. Comparable to the legendary Colorstrike M, this IP65-rated motorized strobe and wash fixture is built to withstand the harshest outdoor festival conditions. It features a blistering 1176W cool-white central strobe tube surrounded by a rich 392W RGB background wash panel, allowing for aggressive strobe blasts and saturated color washes from a single unit. With a lightning-fast 185-degree motorized tilt, full pixel mapping capabilities, and seamless Art-Net/DMX control, the IPStrobe M is the ultimate dynamic effect luminaire.",
+        "description": "The IPStrobe M delivers white strobe hits and a full-color wash. Motorized tilt changes the angle between cues, while pixel control creates patterns across the fixture.",
         "specs": [
-          "Light Source Engine: 1176W White Strobe / 392W RGB",
-          "Beam Optics: 185° Motorized Tilt",
-          "Color Generation: RGB Wash + Pure White Strobe",
-          "Control Protocols: Art-Net, sACN, DMX, RDM",
-          "Ingress Protection: IP65"
+          "Light sources: 1,176 W white strobe, 392 W RGB wash",
+          "Motorized tilt: 185°",
+          "Control: Art-Net, sACN, DMX, RDM",
+          "Ingress protection: IP65"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer",
@@ -697,7 +839,9 @@
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228740429-2f591b3f.webp",
-        "order": 5
+        "order": 5,
+        "seoTitle": "Artfox IPStrobe M LED Strobe Rental",
+        "seoDescription": "Artfox IPStrobe M rental for indoor and outdoor stages in Colorado. This IP65 fixture combines a white strobe, RGB wash, pixel control and motorized tilt."
       },
       {
         "id": "artfox-matrix-hybrid-cmy-460-moving-head",
@@ -705,13 +849,13 @@
         "name": "Artfox Matrix Hybrid CMY 460 Moving Head",
         "category": "lighting",
         "brand": "Artfox",
-        "description": "Maximize your lighting rig's potential with the Artfox Matrix Hybrid CMY 460. This powerful all-in-one moving head is driven by a 460W Cool White LED engine and features a motorized linear zoom ranging from a piercing 4° beam to a broad 30° wash. Engineered for professional lighting designers, it offers incredibly smooth CMY subtractive color mixing, variable CTO/CTB color temperature correction, dual rotating prisms, and dynamic gobo wheels. Whether you need sharp mid-air aerial effects, textured stage spots, or even color washes, the Hybrid CMY 460 delivers uncompromising performance.",
+        "description": "The Matrix Hybrid switches between beam, spot and wash from one position on the rig. Two gobo wheels and rotating prisms shape the projections.",
         "specs": [
-          "Light Source Engine: 460W Cool White LED (8000K)",
-          "Motorized Zoom: 4° to 30°",
-          "Color Generation: CMY Mixing + Variable CTO/CTB",
-          "Control Protocol: DMX512 (25 Channel)",
-          "Ingress Protection: IP20"
+          "Light source: 460 W cool white LED (8,000 K)",
+          "Motorized zoom: 4° to 30°",
+          "Color mixing: CMY with variable CTO and CTB",
+          "Control: DMX512 (25 channels)",
+          "Ingress protection: IP20"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer",
@@ -720,7 +864,9 @@
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228759786-fc6e1123.webp",
-        "order": 6
+        "order": 6,
+        "seoTitle": "Artfox Matrix Hybrid CMY 460 Rental",
+        "seoDescription": "Rent the Artfox Matrix Hybrid CMY 460 moving head for beam, spot and wash effects. Features include CMY color mixing, rotating prisms and two gobo wheels."
       },
       {
         "id": "artfox-solar-7-moving-zoom-wash",
@@ -728,20 +874,22 @@
         "name": "Artfox Solar 7 Moving Zoom Wash",
         "category": "lighting",
         "brand": "Artfox",
-        "description": "Fast, compact, and incredibly bright. The Artfox Solar 7 Moving Wash features seven potent 40W RGBW LEDs capable of producing brilliant, perfectly blended colors. Its motorized linear zoom effortlessly transitions the beam angle from a tight 6° column of light to a wide 45° stage wash, making it an incredibly versatile tool for any rig. Thanks to its lightweight design and advanced 3-phase motors, the Solar 7 executes lightning-fast pan and tilt movements, ensuring it keeps pace with the most demanding, high-energy light shows.",
+        "description": "Motorized zoom takes the Solar 7 from a tight beam to a broad stage wash. For plots that require IP65, specify the Solar IP 7 when requesting a quote.",
         "specs": [
-          "Light Source Engine: 7x 40W RGBW LEDs",
-          "Motorized Zoom: 6° to 45°",
-          "Color Generation: RGBW 4-in-1 Mixing",
-          "Control Protocol: DMX512 (17/22 Channel)",
-          "Ingress Protection: IP20 / IP65 Variants Available"
+          "Light sources: 7 × 40 W RGBW LEDs",
+          "Motorized zoom: 6° to 45° (Solar 7)",
+          "Color mixing: RGBW, 4-in-1",
+          "Control: DMX512, 17 channels (Solar 7) or 17/22 channels (Solar IP 7)",
+          "Ingress protection: IP20 (Solar 7) or IP65 (Solar IP 7)"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer",
           "400a-three-phase-power-distribution-rack"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228781154-654e2f2f.webp",
-        "order": 7
+        "order": 7,
+        "seoTitle": "Artfox Solar 7 Moving Wash Rental",
+        "seoDescription": "Artfox Solar 7 moving wash rental with seven RGBW LEDs and motorized zoom. Ask about the Solar IP 7 for stages that require IP65 fixtures."
       },
       {
         "id": "cryogenic-co2-cannon-jet-includes-75lb-siphon-tank",
@@ -749,16 +897,18 @@
         "name": "Cryogenic CO2 Cannon Jet (Includes 75lb Siphon Tank)",
         "category": "atmospherics",
         "brand": "Hot Beam Productions",
-        "description": "DMX-controlled CO2 jet package that delivers fast, high-impact plumes with an included 75lb siphon tank.",
+        "description": "The cannon produces a vertical CO₂ plume on cue from a DMX console or relay. The rental includes a 75 lb siphon tank.",
         "specs": [
-          "Output Reach: 25 - 35 feet vertical plume",
-          "Consumable Required: Liquid CO2 (75lb Siphon Tank)",
-          "Control Protocol: DMX512 / Standard Relay",
-          "Power Consumption: 250W"
+          "Vertical plume: 25 to 35 ft",
+          "Supply: Liquid CO₂, 75 lb siphon tank included",
+          "Control: DMX512 or standard relay",
+          "Power consumption: 250 W"
         ],
         "frequentlyRentedTogether": [],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/cryogenic-co2-cannon-jet-includes-75lb-siphon-tank.webp",
-        "order": 8
+        "order": 8,
+        "seoTitle": "CO2 Cannon Rental with 75 lb Tank",
+        "seoDescription": "Rent a CO2 stage cannon with a 75 lb siphon tank for concerts and festivals. The vertical jet supports DMX512 or relay control."
       },
       {
         "id": "artfox-1500w-professional-hazer",
@@ -766,12 +916,13 @@
         "name": "Artfox 1500W Professional Hazer",
         "category": "atmospherics",
         "brand": "Artfox",
-        "description": "Maximize the visual impact of your entire lighting and laser rig with the Artfox 1500W Professional Hazer. Unlike standard foggers, this touring-grade hazer outputs a fine, long-lasting mist at a massive 38,000 cubic feet per minute, perfectly illuminating mid-air light beams without smoking out your performers. Built into a rugged flight case, it features a 5-angle adjustable output baffle to work seamlessly with your venue's air currents. It heats up in just 60 seconds and offers full DMX512 control for precise atmospheric management.",
+        "description": "Haze gives lighting and laser beams definition on stage. The Artfox hazer has a directional baffle and offers local or console control.",
         "specs": [
-          "Output Volume: 38,000 cubic feet per minute",
-          "Consumable Required: Professional Haze Fluid (6L Tank)",
-          "Control Protocol: DMX512 (3-pin & 5-pin) / Manual",
-          "Power Consumption: 1500W"
+          "Output: 38,000 cubic feet per minute",
+          "Fluid: Professional haze fluid",
+          "Tank capacity: 6 L",
+          "Control: DMX512 (3-pin and 5-pin) or manual",
+          "Power consumption: 1,500 W"
         ],
         "frequentlyRentedTogether": [
           "artfox-ipstrobe-m-motorized-strobe-wash-ip65",
@@ -779,7 +930,9 @@
           "able-archer-20w-rgb-laser-projector-fb4-integrated"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228798478-54dee85c.webp",
-        "order": 9
+        "order": 9,
+        "seoTitle": "Artfox 1500W Stage Hazer Rental",
+        "seoDescription": "Rent an Artfox 1500W stage hazer for lighting and laser effects. Features include a directional baffle, a 6 L tank and manual or DMX control."
       },
       {
         "id": "3m-f34-aluminum-square-truss",
@@ -787,12 +940,12 @@
         "name": "3m (9.84ft) F34 Aluminum Square Truss",
         "category": "rigging",
         "brand": "F34",
-        "description": "3m F34 square truss segment for main spans, grids, and structural runs.",
+        "description": "The 3 m section forms long, straight runs in lighting grids and stage spans. Conical couplers join the sections.",
         "specs": [
           "Length: 3m (9.84ft)",
-          "Profile: F34 290mm square truss",
-          "Main Tubes: 50mm aluminum",
-          "Wall Thickness: 2mm",
+          "Profile: F34, 290 mm square",
+          "Main tubes: 50 mm aluminum",
+          "Wall thickness: 2 mm",
           "Coupling: Conical quick-lock"
         ],
         "frequentlyRentedTogether": [
@@ -800,28 +953,30 @@
           "heavy-duty-truss-lift-crank-stand"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/3m-f34-aluminum-square-truss.webp",
-        "order": 10
+        "order": 10,
+        "seoTitle": "3m F34 Aluminum Truss Rental",
+        "seoDescription": "Rent 3 m F34 aluminum square truss for stage spans and overhead lighting grids in Colorado. Each section has a 290 mm profile and conical couplers."
       },
       {
-        "id": "1-5m-f34-aluminum-square-truss",
-        "slug": "1-5m-f34-aluminum-square-truss",
-        "name": "1.5m (4.92ft) F34 Aluminum Square Truss",
+        "id": "2m-f34-aluminum-square-truss",
+        "slug": "2m-f34-aluminum-square-truss",
+        "name": "2m (6.56ft) F34 Aluminum Square Truss",
         "category": "rigging",
         "brand": "F34",
-        "description": "1.5m F34 square truss segment for modular builds, totems, and custom span lengths.",
+        "description": "The 2 m F34 section fits shorter spans in a lighting grid or vertical runs in a truss tower.",
         "specs": [
-          "Length: 1.5m (4.92ft)",
-          "Profile: F34 290mm square truss",
-          "Main Tubes: 50mm aluminum",
-          "Wall Thickness: 2mm",
-          "Coupling: Conical hardware included"
+          "Length: 2m (6.56ft)",
+          "Profile: F34, 290 mm square",
+          "Material: Aluminum"
         ],
         "frequentlyRentedTogether": [
           "f34-6-way-junction-corner-block",
           "3x3ft-heavy-duty-f34-base-plate"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1-5m-f34-aluminum-square-truss.webp",
-        "order": 11
+        "imageUrl": "",
+        "order": 11,
+        "seoTitle": "2m F34 Aluminum Truss Rental",
+        "seoDescription": "Rent 2 m F34 aluminum truss for lighting towers and shorter stage spans in Colorado. Each 6.56 ft section has a 290 mm square profile."
       },
       {
         "id": "f34-6-way-junction-corner-block",
@@ -829,18 +984,20 @@
         "name": "F34 6-Way Junction Corner Block",
         "category": "rigging",
         "brand": "F34",
-        "description": "F34 six-way corner block for building multi-direction truss structures and 3D grids.",
+        "description": "This six-way block joins horizontal and vertical F34 truss sections at a corner or grid intersection.",
         "specs": [
           "Connections: 6 directions",
-          "Compatible Profile: F34",
-          "Construction: Heavy-duty aluminum"
+          "Truss profile: F34",
+          "Material: Heavy-duty aluminum"
         ],
         "frequentlyRentedTogether": [
           "3m-f34-aluminum-square-truss",
-          "1-5m-f34-aluminum-square-truss"
+          "2m-f34-aluminum-square-truss"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/f34-6-way-junction-corner-block.webp",
-        "order": 12
+        "order": 12,
+        "seoTitle": "F34 6-Way Truss Corner Block Rental",
+        "seoDescription": "Six-way F34 truss corner block rental for stage grids and lighting towers. Join horizontal spans and vertical sections at one aluminum junction."
       },
       {
         "id": "3x3ft-heavy-duty-f34-base-plate",
@@ -848,10 +1005,10 @@
         "name": "3x3ft Heavy-Duty F34 Base Plate",
         "category": "rigging",
         "brand": "F34",
-        "description": "Heavy-duty 3x3ft base plate for stabilizing larger freestanding truss totems.",
+        "description": "This heavy-duty aluminum base plate gives an F34 lighting tower a 3 × 3 ft footprint. Tower quotes depend on the planned height and fixture load.",
         "specs": [
-          "Footprint: 3x3ft",
-          "Use Case: Heavy totems",
+          "Footprint: 3 × 3 ft",
+          "Application: Heavy-duty F34 truss totems",
           "Material: Aluminum"
         ],
         "frequentlyRentedTogether": [
@@ -859,7 +1016,9 @@
           "heavy-duty-truss-lift-crank-stand"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/3x3ft-heavy-duty-f34-base-plate.webp",
-        "order": 13
+        "order": 13,
+        "seoTitle": "3 × 3 ft F34 Truss Base Plate Rental",
+        "seoDescription": "Rent a heavy-duty 3 × 3 ft aluminum base plate for F34 lighting towers. Matching square truss sections and top plates are available."
       },
       {
         "id": "2x2ft-f34-base-plate",
@@ -867,17 +1026,19 @@
         "name": "2x2ft F34 Base Plate",
         "category": "rigging",
         "brand": "F34",
-        "description": "2x2ft base plate for compact truss totems and lighter fixture loads.",
+        "description": "A compact 2 × 2 ft base leaves more floor space around F34 lighting towers at the stage edge.",
         "specs": [
-          "Footprint: 2x2ft",
-          "Use Case: Standard totems",
+          "Footprint: 2 × 2 ft",
+          "Application: Standard F34 truss totems",
           "Material: Aluminum"
         ],
         "frequentlyRentedTogether": [
-          "1-5m-f34-aluminum-square-truss"
+          "2m-f34-aluminum-square-truss"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/2x2ft-f34-base-plate.webp",
-        "order": 14
+        "order": 14,
+        "seoTitle": "2 × 2 ft F34 Truss Base Plate Rental",
+        "seoDescription": "Rent a 2 × 2 ft aluminum base plate for an F34 truss totem. Compare the compact base with the 3 × 3 ft heavy-duty option."
       },
       {
         "id": "1x1ft-f34-top-plate",
@@ -885,17 +1046,19 @@
         "name": "1x1ft F34 Top Plate",
         "category": "rigging",
         "brand": "F34",
-        "description": "1x1ft top plate for safely mounting fixtures on vertical F34 totems.",
+        "description": "This aluminum plate caps an F34 tower with a square mounting surface for a lighting fixture. Mounting requirements vary by fixture.",
         "specs": [
-          "Footprint: 1x1ft",
-          "Use Case: Fixture mounting",
+          "Footprint: 1 × 1 ft",
+          "Application: Fixture mounting",
           "Material: Aluminum"
         ],
         "frequentlyRentedTogether": [
           "2x2ft-f34-base-plate"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1x1ft-f34-top-plate.webp",
-        "order": 15
+        "order": 15,
+        "seoTitle": "1 × 1 ft F34 Truss Top Plate Rental",
+        "seoDescription": "Rent a 1 × 1 ft aluminum top plate for mounting a lighting fixture on an F34 truss tower. Matching truss sections and base plates are available."
       },
       {
         "id": "24-inch-truss-arm-extension-pole-boom-arm",
@@ -903,17 +1066,19 @@
         "name": "24-inch Truss Arm Extension Pole (Boom Arm)",
         "category": "rigging",
         "brand": "F34",
-        "description": "24-inch truss boom arm for offset fixture mounting and improved focus angles.",
+        "description": "The boom arm offsets a fixture from the main truss for a different lighting angle. Two self-locking clamps fit 2-inch tubing.",
         "specs": [
-          "Length: 24 inches",
-          "Mounting: Dual self-locking clamps",
-          "Truss Compatibility: 2-inch tube"
+          "Length: 24 in",
+          "Mounting: Two self-locking clamps",
+          "Tube diameter: 2 in"
         ],
         "frequentlyRentedTogether": [
           "3m-f34-aluminum-square-truss"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/24-inch-truss-arm-extension-pole-boom-arm.webp",
-        "order": 16
+        "order": 16,
+        "seoTitle": "24-Inch Truss Boom Arm Rental",
+        "seoDescription": "Rent a 24-inch truss boom arm to offset stage lighting fixtures from the main rig. Includes two self-locking clamps for 2-inch tubing."
       },
       {
         "id": "heavy-duty-truss-lift-crank-stand",
@@ -921,19 +1086,20 @@
         "name": "Heavy-Duty Truss Lift / Crank Stand",
         "category": "rigging",
         "brand": "Global Truss",
-        "description": "Elevate your lighting and video rigs safely and efficiently. These heavy-duty multi-mast crank stands provide immense mechanical advantage, allowing a single operator to hoist hundreds of pounds of loaded truss to heights exceeding 13 feet. Featuring an automatic friction brake winch, spring-loaded safety locking pins, and massive adjustable outrigger legs for leveling on uneven terrain, these lifts guarantee absolute structural safety and stability for your event.",
+        "description": "The Global Truss lift has adjustable outriggers for different stage layouts. Maximum height, footprint and load rating depend on the stand model.",
         "specs": [
-          "Lift Capacity: 220 - 330 lbs",
-          "Max Height: 13 - 15 ft",
-          "Safety: Automatic friction brake + lock pins",
-          "Footprint: 59 - 84 inches (adjustable outriggers)"
+          "Maximum height: 13 to 15 ft, depending on model",
+          "Brake and locks: Automatic friction brake and locking pins",
+          "Footprint: 59 to 84 in, adjustable outriggers"
         ],
         "frequentlyRentedTogether": [
           "3m-f34-aluminum-square-truss",
-          "premium-led-video-wall-system-2-8mm-vx400"
+          "led-video-wall-panel-500mm-2-9mm"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228846986-20a6a70c.webp",
-        "order": 17
+        "order": 17,
+        "seoTitle": "Global Truss Crank Stand Rental",
+        "seoDescription": "Global Truss crank stand rental with adjustable outriggers, a friction brake and locking pins. Confirm model, height and load rating with Hot Beam."
       },
       {
         "id": "artfox-4x4ft-modular-stage-deck-adjustable-height",
@@ -941,18 +1107,19 @@
         "name": "Artfox 4x4ft Modular Stage Deck (Adjustable Height)",
         "category": "staging",
         "brand": "Artfox",
-        "description": "Build a rock-solid foundation for your performers. Our premium 4x4-foot stage decks feature an 18mm anti-slip plywood surface capable of supporting a massive 800kg per square meter. The true advantage lies in the infinitely adjustable telescoping legs, which allow you to set the stage height anywhere from 2 to 3.3 feet, making it incredibly easy to achieve a perfectly level stage on uneven outdoor terrain or slopes.",
+        "description": "These 4 × 4 ft decks join to form stages and risers. Telescoping legs set the platform height for performers or presenters.",
         "specs": [
-          "Deck Size: 4x4ft (1.22m x 1.22m)",
-          "Deck Surface: 18mm anti-slip plywood",
-          "Load Rating: 800kg per sqm",
-          "Height Range: 2 - 3.3 ft adjustable"
+          "Deck size: 4 × 4 ft (1.22 × 1.22 m)",
+          "Surface: 18 mm slip-resistant plywood",
+          "Adjustable height: 2 to 3.3 ft"
         ],
         "frequentlyRentedTogether": [
           "artfox-stage-deck-stairs-adjustable"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228834545-7727b0a3.webp",
-        "order": 18
+        "order": 18,
+        "seoTitle": "Artfox 4 × 4 ft Stage Deck Rental",
+        "seoDescription": "Rent Artfox 4 × 4 ft stage decks for modular stages and risers in Colorado. Each deck has telescoping legs and a slip-resistant plywood surface."
       },
       {
         "id": "artfox-stage-deck-stairs-adjustable",
@@ -960,17 +1127,19 @@
         "name": "Artfox Stage Deck Stairs (Adjustable)",
         "category": "staging",
         "brand": "Artfox",
-        "description": "Provide safe, professional access to your stage platform. These heavy-duty stage stairs lock securely into our Artfox 4x4 decks and perfectly match their adjustable heights, ensuring a seamless transition from the venue floor to the performance area.",
+        "description": "The stairs lock directly to Artfox stage decks and adjust to platform heights from 24 to 40 inches.",
         "specs": [
-          "Compatible System: Artfox stage decks",
-          "Height Match: 24 - 40 inches",
-          "Attachment: Mechanical lock-in"
+          "Compatible system: Artfox stage decks",
+          "Deck height: 24 to 40 in",
+          "Attachment: Mechanical lock"
         ],
         "frequentlyRentedTogether": [
           "artfox-4x4ft-modular-stage-deck-adjustable-height"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772225516819-8f7150f1.webp#fp=50.5%2C83",
-        "order": 19
+        "order": 19,
+        "seoTitle": "Artfox Adjustable Stage Stair Rental",
+        "seoDescription": "Rent adjustable Artfox stairs for stage entrances and exits. The stairs lock to modular decks from 24 to 40 inches high."
       },
       {
         "id": "400a-three-phase-power-distribution-rack",
@@ -978,11 +1147,11 @@
         "name": "400A Three-Phase Power Distribution Rack",
         "category": "power",
         "brand": "Hot Beam Productions",
-        "description": "The beating heart of your production's power grid. This heavy-duty 400A Three-Phase Power Distro takes high-capacity Cam-Lok feeds from generators or venue tie-ins and safely routes it to your stage equipment. Featuring built-in circuit breakers for immediate backstage resetting, the unit provides multiple 19-pin Socapex outputs for overhead lighting grids and standard 20A Edison duplexes for stage-level gear. Housed in a rugged 21RU rolling rack, it ensures your rig receives clean, uninterrupted, and perfectly balanced power.",
+        "description": "This rack distributes three-phase stage power from a Cam-Lok feed to Socapex and Edison outputs.",
         "specs": [
-          "Input Connection: 400A Cam-Lok (3 Phase)",
-          "Output Connections: Socapex, NEMA 5-15 Duplex",
-          "Electrical Capacity: 400A total load",
+          "Input: 400 A three-phase Cam-Lok",
+          "Outputs: Socapex and NEMA 5-15 duplex",
+          "Total capacity: 400 A",
           "Housing: 21RU rolling rack"
         ],
         "frequentlyRentedTogether": [
@@ -990,7 +1159,9 @@
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228821549-18ee47f7.webp",
-        "order": 20
+        "order": 20,
+        "seoTitle": "400A Three-Phase Power Distro Rental",
+        "seoDescription": "Rent a 400A three-phase power distribution rack in Colorado. The 21RU rack has a Cam-Lok input, Socapex outputs and Edison receptacles."
       },
       {
         "id": "50ft-socapex-extension-cable-19-pin-12-awg",
@@ -998,19 +1169,21 @@
         "name": "50ft Socapex Extension Cable (19-Pin, 12 AWG)",
         "category": "power",
         "brand": "Hot Beam Productions",
-        "description": "50ft 19-pin Socapex cable for carrying six circuits from distro to truss positions.",
+        "description": "The 50 ft Socapex extension carries six circuits in one cable between the power distribution rack and a lighting position.",
         "specs": [
-          "Length: 50ft",
-          "Connector: 19-Pin (Male to Female)",
-          "Circuit Capacity: 20A per circuit (6 circuits)",
-          "Wire Gauge: 12 AWG copper, PVC jacket"
+          "Length: 50 ft",
+          "Connectors: 19-pin male to 19-pin female",
+          "Circuits: 6 circuits, 20 A per circuit",
+          "Conductors: 12 AWG copper, PVC jacket"
         ],
         "frequentlyRentedTogether": [
           "400a-three-phase-power-distribution-rack",
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/50ft-socapex-extension-cable-19-pin-12-awg.webp",
-        "order": 21
+        "order": 21,
+        "seoTitle": "50 ft 19-Pin Socapex Cable Rental",
+        "seoDescription": "Rent 50 ft Socapex extension cables with 19-pin connectors and 12 AWG copper conductors for stage lighting. Edison breakouts are also available."
       },
       {
         "id": "socapex-breakout-cable-19-pin-to-6x-edison",
@@ -1018,19 +1191,21 @@
         "name": "Socapex Breakout Cable (19-Pin to 6x Edison)",
         "category": "power",
         "brand": "Hot Beam Productions",
-        "description": "19-pin to Edison breakout tail for distributing six local circuits at the truss or stage edge.",
+        "description": "This breakout splits one Socapex feed into six Edison outlets at the truss or stage edge. Confirm the rating of each tail with Hot Beam.",
         "specs": [
-          "Input: 19-Pin male",
-          "Outputs: 6x NEMA 5-15 Edison",
-          "Circuit Capacity: 15A/20A per breakout tail",
-          "Cable Type: 12/3 SJOOW/SJEOOW"
+          "Input: 19-pin male",
+          "Outputs: 6 × NEMA 5-15 Edison",
+          "Circuit rating: Confirm the rating for each tail with Hot Beam",
+          "Cable: 12/3 SJOOW or SJEOOW"
         ],
         "frequentlyRentedTogether": [
           "50ft-socapex-extension-cable-19-pin-12-awg",
           "400a-three-phase-power-distribution-rack"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/socapex-breakout-cable-19-pin-to-6x-edison.webp",
-        "order": 22
+        "order": 22,
+        "seoTitle": "Socapex to 6 Edison Breakout Rental",
+        "seoDescription": "Rent a 19-pin Socapex to six Edison breakout for stage power distribution. Check individual tail ratings and availability with Hot Beam."
       }
     ]
   },
@@ -1042,7 +1217,7 @@
     },
     "nextSteps": [
       "We review your scope and constraints.",
-      "You get a right-sized production plan within one business day.",
+      "We’ll reply within three business days.",
       "If it fits, we lock crew, gear, and timeline with you."
     ],
     "urgentCallout": {
@@ -1053,11 +1228,11 @@
     "cards": [
       {
         "title": "Response Window",
-        "body": "Proposal requests receive a response within one business day. For urgent shows, call directly."
+        "body": "We’ll reply within three business days. For urgent requests, please call."
       },
       {
         "title": "Coverage",
-        "body": "Based in Denver, with regular work across the Front Range, mountain venues, and national tours."
+        "body": "Boulder, Colorado · Available nationwide"
       }
     ],
     "eventTypes": [
