@@ -330,6 +330,21 @@ test("a rejected text retries independently, provider acceptance differs from co
   );
 });
 
+test("missing receipts are flagged instead of sending a second alert", async () => {
+  const entry = newRecord(sample, now, false, true);
+  const due = now.toISOString();
+  entry.deliveries = [undefined, "", " ", undefined].map((providerId) => ({
+    status: "sent", attempts: 1, providerId, retryAt: due,
+  }));
+  let calls = 0;
+  const results = await dispatch(entry, now, async () => {
+    calls++;
+    return Response.json({});
+  });
+  assert.equal(calls, 0);
+  assert.ok(results.every((job) => job.status === "unknown" && !job.retryAt));
+});
+
 test("Twilio uses the restricted key, honors permanent failures and stops queued sends when disabled", async (t) => {
   const keyId = "SK" + "5".repeat(32);
   process.env.TWILIO_API_KEY_SID = keyId;

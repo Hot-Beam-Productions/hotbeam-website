@@ -121,9 +121,11 @@ function Tools({ data }: { data: IntegrationStatus }) {
         icon={MessageSquare}
         state={twilio.status}
         description={
-          twilio.enabled
-            ? "Staff alerts only. Check the outcome for each recipient in inquiry history."
-            : "Staff texts are off. Confirm toll-free approval and staff consent before enabling alerts."
+          !twilio.configured
+            ? "Setup is incomplete. Check the messaging key, sender and staff numbers."
+            : twilio.enabled
+              ? "New inquiries trigger staff texts. Check each recipient’s delivery status in inquiry history."
+              : "The messaging key and staff numbers are set. Sending is off. Check toll-free approval in Twilio before activation."
         }
       >
         <External href={twilio.url}>Console</External>

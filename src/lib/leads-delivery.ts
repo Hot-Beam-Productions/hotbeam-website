@@ -134,6 +134,8 @@ async function attempt(record: RecordData, index: number, now: Date, send: typeo
   const job = record.deliveries[index];
   const poll = job.status === "sent";
   const attempts = job.attempts;
+  // A damaged receipt must never turn a delivery check into a second POST.
+  if (poll && !job.providerId?.trim()) return { status: "unknown", attempts };
   // Turning off staff texts also stops queued retries. Never resend a receipt check.
   if (index > 0 && !poll && process.env.HB_SMS_ENABLED !== "true") return { status: "disabled", attempts };
   const nextPoll = now.getTime() < Date.parse(record.submittedAt) + day * 3;

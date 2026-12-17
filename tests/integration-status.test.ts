@@ -174,4 +174,8 @@ test("no arbitrary link or incomplete mail, analytics or SMS configuration passe
   assert.equal(off.twilio.status, "off");
   assert.equal(off.twilio.configured, false);
   assert.equal(off.posthog.url, "https://eu.posthog.com/project/782");
+  const staged = await integrationStatus({ ...fixture, HB_SMS_ENABLED: "false" }, send);
+  assert.equal(staged.twilio.configured, true);
+  assert.equal(staged.twilio.enabled, false);
+  assert.equal(staged.twilio.status, "off");
 });
