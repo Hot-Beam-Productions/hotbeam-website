@@ -12,6 +12,7 @@ import type {
   Source,
 } from "@/lib/leads-types";
 import { errorMessage, useWorkspace } from "./workspace";
+import { inquiryMailbox } from "@/lib/leads-types";
 
 const labels: Record<InquiryType, string> = {
   production: "Production",
@@ -286,8 +287,8 @@ export function Inquiries({ reports }: { reports: boolean }) {
               </button>
             )}
             <p className="hb-footnote">
-              Replies and follow-ups stay in Gmail at <b>info@hotbeamproductions.com</b>. Admin keeps each
-              submission for 24 months.
+              Website inquiries go to <b>{inquiryMailbox}</b>. Reply in the shared Gmail inbox.
+              Admin keeps each submission for 24 months.
             </p>
           </>
         ))}

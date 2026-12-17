@@ -20,7 +20,7 @@ const events = [
 
 export function referenceOnly(item: RentalItem) {
   return (
-    !!item.imageUrl && (item.referencePhoto || item.imageUrl.split(/[?#]/)[0].endsWith("-reference.webp"))
+    !!item.imageUrl && (item.referencePhoto || /-reference\.(?:webp|jpe?g)$/i.test(item.imageUrl.split(/[?#]/)[0]))
   );
 }
 

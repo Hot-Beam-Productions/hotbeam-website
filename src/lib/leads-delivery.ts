@@ -2,12 +2,11 @@ import { createHmac, randomUUID } from "node:crypto";
 import type { Firestore } from "@google-cloud/firestore";
 import { day, type Delivery, type RecordData } from "./leads-core";
 import { inbox } from "./leads-storage";
-import type { Submission } from "./leads-types";
+import { inquiryMailbox as mailbox, type Submission } from "./leads-types";
 
 const minute = 60_000;
 const maxAttempts = 5;
 const smsKeys = ["HB_SMS_DANIEL", "HB_SMS_BEAU", "HB_SMS_CAMDAN"];
-const mailbox = "info@hotbeamproductions.com";
 
 export function mailContent(record: Submission) {
   const item = record.type === "rental" ? record.sourceItem : record.eventType;
@@ -84,12 +83,16 @@ function providerRequest(
           body: JSON.stringify({ ...mailContent(record), from: env.HB_FROM_EMAIL }),
         };
   }
-  const sid = env.TWILIO_ACCOUNT_SID;
-  const token = env.TWILIO_AUTH_TOKEN;
-  const sender = env.TWILIO_FROM;
+  const sid = env.TWILIO_ACCOUNT_SID?.trim();
+  const keyId = env.TWILIO_API_KEY_SID?.trim();
+  const keySecret = env.TWILIO_API_KEY_SECRET?.trim();
+  // Keep the account in the URL even when using a messaging-only API key.
+  if ((keyId || keySecret) && (!keyId || !/^SK[0-9a-f]{32}$/i.test(keyId) || !keySecret)) return;
+  const token = keySecret || env.TWILIO_AUTH_TOKEN;
+  const sender = env.TWILIO_FROM?.trim();
   if (!sid || !/^AC[0-9a-f]{32}$/i.test(sid) || !token) return;
   const url = "https://api.twilio.com/2010-04-01/Accounts/" + sid + "/Messages";
-  const authorization = "Basic " + Buffer.from(sid + ":" + token).toString("base64");
+  const authorization = "Basic " + Buffer.from((keyId || sid) + ":" + token).toString("base64");
   if (receipt) return { url: url + "/" + encodeURIComponent(receipt) + ".json", headers: { authorization } };
   const numbers = smsKeys.map((k) => env[k]?.trim());
   const recipient = numbers[index - 1];
@@ -98,6 +101,7 @@ function providerRequest(
     !sender ||
     !valid.test(sender) ||
     !recipient ||
+    sender === recipient ||
     !valid.test(recipient) ||
     numbers.indexOf(recipient) !== numbers.lastIndexOf(recipient)
   )
@@ -109,14 +113,7 @@ function providerRequest(
     body: new URLSearchParams({
       To: recipient,
       From: sender,
-      Body:
-        "Hot Beam: New " +
-        record.type +
-        " inquiry " +
-        record.id.slice(0, 8) +
-        ". Check " +
-        mailbox +
-        " or admin.",
+      Body: `Hot Beam Productions received a new ${record.type} inquiry (${record.id.slice(0, 8)}). Check ${mailbox} or admin. Reply STOP to unsubscribe.`,
     }),
   };
 }
@@ -136,6 +133,8 @@ async function attempt(record: RecordData, index: number, now: Date, send: typeo
   const job = record.deliveries[index];
   const poll = job.status === "sent";
   const attempts = job.attempts;
+  // Turning off staff texts also stops queued retries. Never resend a receipt check.
+  if (index > 0 && !poll && process.env.HB_SMS_ENABLED !== "true") return { status: "disabled", attempts };
   const nextPoll = now.getTime() < Date.parse(record.submittedAt) + day * 3;
   const failed = (): Delivery =>
     attempts < maxAttempts
@@ -161,6 +160,8 @@ async function attempt(record: RecordData, index: number, now: Date, send: typeo
       if (poll) return accepted(job.providerId!);
       // A request timeout or ambiguous provider error may have sent a text.
       if (res.status >= 500 || res.status === 408) return { status: "unknown", attempts };
+      // Opt-outs and other permanent SMS rejections must never be retried.
+      if (index > 0 && res.status !== 429) return { status: "failed", attempts };
       return failed();
     }
     const data = await res.json();

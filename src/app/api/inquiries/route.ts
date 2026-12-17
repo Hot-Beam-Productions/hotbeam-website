@@ -4,6 +4,7 @@ import { parseInquiry, matchesRequest, SubmissionConflict, type RecordData } fro
 import { deliver } from "@/lib/leads-delivery";
 import { error, json, readPost, store, verifyChallenge } from "@/lib/leads-http";
 import { inbox } from "@/lib/leads-storage";
+import { inquiryMailbox } from "@/lib/leads-types";
 
 export const runtime = "nodejs";
 
@@ -42,6 +43,6 @@ export async function POST(request: Request) {
         "We already received an earlier version of this request. Please email us any changes.",
         409,
       );
-    return error("We couldn’t confirm receipt. Try again or email info@hotbeamproductions.com.", 503);
+    return error(`We couldn’t confirm receipt. Try again or email ${inquiryMailbox}.`, 503);
   }
 }

@@ -1,4 +1,5 @@
 // Kept separate from the server-only storage and delivery adapters.
+export const inquiryMailbox = "contact@hotbeamproductions.com";
 export const sources = ["organic", "paid", "ai", "social", "referral", "direct"] as const;
 export const inquiryTypes = ["production", "rental", "general"] as const;
 export type InquiryType = (typeof inquiryTypes)[number];

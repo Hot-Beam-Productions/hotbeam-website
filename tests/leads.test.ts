@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 import worker from "../worker-mail/index.mjs";
+import { inquiryMailbox } from "../src/lib/leads-types";
+import data from "../src/data/data.json";
 import { GET as admin } from "../src/app/api/admin/inquiries/route";
 import { GET as maintenance } from "../src/app/api/cron/inquiries/route";
 import { POST as inquire } from "../src/app/api/inquiries/route";
@@ -26,6 +29,7 @@ Object.assign(process.env, {
   TWILIO_ACCOUNT_SID: "AC" + "0".repeat(32),
   TWILIO_AUTH_TOKEN: "fake",
   TWILIO_FROM: "+12025550100",
+  HB_SMS_ENABLED: "true",
   HB_SMS_DANIEL: "+12025550101",
   HB_SMS_BEAU: "+12025550102",
   HB_SMS_CAMDAN: "+12025550103",
@@ -47,6 +51,14 @@ const payload = {
   campaign: "summer-show",
 };
 const sample = parseInquiry(payload)!.submission;
+test("the public address and both mail services use the shared Gmail alias", () => {
+  assert.equal(inquiryMailbox, "contact@hotbeamproductions.com");
+  assert.equal(data.brand.email, inquiryMailbox);
+  for (const dir of ["worker", "worker-mail"]) {
+    const config = readFileSync(join(process.cwd(), dir, "wrangler.toml"), "utf8");
+    assert.ok(config.includes(`destination_address = "${inquiryMailbox}"`));
+  }
+});
 test("signed alerts use the shared inbox, the visitor's reply address and no SMS", async (t) => {
   const secret = randomUUID();
   process.env.HB_MAIL_SECRET = secret;
@@ -66,7 +78,7 @@ test("signed alerts use the shared inbox, the visitor's reply address and no SMS
     });
   });
   assert.equal(messages.length, 1);
-  assert.equal(messages[0].to, "info@hotbeamproductions.com");
+  assert.equal(messages[0].to, inquiryMailbox);
   assert.equal(messages[0].replyTo, sample.email);
   assert.ok(messages[0].text.includes(sample.message));
   assert.deepEqual(result.map((item) => item.status), ["sent", "disabled", "disabled", "disabled"]);
@@ -200,7 +212,7 @@ test("older forms keep product context without storing the challenge", () => {
   assert.equal(mapped.submission.type, "rental");
   assert.ok(!("turnstileToken" in mapped.submission));
   const email = mailContent(mapped.submission);
-  assert.deepEqual(email.to, ["info@hotbeamproductions.com"]);
+  assert.deepEqual(email.to, [inquiryMailbox]);
   assert.equal(email.reply_to, payload.email);
   assert.match(email.subject, /LightSpace Unicorn 40W FB4/);
   assert.match(email.text, /LightSpace Unicorn 40W FB4/);
@@ -281,6 +293,9 @@ test("a rejected text retries independently, provider acceptance differs from co
     }
     const fields = opts?.body as URLSearchParams;
     assert.doesNotMatch(fields.get("Body")!, /planner|wall|example.test/i);
+    assert.ok(fields.get("Body")!.includes(inquiryMailbox));
+    assert.match(fields.get("Body")!, /Reply STOP to unsubscribe/);
+    assert.ok(fields.get("Body")!.length <= 160);
     const target = fields.get("To")!;
     calls.push(target);
     if (target.endsWith("102") && calls.length < 5) return Response.json({}, { status: 429 });
@@ -313,6 +328,37 @@ test("a rejected text retries independently, provider acceptance differs from co
     entry.deliveries.map((j) => j.status),
     ["delivered", "delivered", "delivered", "failed"],
   );
+});
+
+test("Twilio uses the restricted key, honors permanent failures and stops queued sends when disabled", async (t) => {
+  const keyId = "SK" + "5".repeat(32);
+  process.env.TWILIO_API_KEY_SID = keyId;
+  process.env.TWILIO_API_KEY_SECRET = "mock-key";
+  t.after(() => {
+    delete process.env.TWILIO_API_KEY_SID;
+    delete process.env.TWILIO_API_KEY_SECRET;
+    process.env.HB_SMS_ENABLED = "true";
+  });
+  const entry = newRecord(sample, now, false, true);
+  entry.deliveries = claimJobs(entry.deliveries, now);
+  const calls: string[] = [];
+  const results = await dispatch(entry, now, async (url, opts) => {
+    if (String(url).includes("resend.com")) return Response.json({ id: "mail-id" });
+    calls.push(String(url));
+    assert.ok(String(url).includes("/Accounts/" + process.env.TWILIO_ACCOUNT_SID + "/"));
+    const auth = new Headers(opts?.headers).get("Authorization");
+    assert.equal(auth, "Basic " + Buffer.from(keyId + ":mock-key").toString("base64"));
+    return Response.json({ code: 21610 }, { status: 400 });
+  });
+  assert.equal(calls.length, 3);
+  assert.ok(results.slice(1).every(job => job.status === "failed" && !job.retryAt));
+  process.env.HB_SMS_ENABLED = "false";
+  const disabled = await dispatch(entry, now, async () => {
+    calls.push("email");
+    return Response.json({ id: "mail-id" });
+  });
+  assert.equal(calls.length, 4);
+  assert.ok(disabled.slice(1).every(job => job.status === "disabled"));
 });
 
 test("an uncertain send or expired lease is held for review without duplicating an alert", async () => {

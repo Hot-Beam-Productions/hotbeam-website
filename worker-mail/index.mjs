@@ -1,4 +1,4 @@
-const inbox = "info@hotbeamproductions.com";
+const inbox = "contact@hotbeamproductions.com";
 const encoder = new TextEncoder();
 
 // The website claims each job in Firestore before signing it. No visitor can

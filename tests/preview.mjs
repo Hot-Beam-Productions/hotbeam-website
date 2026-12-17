@@ -312,6 +312,7 @@ try {
     assert.equal(await gallery.count(), 2);
     await checkImageFrames(gallery, "cover");
     await go("/rentals");
+    await checkImageFrames(page.locator('main img[src*="f34-2m-reference"]'), "contain");
     await checkImageFrames(page.locator('main img[src*="led-panel-500"]'), "contain");
     await checkImageFrames(page.locator('main img[src*="novastar-vx400"]'), "contain");
     await checkImageFrames(page.locator('aside img[src*="lightspace"]'), "contain");

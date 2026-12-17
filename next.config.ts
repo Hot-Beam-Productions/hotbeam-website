@@ -101,7 +101,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      ...["10w-rgb-projector-reference.webp", "led-panel-500.webp"].map((file) => ({
+      ...["10w-rgb-projector-reference.webp", "led-panel-500.webp", "f34-2m-reference.jpg"].map((file) => ({
         source: "/equipment/" + file,
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       })),

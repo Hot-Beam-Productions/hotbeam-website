@@ -39,6 +39,8 @@ for (const url of urls) {
   assert.equal(res.status, 200, path);
   assert.doesNotMatch(res.headers.get("x-robots-tag") || "", /noindex|nosnippet|none/i, path);
   const html = await res.text();
+  assert.doesNotMatch(html, /info@hotbeamproductions\.com/i, path);
+  assert.match(html, /mailto:contact@hotbeamproductions\.com/i, path);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert.ok(title && description, "Missing fields on " + path);
@@ -135,7 +137,12 @@ for (const url of urls) {
       assert(html.includes('href="' + new URL(credit.url).pathname + '"'));
     }
   }
-  assert.doesNotMatch(JSON.stringify(structured), /10w-rgb-projector-reference|led-panel-500\.webp/);
+  assert.doesNotMatch(JSON.stringify(structured), /10w-rgb-projector-reference|led-panel-500\.webp|f34-2m-reference/);
+  if (path === "/rentals/2m-f34-aluminum-square-truss") {
+    assert.match(html, /f34-2m-reference\.jpg/);
+    assert.match(html, /Reference photo only/);
+    assert.doesNotMatch(html, /<meta [^>]*content="[^"]*f34-2m-reference/);
+  }
   for (const [, href] of html.matchAll(/<a\b[^>]*?href="(\/[^"]*)"/g)) {
     const dest = new URL(href, origin);
     assert(urls.has(origin + dest.pathname), "Broken link " + path + " -> " + href);
@@ -163,7 +170,7 @@ for (const bot of ["bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBo
     assert.doesNotMatch(html, /<meta name="robots" content="(?:noindex|nosnippet)/);
   }
 }
-for (const image of ["10w-rgb-projector-reference.webp", "led-panel-500.webp"]) {
+for (const image of ["10w-rgb-projector-reference.webp", "led-panel-500.webp", "f34-2m-reference.jpg"]) {
   const res = await get("/equipment/" + image);
   assert.equal(res.status, 200);
   assert.match(res.headers.get("x-robots-tag") || "", /noindex/);
@@ -190,6 +197,7 @@ assert.equal((await get("/api/admin/content")).status, 403);
 assert.equal((await get("/api/admin/inquiries")).status, 403);
 assert.equal((await get("/api/cron/inquiries")).status, 403);
 const directory = await (await get("/llms.txt")).text();
+assert.match(directory, /contact@hotbeamproductions\.com/);
 assert.match(directory, /Proppa at the University of Colorado Boulder/);
 assert.doesNotMatch(directory, /one business day|Denver-based|\bbunt\b|\bCU Boulder\b/i);
 console.log(

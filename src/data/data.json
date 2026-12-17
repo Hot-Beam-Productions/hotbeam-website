@@ -7,7 +7,7 @@
     "region": "Front Range + Nationwide",
     "phoneDisplay": "(720) 955-8929",
     "phoneHref": "+17209558929",
-    "email": "info@hotbeamproductions.com",
+    "email": "contact@hotbeamproductions.com",
     "instagramHandle": "@hotbeamproductions",
     "instagramUrl": "https://www.instagram.com/hotbeamproductions/",
     "heroLogo": "/logo.png",
@@ -973,7 +973,8 @@
           "f34-6-way-junction-corner-block",
           "3x3ft-heavy-duty-f34-base-plate"
         ],
-        "imageUrl": "",
+        "imageUrl": "/equipment/f34-2m-reference.jpg",
+        "referencePhoto": true,
         "order": 11,
         "seoTitle": "2m F34 Aluminum Truss Rental",
         "seoDescription": "Rent 2 m F34 aluminum truss for lighting towers and shorter stage spans in Colorado. Each 6.56 ft section has a 290 mm square profile."
