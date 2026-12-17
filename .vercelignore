@@ -15,7 +15,7 @@ worker-ig-refresh/
 docs/
 tests/
 scripts/
-firestore*.json
+firestore.indexes.json
 firestore.rules
 firebase.json
 .firebaserc
