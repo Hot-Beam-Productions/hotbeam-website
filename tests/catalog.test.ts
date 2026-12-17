@@ -169,12 +169,12 @@ test("the Unity replaces the LightSpace without breaking old rental inquiries", 
   const former = "lightspace-unicorn-40w-fb4";
   const unity = items.find((item) => item.slug === "unity-elite-pro-40-fb4")!;
   assert.equal(unity.brand, "Unity");
-  assert.equal(unity.name, "Unity Elite Pro 40 FB4");
+  assert.equal(unity.name, "Unity Elite 40 Pro FB4 IP65");
   assert.equal(unity.imageUrl, "/equipment/unity-elite-pro-40-fb4.webp");
   assert.equal(referenceOnly(unity), false);
   assert(retired(former));
   assert.doesNotMatch(JSON.stringify(items), /lightspace|unicorn/i);
-  for (const value of [former, "LightSpace Unicorn 40W FB4"]) {
+  for (const value of [former, "LightSpace Unicorn 40W FB4", "Unity Elite Pro 40 FB4"]) {
     assert.equal(inquiryRental(items, value), unity);
     assert.equal(inquiryRental([{ ...unity, hidden: true }], value), undefined);
   }

@@ -762,24 +762,24 @@
       {
         "id": "unity-elite-pro-40-fb4",
         "slug": "unity-elite-pro-40-fb4",
-        "name": "Unity Elite Pro 40 FB4",
+        "name": "Unity Elite 40 Pro FB4 IP65",
         "category": "lasers",
         "brand": "Unity",
-        "description": "The Unity Elite Pro 40 is a 40 W RGB laser projector for arena shows and outdoor festivals. Its built-in Pangolin FB4 lets you run cues from a lighting console or a computer.",
+        "description": "The Unity Elite 40 Pro is a 40 W RGB laser projector with an IP65-rated, water-resistant housing for outdoor festivals and arena shows. Its built-in Pangolin FB4 lets you run cues from a lighting console or computer.",
         "specs": [
           "Laser power: 40 W",
           "Laser type: Full-color RGB",
           "Control: Pangolin FB4 with Ethernet, Art-Net, sACN and DMX",
           "Scan speed: 30 kpps at 8°",
           "Scan angle: 45°",
-          "Ingress protection: IP65",
-          "Weight: 22 kg (48.5 lb)"
+          "Dust and water resistance: IP65 (dust-tight and protected against water jets)",
+          "Weight: 22.2 kg (48.9 lb)"
         ],
         "frequentlyRentedTogether": [],
         "imageUrl": "/equipment/unity-elite-pro-40-fb4.webp",
         "order": 2,
-        "seoTitle": "Unity Elite Pro 40 FB4 Laser Rental",
-        "seoDescription": "Rent a Unity Elite Pro 40 FB4 in Colorado. This IP65-rated 40 W RGB laser is available with a Hot Beam operator or to verified, qualified crews."
+        "seoTitle": "Unity Elite 40 Pro FB4 IP65 Laser Rental",
+        "seoDescription": "Rent a water-resistant Unity Elite 40 Pro FB4 laser in Colorado. This IP65-rated 40 W RGB projector is available with an operator or to qualified crews."
       },
       {
         "id": "alpha-theta-cdj-3000x-professional-dj-multi-player",

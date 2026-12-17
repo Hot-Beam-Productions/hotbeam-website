@@ -108,8 +108,12 @@ for (const url of urls) {
     assert(html.includes('href="/rentals/unity-elite-pro-40-fb4"'), path);
   }
   if (path === "/rentals/unity-elite-pro-40-fb4") {
-    assert.match(title, /Unity Elite Pro 40 FB4 Laser Rental/);
-    assert.match(visible, /Unity Elite Pro 40 FB4/);
+    assert.match(title, /Unity Elite 40 Pro FB4 IP65 Laser Rental/);
+    assert.match(visible, /Unity Elite 40 Pro FB4 IP65/);
+    assert.match(visible, /IP65-rated, water-resistant housing/);
+    assert.match(visible, /protected against water jets/);
+    assert.match(description, /water-resistant.*IP65/i);
+    assert.doesNotMatch(visible, /waterproof|submersible/i);
     assert(html.includes(origin + "/equipment/unity-elite-pro-40-fb4.webp"));
     assert(html.includes("item=unity-elite-pro-40-fb4"));
   }

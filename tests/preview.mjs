@@ -138,7 +138,7 @@ try {
   assert.equal(await page.locator('[name="eventType"]').inputValue(), "Corporate Events");
   await complete("Please send an event proposal.");
   await go("/rentals/unity-elite-pro-40-fb4");
-  await page.getByRole("img", { name: "Unity Elite Pro 40 FB4" }).evaluate((image) => image.decode());
+  await page.getByRole("img", { name: "Unity Elite 40 Pro FB4 IP65" }).evaluate((image) => image.decode());
   await page.locator('main a[href*="item="]').first().click();
   await page.waitForURL("**/contact?**");
   assert.match(await page.locator("main").innerText(), /verify qualifications privately/);
@@ -158,7 +158,7 @@ try {
     assert.equal(r.emailStatus, "simulated");
   }
   assert.equal(own.find((i) => i.type === "production").eventType, "Corporate Events");
-  assert.match(own.find((i) => i.type === "rental").sourceItem, /Unity Elite Pro 40 FB4/);
+  assert.match(own.find((i) => i.type === "rental").sourceItem, /Unity Elite 40 Pro FB4 IP65/);
   await go("/admin/inquiries");
   await page
     .getByText("Preview " + runId, { exact: false })
