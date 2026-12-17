@@ -658,40 +658,42 @@
       {
         "id": "novastar-vx400",
         "slug": "novastar-vx400",
-        "name": "NovaStar VX400 LED Video Processor",
+        "name": "NovaStar VX400 All-in-One Controller",
         "category": "video",
         "brand": "NovaStar",
-        "description": "The VX400 takes video from cameras, computers and playback systems and drives an LED wall of up to 2.6 million pixels.",
+        "description": "The NovaStar VX400 combines LED video processing and screen control in one rack unit. Four Ethernet outputs drive up to 2.6 million pixels.",
         "specs": [
           "Pixel capacity: Up to 2.6 million pixels",
           "Video inputs: 2 × HDMI 1.3, 1 × DVI, 1 × 3G-SDI",
-          "Data outputs: 4 × Gigabit Ethernet, 2 × optical fiber"
+          "LED data outputs: 4 × Gigabit Ethernet",
+          "Fiber ports: OPT 1 input or output, OPT 2 output",
+          "Monitor or video output: HDMI 1.3"
         ],
         "frequentlyRentedTogether": [
           "led-video-wall-panel-500mm-2-9mm"
         ],
         "imageUrl": "/equipment/novastar-vx400.webp",
         "order": 0,
-        "seoTitle": "NovaStar VX400 Video Processor Rental",
+        "seoTitle": "NovaStar VX400 LED Wall Controller Rental",
         "seoDescription": "Rent a NovaStar VX400 LED wall controller and video processor in Colorado. Supports HDMI, DVI and 3G-SDI sources and up to 2.6 million pixels."
       },
       {
         "id": "pangolin-fb3-laser-control-hardware",
         "slug": "pangolin-fb3-laser-control-hardware",
-        "name": "Pangolin FB3 Laser Control Hardware",
+        "name": "Pangolin FB3-QS Laser Controller",
         "category": "lasers",
         "brand": "Pangolin",
-        "description": "The FB3 links a computer’s USB port to a laser projector’s ILDA input. The rental includes Pangolin BEYOND Essentials for programming and playback.",
+        "description": "The FB3-QS connects a computer’s USB port to a laser projector’s ILDA input. Hot Beam includes BEYOND Essentials for programming and playback.",
         "specs": [
           "Computer connection: USB",
-          "Projector connection: ILDA",
-          "Included license: Pangolin BEYOND Essentials"
+          "Projector output: ILDA (DB-25)",
+          "Rental software: Pangolin BEYOND Essentials"
         ],
         "frequentlyRentedTogether": [],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772580949548-c56fe1de.webp",
         "order": 0,
-        "seoTitle": "Pangolin FB3 Laser Controller Rental",
-        "seoDescription": "Pangolin FB3 laser controller rental with a BEYOND Essentials license. Connect a computer to an ILDA projector for laser programming and playback."
+        "seoTitle": "Pangolin FB3-QS Laser Controller Rental",
+        "seoDescription": "Rent a Pangolin FB3-QS laser controller with BEYOND Essentials from Hot Beam. Connect a computer over USB to a projector with an ILDA input."
       },
       {
         "id": "pangolin-fb4-external",
@@ -701,9 +703,10 @@
         "brand": "Pangolin",
         "description": "The FB4 External brings an ILDA projector onto the show network. Run laser cues from a lighting console or a computer with the included BEYOND Advanced license.",
         "specs": [
-          "Controller inputs: Ethernet, Art-Net, DMX",
-          "Projector connection: ILDA",
-          "Included license: Pangolin BEYOND Advanced"
+          "Computer connection: Ethernet",
+          "Console control: DMX or Art-Net",
+          "Projector output: ILDA",
+          "Rental software: Pangolin BEYOND Advanced"
         ],
         "frequentlyRentedTogether": [],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772580818177-7845c47d.webp",
@@ -714,17 +717,17 @@
       {
         "id": "able-archer-20w-rgb-laser-projector-fb4-integrated",
         "slug": "able-archer-20w-rgb-laser-projector-fb4-integrated",
-        "name": "Able Archer 20W RGB Laser Projector (FB4 Integrated)",
+        "name": "Able Laser Archer RGB 20000 (20W) with FB4",
         "category": "lasers",
-        "brand": "Able",
-        "description": "The Able Archer houses a 20 W RGB laser and Pangolin FB4 controller in a single IP65 enclosure. It accepts cues from the show network or a lighting console.",
+        "brand": "Able Laser",
+        "description": "The Archer RGB 20000 is a 20 W full-color laser projector. Our units have a built-in Pangolin FB4 for control from a computer or lighting console.",
         "specs": [
-          "Total optical power: ≥20,000 mW",
-          "Diode power: 6.4 W red, 6.4 W green, 8 W blue",
-          "Scan speed: 30 kpps at 8°",
-          "Beam divergence: <1.2 mrad",
-          "Control: FB4, Art-Net, Ethernet, DMX, ILDA",
-          "Ingress protection: IP65"
+          "Laser power: 20 W RGB",
+          "Laser sources: 6 W red, 6 W green, 8 W blue",
+          "Beam divergence: <1.3 mrad (full angle)",
+          "Controller: Integrated Pangolin FB4",
+          "Projector connections: ILDA input and output",
+          "Ingress protection: IP52"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer",
@@ -733,8 +736,8 @@
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228428519-8d8ad55c.webp#fp=49.7%2C65.2",
         "order": 1,
-        "seoTitle": "Able Archer 20W FB4 Laser Rental",
-        "seoDescription": "Rent the Able Archer 20W RGB laser with integrated Pangolin FB4 control. Available with a Hot Beam operator or to qualified crews after verification."
+        "seoTitle": "Able Laser Archer RGB 20000 FB4 Rental",
+        "seoDescription": "Rent an IP52-rated Able Laser Archer RGB 20000 with integrated Pangolin FB4. This 20 W RGB laser is available with an operator or to qualified crews."
       },
       {
         "id": "high-power-10w-rgb-laser-projector",
@@ -742,13 +745,10 @@
         "name": "10W RGB Laser Projector",
         "category": "lasers",
         "brand": "",
-        "description": "This full-color show laser supports ILDA and DMX512 control. Hot Beam also provides laser programming and operation.",
+        "description": "This 10 W full-color projector accepts ILDA and DMX512 control. Laser programming and operation are available with your rental.",
         "specs": [
-          "Total optical power: 10,000 mW",
-          "Diode power: 3 W red, 3 W green, 4 W blue",
-          "Scan speed: 30 kpps at 8°",
-          "Beam divergence: <1.5 mrad",
-          "Control: ILDA, DMX512, automatic and sound modes"
+          "Laser power: 10 W RGB",
+          "Control: ILDA and DMX512"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer"
@@ -789,11 +789,13 @@
         "brand": "AlphaTheta",
         "description": "The CDJ-3000X puts track selection on a 10.1-inch touchscreen. PRO DJ LINK connects multiple players in the booth.",
         "specs": [
-          "Audio processing: 96 kHz, 32-bit ESS DAC",
+          "Display: 10.1-inch touchscreen",
+          "Audio outputs: Analog RCA and coaxial S/PDIF (96 kHz, 24-bit)",
           "Signal-to-noise ratio: 115 dB",
           "Total harmonic distortion: 0.0018%",
-          "Connectivity: Gigabit PRO DJ LINK, Wi-Fi, USB-C",
-          "Dimensions: 13.6 × 19.3 × 5.1 in"
+          "Networking: PRO DJ LINK over LAN, Wi-Fi",
+          "USB ports: 1 × USB-A, 2 × USB-C",
+          "Dimensions (W × D × H): 13.6 × 19.3 × 5.1 in"
         ],
         "frequentlyRentedTogether": [
           "pioneer-dj-djm-a9-4-channel-professional-mixer"
@@ -806,35 +808,36 @@
       {
         "id": "cryofx-co2-jet",
         "slug": "cryofx-co2-jet",
-        "name": "CryoFX CO2 Jet",
+        "name": "CryoFX CO2 Jet DMX 512",
         "category": "sfx",
         "brand": "CryoFX",
-        "description": "The CryoFX jet fires short bursts of CO₂ on cue from a lighting console. Use is subject to venue restrictions on special effects.",
+        "description": "Trigger short bursts of CO₂ from a lighting console. Confirm special effects approval with the venue before requesting a jet.",
         "specs": [
           "Control: DMX512",
-          "Plume length: 25 ft",
-          "Supply: Liquid CO₂",
-          "Ingress protection: IP44"
+          "Supply: Liquid CO₂"
         ],
         "frequentlyRentedTogether": [],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772580740998-dcea3b53.webp",
+        "imageUrl": "/equipment/cryofx-co2-jet-reference.webp",
         "order": 3,
-        "seoTitle": "CryoFX CO2 Jet Rental in Colorado",
-        "seoDescription": "CryoFX CO2 jet rental for concerts and festivals in Colorado. DMX control lets the lighting operator time bursts of CO2 to the show."
+        "seoTitle": "CryoFX DMX CO2 Jet Rental in Colorado",
+        "seoDescription": "Rent a CryoFX CO2 jet with DMX512 control for concert and festival stages in Colorado. Trigger individual bursts from a lighting console.",
+        "referencePhoto": true
       },
       {
         "id": "pioneer-dj-djm-a9-4-channel-professional-mixer",
         "slug": "pioneer-dj-djm-a9-4-channel-professional-mixer",
-        "name": "Pioneer DJ DJM-A9 4-Channel Professional Mixer",
+        "name": "Pioneer DJ DJM-A9 4-Channel Professional DJ Mixer",
         "category": "audio-dj",
         "brand": "Pioneer DJ",
         "description": "Two DJs can cue tracks independently during a back-to-back set. The four-channel DJM-A9 also supplies phantom power for a condenser microphone.",
         "specs": [
-          "Audio processing: 96 kHz, 32-bit ESS AD/DA",
+          "Sample rate: 96 kHz",
+          "Audio conversion: 32-bit ESS on channel inputs, master and booth outputs",
           "Signal-to-noise ratio: 105 dB (line)",
           "Total harmonic distortion: 0.005% (line to master 1)",
-          "Connectivity: Dual USB-B/C, Bluetooth, Wi-Fi",
-          "Dimensions: 16.4 × 18.4 × 4.25 in"
+          "USB ports: 1 × USB-A, 2 × USB-B, 2 × USB-C",
+          "Wireless: Bluetooth audio input and Wi-Fi",
+          "Dimensions (W × D × H): 407.4 × 458.3 × 107.9 mm"
         ],
         "frequentlyRentedTogether": [
           "alpha-theta-cdj-3000x-professional-dj-multi-player"
@@ -847,65 +850,68 @@
       {
         "id": "artfox-ipstrobe-m-motorized-strobe-wash-ip65",
         "slug": "artfox-ipstrobe-m-motorized-strobe-wash-ip65",
-        "name": "Artfox IPStrobe M Motorized Strobe & Wash (IP65)",
+        "name": "ArtFox IPStrobe M Artnet (IP65)",
         "category": "lighting",
-        "brand": "Artfox",
-        "description": "The IPStrobe M delivers white strobe hits and a full-color wash. Motorized tilt changes the angle between cues, while pixel control creates patterns across the fixture.",
+        "brand": "ArtFox",
+        "description": "Two white strobe strips sit between RGB wash panels. Motorized tilt moves the light through 185°, and pixel control lets you chase patterns across the fixture.",
         "specs": [
-          "Light sources: 1,176 W white strobe, 392 W RGB wash",
+          "White strobe: 392 × 3 W LEDs",
+          "RGB wash: 784 × 0.5 W LEDs",
+          "Maximum power consumption: 1,400 W",
           "Motorized tilt: 185°",
-          "Control: Art-Net, sACN, DMX, RDM",
-          "Ingress protection: IP65"
+          "Control: Art-Net, sACN, DMX and RDM",
+          "Dust and water resistance: IP65"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer",
           "400a-three-phase-power-distribution-rack",
-          "50ft-socapex-extension-cable-19-pin-12-awg",
+          "artfox-50ft-19-pin-socapex-extension",
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228740429-2f591b3f.webp",
         "order": 5,
-        "seoTitle": "Artfox IPStrobe M LED Strobe Rental",
-        "seoDescription": "Artfox IPStrobe M rental for indoor and outdoor stages in Colorado. This IP65 fixture combines a white strobe, RGB wash, pixel control and motorized tilt."
+        "seoTitle": "ArtFox IPStrobe M Artnet Rental",
+        "seoDescription": "Rent the ArtFox IPStrobe M Artnet in Colorado. This IP65-rated strobe and RGB wash features motorized tilt, pixel control and two white strobe strips."
       },
       {
         "id": "artfox-matrix-hybrid-cmy-460-moving-head",
         "slug": "artfox-matrix-hybrid-cmy-460-moving-head",
-        "name": "Artfox Matrix Hybrid CMY 460 Moving Head",
+        "name": "ArtFox Matrix Hybrid CMY 460 Moving Head",
         "category": "lighting",
-        "brand": "Artfox",
-        "description": "The Matrix Hybrid switches between beam, spot and wash from one position on the rig. Two gobo wheels and rotating prisms shape the projections.",
+        "brand": "ArtFox",
+        "description": "The Matrix Hybrid CMY 460 switches between a narrow beam, a focused spot and a soft wash. Two gobo wheels and two rotating prisms shape the projections.",
         "specs": [
           "Light source: 460 W cool white LED (8,000 K)",
-          "Motorized zoom: 4° to 30°",
-          "Color mixing: CMY with variable CTO and CTB",
-          "Control: DMX512 (25 channels)",
+          "Optics: Motorized zoom and focus",
+          "Color mixing: CMY",
+          "Gobos: 14 fixed and 7 rotating",
+          "Control: DMX512, 3-pin and 5-pin",
           "Ingress protection: IP20"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer",
           "400a-three-phase-power-distribution-rack",
-          "50ft-socapex-extension-cable-19-pin-12-awg",
+          "artfox-50ft-19-pin-socapex-extension",
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228759786-fc6e1123.webp",
         "order": 6,
-        "seoTitle": "Artfox Matrix Hybrid CMY 460 Rental",
-        "seoDescription": "Rent the Artfox Matrix Hybrid CMY 460 moving head for beam, spot and wash effects. Features include CMY color mixing, rotating prisms and two gobo wheels."
+        "seoTitle": "ArtFox Matrix Hybrid CMY 460 Rental",
+        "seoDescription": "Rent the ArtFox Matrix Hybrid CMY 460 moving head for beam, spot and wash effects. Features include CMY color mixing, rotating prisms and two gobo wheels."
       },
       {
         "id": "artfox-solar-7-moving-zoom-wash",
         "slug": "artfox-solar-7-moving-zoom-wash",
-        "name": "Artfox Solar 7 Moving Zoom Wash",
+        "name": "ArtFox Solar 7 Moving Head Wash",
         "category": "lighting",
-        "brand": "Artfox",
-        "description": "Motorized zoom takes the Solar 7 from a tight beam to a broad stage wash. For plots that require IP65, specify the Solar IP 7 when requesting a quote.",
+        "brand": "ArtFox",
+        "description": "Seven RGBW LEDs give the Solar 7 a full-color wash for indoor stages. Motorized zoom narrows the wash to a 6° beam or opens it to 45°.",
         "specs": [
           "Light sources: 7 × 40 W RGBW LEDs",
-          "Motorized zoom: 6° to 45° (Solar 7)",
-          "Color mixing: RGBW, 4-in-1",
-          "Control: DMX512, 17 channels (Solar 7) or 17/22 channels (Solar IP 7)",
-          "Ingress protection: IP20 (Solar 7) or IP65 (Solar IP 7)"
+          "Motorized zoom: 6° to 45°",
+          "Control: DMX512 (17 channels) and RDM",
+          "Pan / tilt: 540° / 270°",
+          "Ingress protection: IP20"
         ],
         "frequentlyRentedTogether": [
           "artfox-1500w-professional-hazer",
@@ -913,40 +919,22 @@
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228781154-654e2f2f.webp",
         "order": 7,
-        "seoTitle": "Artfox Solar 7 Moving Wash Rental",
-        "seoDescription": "Artfox Solar 7 moving wash rental with seven RGBW LEDs and motorized zoom. Ask about the Solar IP 7 for stages that require IP65 fixtures."
-      },
-      {
-        "id": "cryogenic-co2-cannon-jet-includes-75lb-siphon-tank",
-        "slug": "cryogenic-co2-cannon-jet-includes-75lb-siphon-tank",
-        "name": "Cryogenic CO2 Cannon Jet (Includes 75lb Siphon Tank)",
-        "category": "atmospherics",
-        "brand": "Hot Beam Productions",
-        "description": "The cannon produces a vertical CO₂ plume on cue from a DMX console or relay. The rental includes a 75 lb siphon tank.",
-        "specs": [
-          "Vertical plume: 25 to 35 ft",
-          "Supply: Liquid CO₂, 75 lb siphon tank included",
-          "Control: DMX512 or standard relay",
-          "Power consumption: 250 W"
-        ],
-        "frequentlyRentedTogether": [],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/cryogenic-co2-cannon-jet-includes-75lb-siphon-tank.webp",
-        "order": 8,
-        "seoTitle": "CO2 Cannon Rental with 75 lb Tank",
-        "seoDescription": "Rent a CO2 stage cannon with a 75 lb siphon tank for concerts and festivals. The vertical jet supports DMX512 or relay control."
+        "seoTitle": "ArtFox Solar 7 Moving Wash Rental",
+        "seoDescription": "Rent the ArtFox Solar 7 for indoor stages in Colorado. This IP20 moving head features seven 40 W RGBW LEDs, 6° to 45° zoom and 17-channel DMX control."
       },
       {
         "id": "artfox-1500w-professional-hazer",
         "slug": "artfox-1500w-professional-hazer",
-        "name": "Artfox 1500W Professional Hazer",
+        "name": "ArtFox Haze Pro F4 1500W Hazer",
         "category": "atmospherics",
-        "brand": "Artfox",
-        "description": "Haze gives lighting and laser beams definition on stage. The Artfox hazer has a directional baffle and offers local or console control.",
+        "brand": "ArtFox",
+        "description": "The Haze Pro F4 produces haze for stage lighting and laser shows. Set the output angle at the machine and control the haze locally or from a DMX console.",
         "specs": [
           "Output: 38,000 cubic feet per minute",
-          "Fluid: Professional haze fluid",
+          "Output direction: Five adjustable angles",
+          "Fluid: Haze fluid",
           "Tank capacity: 6 L",
-          "Control: DMX512 (3-pin and 5-pin) or manual",
+          "Control: Manual or DMX512 (3-pin and 5-pin)",
           "Power consumption: 1,500 W"
         ],
         "frequentlyRentedTogether": [
@@ -956,282 +944,280 @@
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228798478-54dee85c.webp",
         "order": 9,
-        "seoTitle": "Artfox 1500W Stage Hazer Rental",
-        "seoDescription": "Rent an Artfox 1500W stage hazer for lighting and laser effects. Features include a directional baffle, a 6 L tank and manual or DMX control."
+        "seoTitle": "ArtFox Haze Pro F4 Hazer Rental",
+        "seoDescription": "Rent the ArtFox Haze Pro F4 1500W hazer for concerts and events in Colorado. It has a 6 L tank, five output angles and manual or DMX control."
       },
       {
         "id": "3m-f34-aluminum-square-truss",
         "slug": "3m-f34-aluminum-square-truss",
-        "name": "3m (9.84ft) F34 Aluminum Square Truss",
+        "name": "ProX XT-SQ984 3 m F34 Square Truss",
         "category": "rigging",
-        "brand": "F34",
-        "description": "The 3 m section forms long, straight runs in lighting grids and stage spans. Conical couplers join the sections.",
+        "brand": "ProX",
+        "description": "The 3 m ProX XT-SQ984 is a straight section of aluminum F34 truss for stage spans and lighting grids. Conical couplers connect adjacent sections.",
         "specs": [
-          "Length: 3m (9.84ft)",
+          "Length: 3 m (9.84 ft)",
           "Profile: F34, 290 mm square",
           "Main tubes: 50 mm aluminum",
           "Wall thickness: 2 mm",
-          "Coupling: Conical quick-lock"
+          "Connection: Conical couplers"
         ],
         "frequentlyRentedTogether": [
           "f34-6-way-junction-corner-block",
           "heavy-duty-truss-lift-crank-stand"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/3m-f34-aluminum-square-truss.webp",
+        "imageUrl": "/equipment/prox-xt-sq984.webp",
         "order": 10,
-        "seoTitle": "3m F34 Aluminum Truss Rental",
-        "seoDescription": "Rent 3 m F34 aluminum square truss for stage spans and overhead lighting grids in Colorado. Each section has a 290 mm profile and conical couplers."
+        "seoTitle": "ProX XT-SQ984 3 m F34 Square Truss Rental",
+        "seoDescription": "The 3 m ProX XT-SQ984 is a straight section of aluminum F34 truss for stage spans and lighting grids. Conical couplers connect adjacent sections."
       },
       {
         "id": "2m-f34-aluminum-square-truss",
         "slug": "2m-f34-aluminum-square-truss",
-        "name": "2m (6.56ft) F34 Aluminum Square Truss",
+        "name": "ProX XT-SQ656 2 m F34 Square Truss",
         "category": "rigging",
-        "brand": "F34",
-        "description": "The 2 m F34 section fits shorter spans in a lighting grid or vertical runs in a truss tower.",
+        "brand": "ProX",
+        "description": "This 2 m section of ProX F34 aluminum truss connects to straight sections and junction blocks with conical couplers.",
         "specs": [
-          "Length: 2m (6.56ft)",
+          "Length: 2 m (6.56 ft)",
           "Profile: F34, 290 mm square",
-          "Material: Aluminum"
+          "Main tubes: 50 mm aluminum",
+          "Connection: Conical couplers"
         ],
         "frequentlyRentedTogether": [
           "f34-6-way-junction-corner-block",
           "3x3ft-heavy-duty-f34-base-plate"
         ],
-        "imageUrl": "/equipment/f34-2m-reference.jpg",
-        "referencePhoto": true,
+        "imageUrl": "/equipment/prox-xt-sq656.webp",
         "order": 11,
-        "seoTitle": "2m F34 Aluminum Truss Rental",
-        "seoDescription": "Rent 2 m F34 aluminum truss for lighting towers and shorter stage spans in Colorado. Each 6.56 ft section has a 290 mm square profile."
+        "seoTitle": "ProX XT-SQ656 2 m F34 Square Truss Rental",
+        "seoDescription": "Rent ProX XT-SQ656 2 m aluminum truss in Colorado. The F34 square profile fits matching ProX junction blocks and base plates."
       },
       {
         "id": "f34-6-way-junction-corner-block",
         "slug": "f34-6-way-junction-corner-block",
-        "name": "F34 6-Way Junction Corner Block",
+        "name": "ProX XT-JB6W F34 6-Way Junction Block",
         "category": "rigging",
-        "brand": "F34",
-        "description": "This six-way block joins horizontal and vertical F34 truss sections at a corner or grid intersection.",
+        "brand": "ProX",
+        "description": "This six-way ProX junction block joins horizontal and vertical sections of F34 truss at corners and grid intersections.",
         "specs": [
-          "Connections: 6 directions",
+          "Connection positions: 6",
           "Truss profile: F34",
-          "Material: Heavy-duty aluminum"
+          "Material: Aluminum"
         ],
         "frequentlyRentedTogether": [
           "3m-f34-aluminum-square-truss",
           "2m-f34-aluminum-square-truss"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/f34-6-way-junction-corner-block.webp",
+        "imageUrl": "/equipment/prox-xt-jb6w-reference.webp",
         "order": 12,
-        "seoTitle": "F34 6-Way Truss Corner Block Rental",
-        "seoDescription": "Six-way F34 truss corner block rental for stage grids and lighting towers. Join horizontal spans and vertical sections at one aluminum junction."
+        "seoTitle": "ProX XT-JB6W F34 6-Way Junction Block Rental",
+        "seoDescription": "This six-way ProX junction block joins horizontal and vertical sections of F34 truss at corners and grid intersections.",
+        "referencePhoto": true
       },
       {
         "id": "3x3ft-heavy-duty-f34-base-plate",
         "slug": "3x3ft-heavy-duty-f34-base-plate",
-        "name": "3x3ft Heavy-Duty F34 Base Plate",
+        "name": "ProX 3 × 3 ft F34 Base Plate",
         "category": "rigging",
-        "brand": "F34",
-        "description": "This heavy-duty aluminum base plate gives an F34 lighting tower a 3 × 3 ft footprint. Tower quotes depend on the planned height and fixture load.",
+        "brand": "ProX",
+        "description": "This 36-inch square ProX plate forms the base of an F34 truss tower. Include your planned tower height and fixture list when requesting a quote.",
         "specs": [
-          "Footprint: 3 × 3 ft",
-          "Application: Heavy-duty F34 truss totems",
-          "Material: Aluminum"
+          "Footprint: 36 × 36 in",
+          "Truss profile: F34"
         ],
         "frequentlyRentedTogether": [
           "3m-f34-aluminum-square-truss",
           "heavy-duty-truss-lift-crank-stand"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/3x3ft-heavy-duty-f34-base-plate.webp",
+        "imageUrl": "/equipment/prox-f34-36in-base-reference.webp",
         "order": 13,
-        "seoTitle": "3 × 3 ft F34 Truss Base Plate Rental",
-        "seoDescription": "Rent a heavy-duty 3 × 3 ft aluminum base plate for F34 lighting towers. Matching square truss sections and top plates are available."
+        "seoTitle": "ProX 3 × 3 ft F34 Base Plate Rental",
+        "seoDescription": "This 36-inch square ProX plate forms the base of an F34 truss tower. A 24-inch plate is also available.",
+        "referencePhoto": true
       },
       {
         "id": "2x2ft-f34-base-plate",
         "slug": "2x2ft-f34-base-plate",
-        "name": "2x2ft F34 Base Plate",
+        "name": "ProX 2 × 2 ft F34 Base Plate",
         "category": "rigging",
-        "brand": "F34",
-        "description": "A compact 2 × 2 ft base leaves more floor space around F34 lighting towers at the stage edge.",
+        "brand": "ProX",
+        "description": "This 24-inch square base plate connects to ProX F34 truss. Send us your tower height and fixture list so we can review the setup.",
         "specs": [
-          "Footprint: 2 × 2 ft",
-          "Application: Standard F34 truss totems",
-          "Material: Aluminum"
+          "Footprint: 24 × 24 in",
+          "Truss profile: F34"
         ],
         "frequentlyRentedTogether": [
           "2m-f34-aluminum-square-truss"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/2x2ft-f34-base-plate.webp",
+        "imageUrl": "/equipment/prox-f34-24in-base-reference.webp",
         "order": 14,
-        "seoTitle": "2 × 2 ft F34 Truss Base Plate Rental",
-        "seoDescription": "Rent a 2 × 2 ft aluminum base plate for an F34 truss totem. Compare the compact base with the 3 × 3 ft heavy-duty option."
+        "seoTitle": "ProX 2 × 2 ft F34 Base Plate Rental",
+        "seoDescription": "The 24-inch square ProX plate is the smaller of our two F34 tower bases. Its footprint is 2 × 2 ft.",
+        "referencePhoto": true
       },
       {
         "id": "1x1ft-f34-top-plate",
         "slug": "1x1ft-f34-top-plate",
-        "name": "1x1ft F34 Top Plate",
+        "name": "ProX 1 × 1 ft F34 Top Plate",
         "category": "rigging",
-        "brand": "F34",
-        "description": "This aluminum plate caps an F34 tower with a square mounting surface for a lighting fixture. Mounting requirements vary by fixture.",
+        "brand": "ProX",
+        "description": "This 12-inch square aluminum plate provides a mounting surface for a light fixture at the top of a ProX F34 tower.",
         "specs": [
-          "Footprint: 1 × 1 ft",
-          "Application: Fixture mounting",
-          "Material: Aluminum"
+          "Footprint: 12 × 12 in",
+          "Material: Aluminum",
+          "Truss profile: F34"
         ],
         "frequentlyRentedTogether": [
           "2x2ft-f34-base-plate"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1x1ft-f34-top-plate.webp",
+        "imageUrl": "/equipment/prox-f34-12in-top-reference.webp",
         "order": 15,
-        "seoTitle": "1 × 1 ft F34 Truss Top Plate Rental",
-        "seoDescription": "Rent a 1 × 1 ft aluminum top plate for mounting a lighting fixture on an F34 truss tower. Matching truss sections and base plates are available."
+        "seoTitle": "ProX 1 × 1 ft F34 Top Plate Rental",
+        "seoDescription": "This 12-inch square aluminum plate provides a mounting surface for a light fixture at the top of a ProX F34 tower.",
+        "referencePhoto": true
       },
       {
         "id": "24-inch-truss-arm-extension-pole-boom-arm",
         "slug": "24-inch-truss-arm-extension-pole-boom-arm",
-        "name": "24-inch Truss Arm Extension Pole (Boom Arm)",
+        "name": "ProX XT-DC24 24-Inch Truss Boom Arm",
         "category": "rigging",
-        "brand": "F34",
-        "description": "The boom arm offsets a fixture from the main truss for a different lighting angle. Two self-locking clamps fit 2-inch tubing.",
+        "brand": "ProX",
+        "description": "The ProX XT-DC24 positions a lighting fixture away from the main truss. Two self-locking clamps attach the 24-inch aluminum arm to the truss.",
         "specs": [
           "Length: 24 in",
+          "Arm outside diameter: 2 in",
           "Mounting: Two self-locking clamps",
-          "Tube diameter: 2 in"
+          "Material: Aluminum"
         ],
         "frequentlyRentedTogether": [
           "3m-f34-aluminum-square-truss"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/24-inch-truss-arm-extension-pole-boom-arm.webp",
+        "imageUrl": "/equipment/prox-xt-dc24.webp",
         "order": 16,
-        "seoTitle": "24-Inch Truss Boom Arm Rental",
-        "seoDescription": "Rent a 24-inch truss boom arm to offset stage lighting fixtures from the main rig. Includes two self-locking clamps for 2-inch tubing."
+        "seoTitle": "ProX XT-DC24 24-Inch Truss Boom Arm Rental",
+        "seoDescription": "The ProX XT-DC24 positions a lighting fixture away from the main truss. Two self-locking clamps attach the 24-inch aluminum arm to the truss."
       },
       {
         "id": "heavy-duty-truss-lift-crank-stand",
         "slug": "heavy-duty-truss-lift-crank-stand",
-        "name": "Heavy-Duty Truss Lift / Crank Stand",
+        "name": "Crank-Up Truss Lift",
         "category": "rigging",
-        "brand": "Global Truss",
-        "description": "The Global Truss lift has adjustable outriggers for different stage layouts. Maximum height, footprint and load rating depend on the stand model.",
+        "brand": "",
+        "description": "This manual winch stand raises and lowers stage truss. Send us the span, load and trim height so our crew can check the lift and adapter for your setup.",
         "specs": [
-          "Maximum height: 13 to 15 ft, depending on model",
-          "Brake and locks: Automatic friction brake and locking pins",
-          "Footprint: 59 to 84 in, adjustable outriggers"
+          "Operation: Manual winch",
+          "Application: Truss lifting"
         ],
         "frequentlyRentedTogether": [
           "3m-f34-aluminum-square-truss",
           "led-video-wall-panel-500mm-2-9mm"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228846986-20a6a70c.webp",
+        "imageUrl": "/equipment/crank-up-truss-lift-reference.webp",
         "order": 17,
-        "seoTitle": "Global Truss Crank Stand Rental",
-        "seoDescription": "Global Truss crank stand rental with adjustable outriggers, a friction brake and locking pins. Confirm model, height and load rating with Hot Beam."
+        "seoTitle": "Crank-Up Truss Lift Rental",
+        "seoDescription": "Request a crank-up truss lift for stage lighting in Colorado. Include your proposed trim height, span and load when requesting a quote.",
+        "referencePhoto": true
       },
       {
         "id": "artfox-4x4ft-modular-stage-deck-adjustable-height",
         "slug": "artfox-4x4ft-modular-stage-deck-adjustable-height",
-        "name": "Artfox 4x4ft Modular Stage Deck (Adjustable Height)",
+        "name": "ArtFox Easy Stage 4 × 4 ft Adjustable Deck",
         "category": "staging",
-        "brand": "Artfox",
-        "description": "These 4 × 4 ft decks join to form stages and risers. Telescoping legs set the platform height for performers or presenters.",
+        "brand": "ArtFox",
+        "description": "Join 4 × 4 ft Easy Stage decks to build a stage or riser. Adjustable legs set the platform height, and each foot allows fine leveling.",
         "specs": [
           "Deck size: 4 × 4 ft (1.22 × 1.22 m)",
           "Surface: 18 mm slip-resistant plywood",
-          "Adjustable height: 2 to 3.3 ft"
+          "Legs: Adjustable height with leveling feet"
         ],
         "frequentlyRentedTogether": [
-          "artfox-stage-deck-stairs-adjustable"
+          "artfox-easy-stage-stairs"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228834545-7727b0a3.webp",
         "order": 18,
-        "seoTitle": "Artfox 4 × 4 ft Stage Deck Rental",
-        "seoDescription": "Rent Artfox 4 × 4 ft stage decks for modular stages and risers in Colorado. Each deck has telescoping legs and a slip-resistant plywood surface."
+        "seoTitle": "ArtFox Easy Stage 4 × 4 ft Deck Rental",
+        "seoDescription": "Rent ArtFox Easy Stage 4 × 4 ft decks in Colorado for stages and risers. Each deck has adjustable legs and a slip-resistant plywood surface."
       },
       {
-        "id": "artfox-stage-deck-stairs-adjustable",
-        "slug": "artfox-stage-deck-stairs-adjustable",
-        "name": "Artfox Stage Deck Stairs (Adjustable)",
+        "id": "artfox-easy-stage-stairs",
+        "slug": "artfox-easy-stage-stairs",
+        "name": "ArtFox Easy Stage Stairs",
         "category": "staging",
-        "brand": "Artfox",
-        "description": "The stairs lock directly to Artfox stage decks and adjust to platform heights from 24 to 40 inches.",
+        "brand": "ArtFox",
+        "description": "These stairs fit the ArtFox Easy Stage platform. Include the deck height in your inquiry so we can confirm the fit.",
         "specs": [
-          "Compatible system: Artfox stage decks",
-          "Deck height: 24 to 40 in",
-          "Attachment: Mechanical lock"
+          "Compatible system: ArtFox Easy Stage"
         ],
         "frequentlyRentedTogether": [
           "artfox-4x4ft-modular-stage-deck-adjustable-height"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772225516819-8f7150f1.webp#fp=50.5%2C83",
         "order": 19,
-        "seoTitle": "Artfox Adjustable Stage Stair Rental",
-        "seoDescription": "Rent adjustable Artfox stairs for stage entrances and exits. The stairs lock to modular decks from 24 to 40 inches high."
+        "seoTitle": "ArtFox Easy Stage Stair Rental",
+        "seoDescription": "Rent stairs for an ArtFox Easy Stage platform in Colorado. Send your stage height and the number of access points with your rental inquiry."
       },
       {
         "id": "400a-three-phase-power-distribution-rack",
         "slug": "400a-three-phase-power-distribution-rack",
-        "name": "400A Three-Phase Power Distribution Rack",
+        "name": "ArtFox 400 A Three-Phase Power Distro",
         "category": "power",
-        "brand": "Hot Beam Productions",
-        "description": "This rack distributes three-phase stage power from a Cam-Lok feed to Socapex and Edison outputs.",
+        "brand": "ArtFox",
+        "description": "This 21U rolling rack distributes three-phase power to stage lighting and video systems. Send your power plan so we can confirm the outlet layout and voltages.",
         "specs": [
-          "Input: 400 A three-phase Cam-Lok",
-          "Outputs: Socapex and NEMA 5-15 duplex",
-          "Total capacity: 400 A",
-          "Housing: 21RU rolling rack"
+          "Input: 400 A three-phase, cam-style connectors",
+          "Outputs: 19-pin Socapex and duplex Edison",
+          "Rack size: 21U"
         ],
         "frequentlyRentedTogether": [
-          "50ft-socapex-extension-cable-19-pin-12-awg",
+          "artfox-50ft-19-pin-socapex-extension",
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
         "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/1772228821549-18ee47f7.webp",
         "order": 20,
-        "seoTitle": "400A Three-Phase Power Distro Rental",
-        "seoDescription": "Rent a 400A three-phase power distribution rack in Colorado. The 21RU rack has a Cam-Lok input, Socapex outputs and Edison receptacles."
+        "seoTitle": "ArtFox 400 A Three-Phase Power Distro Rental",
+        "seoDescription": "Rent an ArtFox 400 A three-phase power distribution rack in Colorado. The 21U rolling rack has cam-style inputs, Socapex outputs and duplex Edison outlets."
       },
       {
-        "id": "50ft-socapex-extension-cable-19-pin-12-awg",
-        "slug": "50ft-socapex-extension-cable-19-pin-12-awg",
-        "name": "50ft Socapex Extension Cable (19-Pin, 12 AWG)",
+        "id": "artfox-50ft-19-pin-socapex-extension",
+        "slug": "artfox-50ft-19-pin-socapex-extension",
+        "name": "ArtFox 50 ft 19-Pin Socapex Extension Cable",
         "category": "power",
-        "brand": "Hot Beam Productions",
-        "description": "The 50 ft Socapex extension carries six circuits in one cable between the power distribution rack and a lighting position.",
+        "brand": "ArtFox",
+        "description": "This 50 ft cable extends a 19-pin power feed from the distribution rack to a stage box or breakout. The photo shows the two connector ends.",
         "specs": [
           "Length: 50 ft",
-          "Connectors: 19-pin male to 19-pin female",
-          "Circuits: 6 circuits, 20 A per circuit",
-          "Conductors: 12 AWG copper, PVC jacket"
+          "Connectors: 19-pin Socapex male to female"
         ],
         "frequentlyRentedTogether": [
           "400a-three-phase-power-distribution-rack",
           "socapex-breakout-cable-19-pin-to-6x-edison"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/50ft-socapex-extension-cable-19-pin-12-awg.webp",
+        "imageUrl": "/equipment/artfox-socapex-extension-reference.webp",
         "order": 21,
-        "seoTitle": "50 ft 19-Pin Socapex Cable Rental",
-        "seoDescription": "Rent 50 ft Socapex extension cables with 19-pin connectors and 12 AWG copper conductors for stage lighting. Edison breakouts are also available."
+        "seoTitle": "ArtFox 50 ft Socapex Extension Cable Rental",
+        "seoDescription": "Rent a 50 ft ArtFox Socapex extension cable for stage power distribution. The cable has a male 19-pin connector at one end and a female connector at the other.",
+        "referencePhoto": true
       },
       {
         "id": "socapex-breakout-cable-19-pin-to-6x-edison",
         "slug": "socapex-breakout-cable-19-pin-to-6x-edison",
-        "name": "Socapex Breakout Cable (19-Pin to 6x Edison)",
+        "name": "ArtFox 19-Pin Socapex to 6 Edison Breakout",
         "category": "power",
-        "brand": "Hot Beam Productions",
-        "description": "This breakout splits one Socapex feed into six Edison outlets at the truss or stage edge. Confirm the rating of each tail with Hot Beam.",
+        "brand": "ArtFox",
+        "description": "This breakout splits a 19-pin Socapex feed into six Edison outlets. Include your power requirements so we can confirm the connector configuration.",
         "specs": [
-          "Input: 19-pin male",
-          "Outputs: 6 × NEMA 5-15 Edison",
-          "Circuit rating: Confirm the rating for each tail with Hot Beam",
-          "Cable: 12/3 SJOOW or SJEOOW"
+          "Connection: 19-pin Socapex",
+          "Outputs: 6 Edison outlets"
         ],
         "frequentlyRentedTogether": [
-          "50ft-socapex-extension-cable-19-pin-12-awg",
+          "artfox-50ft-19-pin-socapex-extension",
           "400a-three-phase-power-distribution-rack"
         ],
-        "imageUrl": "https://pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev/rentals/socapex-breakout-cable-19-pin-to-6x-edison.webp",
+        "imageUrl": "/equipment/artfox-socapex-breakout-reference.webp",
         "order": 22,
-        "seoTitle": "Socapex to 6 Edison Breakout Rental",
-        "seoDescription": "Rent a 19-pin Socapex to six Edison breakout for stage power distribution. Check individual tail ratings and availability with Hot Beam."
+        "seoTitle": "ArtFox Socapex to 6 Edison Breakout Rental",
+        "seoDescription": "Rent an ArtFox 19-pin Socapex breakout with six Edison outlets for stage power distribution in Colorado.",
+        "referencePhoto": true
       }
     ]
   },

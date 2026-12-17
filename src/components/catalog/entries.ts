@@ -1,3 +1,4 @@
+import rentalRedirects from "@/data/rental-redirects.json";
 import type { ProjectItem, RentalItem, ServiceCategory } from "@/lib/types";
 
 export const services: Record<ServiceCategory, string> = {
@@ -43,9 +44,38 @@ export function rentalInquiry(item: RentalItem) {
 }
 
 // Past quote links used names and slugs. Resolve only against visible inventory.
-const formerRentals = new Map([
+const formerRentals = new Map<string, string>([
+  ...Object.entries(rentalRedirects),
+  ["NovaStar VX400 LED Video Processor", "novastar-vx400"],
+  ["Pangolin FB3 Laser Control Hardware", "pangolin-fb3-laser-control-hardware"],
+  [
+    "Able Archer 20W RGB Laser Projector (FB4 Integrated)",
+    "able-archer-20w-rgb-laser-projector-fb4-integrated",
+  ],
+  ["CryoFX CO2 Jet", "cryofx-co2-jet"],
+  ["Pioneer DJ DJM-A9 4-Channel Professional Mixer", "pioneer-dj-djm-a9-4-channel-professional-mixer"],
+  ["Artfox IPStrobe M Motorized Strobe & Wash (IP65)", "artfox-ipstrobe-m-motorized-strobe-wash-ip65"],
+  ["Artfox Matrix Hybrid CMY 460 Moving Head", "artfox-matrix-hybrid-cmy-460-moving-head"],
+  ["Artfox Solar 7 Moving Zoom Wash", "artfox-solar-7-moving-zoom-wash"],
+  ["Cryogenic CO2 Cannon Jet (Includes 75lb Siphon Tank)", "cryofx-co2-jet"],
+  ["Artfox 1500W Professional Hazer", "artfox-1500w-professional-hazer"],
+  ["3m (9.84ft) F34 Aluminum Square Truss", "3m-f34-aluminum-square-truss"],
+  ["2m (6.56ft) F34 Aluminum Square Truss", "2m-f34-aluminum-square-truss"],
+  ["F34 6-Way Junction Corner Block", "f34-6-way-junction-corner-block"],
+  ["3x3ft Heavy-Duty F34 Base Plate", "3x3ft-heavy-duty-f34-base-plate"],
+  ["2x2ft F34 Base Plate", "2x2ft-f34-base-plate"],
+  ["1x1ft F34 Top Plate", "1x1ft-f34-top-plate"],
+  ["24-inch Truss Arm Extension Pole (Boom Arm)", "24-inch-truss-arm-extension-pole-boom-arm"],
+  ["Heavy-Duty Truss Lift / Crank Stand", "heavy-duty-truss-lift-crank-stand"],
+  [
+    "Artfox 4x4ft Modular Stage Deck (Adjustable Height)",
+    "artfox-4x4ft-modular-stage-deck-adjustable-height",
+  ],
+  ["Artfox Stage Deck Stairs (Adjustable)", "artfox-easy-stage-stairs"],
+  ["400A Three-Phase Power Distribution Rack", "400a-three-phase-power-distribution-rack"],
+  ["50ft Socapex Extension Cable (19-Pin, 12 AWG)", "artfox-50ft-19-pin-socapex-extension"],
+  ["Socapex Breakout Cable (19-Pin to 6x Edison)", "socapex-breakout-cable-19-pin-to-6x-edison"],
   ["Unity Elite Pro 40 FB4", "unity-elite-pro-40-fb4"],
-  ["lightspace-unicorn-40w-fb4", "unity-elite-pro-40-fb4"],
   ["LightSpace Unicorn 40W FB4", "unity-elite-pro-40-fb4"],
   ["Alpha Theta CDJ-3000x Professional DJ Multi Player", "alpha-theta-cdj-3000x-professional-dj-multi-player"],
   [
@@ -53,7 +83,6 @@ const formerRentals = new Map([
     "led-video-wall-panel-500mm-2-9mm",
   ],
   ["6.5 × 9.8 ft LED Video Wall (2.8 mm) with NovaStar VX400", "led-video-wall-panel-500mm-2-9mm"],
-  ["premium-led-video-wall-system-2-8mm-vx400", "led-video-wall-panel-500mm-2-9mm"],
   ["High-Power 10W RGB Laser Projector", "high-power-10w-rgb-laser-projector"],
   ["1.5m (4.92ft) F34 Aluminum Square Truss", "2m-f34-aluminum-square-truss"],
 ]);

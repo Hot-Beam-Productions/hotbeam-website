@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import rentalRedirects from "./src/data/rental-redirects.json";
 
 const R2_HOSTNAME = process.env.NEXT_PUBLIC_R2_DOMAIN || "pub-ec3449af645a4c318ca0a84f96ef82c8.r2.dev";
 const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID;
@@ -101,7 +102,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      ...["10w-rgb-projector-reference.webp", "led-panel-500.webp", "f34-2m-reference.jpg"].map((file) => ({
+      ...[":name([a-z0-9-]+)-reference.webp", "led-panel-500.webp"].map((file) => ({
         source: "/equipment/" + file,
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       })),
@@ -119,39 +120,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...Object.entries(rentalRedirects).flatMap(([from, to]) =>
+        ["/rentals/", "/admin/rentals/"].map((prefix) => ({
+          source: prefix + from,
+          destination: prefix + to,
+          permanent: true,
+        })),
+      ),
       {
         source: "/work/bunt-shrine-la-lasers",
         destination: "/work",
-        permanent: true,
-      },
-      {
-        source: "/rentals/lightspace-unicorn-40w-fb4",
-        destination: "/rentals/unity-elite-pro-40-fb4",
-        permanent: true,
-      },
-      {
-        source: "/admin/rentals/lightspace-unicorn-40w-fb4",
-        destination: "/admin/rentals/unity-elite-pro-40-fb4",
-        permanent: true,
-      },
-      {
-        source: "/rentals/1-5m-f34-aluminum-square-truss",
-        destination: "/rentals/2m-f34-aluminum-square-truss",
-        permanent: true,
-      },
-      {
-        source: "/admin/rentals/1-5m-f34-aluminum-square-truss",
-        destination: "/admin/rentals/2m-f34-aluminum-square-truss",
-        permanent: true,
-      },
-      {
-        source: "/rentals/premium-led-video-wall-system-2-8mm-vx400",
-        destination: "/rentals/led-video-wall-panel-500mm-2-9mm",
-        permanent: true,
-      },
-      {
-        source: "/admin/rentals/premium-led-video-wall-system-2-8mm-vx400",
-        destination: "/admin/rentals/led-video-wall-panel-500mm-2-9mm",
         permanent: true,
       },
       {

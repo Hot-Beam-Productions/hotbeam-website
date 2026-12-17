@@ -1,4 +1,5 @@
 import data from "@/data/data.json";
+import rentalRedirects from "@/data/rental-redirects.json";
 import { about, contact, footer, home, navigation, pages } from "@/data/pages";
 import privacy from "@/data/privacy.json";
 import terms from "@/data/terms.json";
@@ -86,10 +87,7 @@ export function itemSection(key: string, value: Data | null) {
 }
 
 export const retired = (slug: string) =>
-  slug === "lightspace-unicorn-40w-fb4" ||
-  slug === "1-5m-f34-aluminum-square-truss" ||
-  slug === "premium-led-video-wall-system-2-8mm-vx400" ||
-  /(^|-)bunt(-|$)/i.test(slug);
+  Object.hasOwn(rentalRedirects, slug) || /(^|-)bunt(-|$)/i.test(slug);
 export const seed: ContentSection[] = [
   section("home", "Homepage", "/", home),
   section("work", "Our work", "/work", work),

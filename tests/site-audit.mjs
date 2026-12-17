@@ -24,7 +24,7 @@ for (const phrase of [
   'href="/privacy-policy"', 'href="/terms-of-use"', "Message and data rates may apply",
   "HELP", "STOP", "yes or no", "one automated text per new inquiry",
 ]) assert(script.includes(phrase), phrase);
-assert.equal(urls.size, 60);
+assert.equal(urls.size, 59);
 assert.equal(addresses.length, urls.size);
 const data = JSON.parse(readFileSync("src/data/data.json", "utf8"));
 for (const path of [
@@ -210,11 +210,16 @@ for (const url of urls) {
       assert(html.includes('href="' + new URL(credit.url).pathname + '"'));
     }
   }
-  assert.doesNotMatch(JSON.stringify(structured), /10w-rgb-projector-reference|led-panel-500\.webp|f34-2m-reference/);
-  if (path === "/rentals/2m-f34-aluminum-square-truss") {
-    assert.match(html, /f34-2m-reference\.jpg/);
+  assert.doesNotMatch(JSON.stringify(structured), /-reference\.webp|led-panel-500\.webp/);
+  const rental = data.rentals.items.find((item) => path === "/rentals/" + item.slug);
+  if (rental?.referencePhoto) {
     assert.match(html, /Reference photo only/);
-    assert.doesNotMatch(html, /<meta [^>]*content="[^"]*f34-2m-reference/);
+    assert.doesNotMatch(html, /<meta [^>]*content="[^"]*(?:-reference\.webp|led-panel-500\.webp)/);
+    assert.equal(structured.find((node) => node["@type"] === "Service")?.image, undefined);
+  }
+  if (path === "/rentals/2m-f34-aluminum-square-truss") {
+    assert.match(html, /prox-xt-sq656\.webp/);
+    assert.doesNotMatch(html, /Reference photo only/);
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*?href="(\/[^"]*)"/g)) {
     const dest = new URL(href, origin);
@@ -243,10 +248,17 @@ for (const bot of ["bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBo
     assert.doesNotMatch(html, /<meta name="robots" content="(?:noindex|nosnippet)/);
   }
 }
-for (const image of ["10w-rgb-projector-reference.webp", "led-panel-500.webp", "f34-2m-reference.jpg"]) {
-  const res = await get("/equipment/" + image);
+for (const item of data.rentals.items.filter((item) => item.imageUrl.startsWith("/equipment/"))) {
+  const res = await get(item.imageUrl);
   assert.equal(res.status, 200);
-  assert.match(res.headers.get("x-robots-tag") || "", /noindex/);
+  assert.equal(/noindex/.test(res.headers.get("x-robots-tag") || ""), !!item.referencePhoto, item.slug);
+}
+const tank = "cryogenic-co2-cannon-jet-includes-75lb-siphon-tank";
+assert(!urls.has(origin + "/rentals/" + tank));
+for (const prefix of ["/rentals/", "/admin/rentals/"]) {
+  const response = await get(prefix + tank);
+  assert.equal(response.status, 308);
+  assert.equal(new URL(response.headers.get("location"), host).pathname, prefix + "cryofx-co2-jet");
 }
 assert(!urls.has(origin + "/rentals/lightspace-unicorn-40w-fb4"));
 for (const prefix of ["/rentals/", "/admin/rentals/"]) {

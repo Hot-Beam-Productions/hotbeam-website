@@ -18,7 +18,10 @@ test("each starting page, project and equipment record can round-trip through th
     "../src/lib/content-store"
   );
   const all = await editorSections();
-  assert.equal(all.length, 62);
+  assert.equal(all.length, 61);
+  assert.equal(all.filter((s) => s.key.startsWith("rental:")).length, 27);
+  assert(all.some((s) => s.key === "rental:cryofx-co2-jet"));
+  assert(!all.some((s) => s.key.includes("siphon-tank")));
   assert(all.some((s) => s.key === "rental:led-video-wall-panel-500mm-2-9mm"));
   assert(all.some((s) => s.key === "rental:novastar-vx400"));
   const retiredWall = "rental:premium-led-video-wall-system-2-8mm-vx400";

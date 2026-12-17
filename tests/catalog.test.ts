@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import config from "../next.config";
 import data from "../src/data/data.json";
+import rentalRedirects from "../src/data/rental-redirects.json";
 import { about } from "../src/data/pages";
 import { retired } from "../src/lib/catalogue-seed";
 import type { ProjectItem, RentalItem } from "../src/lib/types";
@@ -104,9 +105,51 @@ test("the old truss link redirects to the 2m rental and metre searches ignore wa
   }
   assert.deepEqual(findEquipment(items, "rigging", "1.5m"), []);
   const item = items.find((entry) => entry.slug === slug)!;
-  assert.ok(item.specs.includes("Length: 2m (6.56ft)"));
+  assert.ok(item.specs.includes("Length: 2 m (6.56 ft)"));
   assert.equal(new URL(rentalInquiry(item), "https://localhost").searchParams.get("item"), slug);
   assert.equal(inquiryRental(items, "1.5m (4.92ft) F34 Aluminum Square Truss"), item);
+});
+
+test("retired items resolve to current inventory in admin, public pages and quotes", async () => {
+  const rules = await config.redirects!();
+  for (const [old, slug] of Object.entries(rentalRedirects)) {
+    assert(retired(old));
+    assert(!JSON.stringify(items).includes(old));
+    assert.equal(inquiryRental(items, old)?.slug, slug);
+    for (const prefix of ["/rentals/", "/admin/rentals/"]) {
+      const rule = rules.find((entry) => entry.source === prefix + old);
+      assert.equal(rule?.destination, prefix + slug);
+      assert.equal(rule?.permanent, true);
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(items), /siphon|75\s?lb|12\s?awg/i);
+  assert.equal(findEquipment(items, "all", "CO2").length, 1);
+  assert.equal(inquiryRental(items, "CryoFX CO2 Jet")?.slug, "cryofx-co2-jet");
+});
+
+test("model searches distinguish the indoor wash and IP52 laser from the IP65 units", () => {
+  const [archer] = findEquipment(items, "lasers", "Archer RGB 20000");
+  assert.match(archer.specs.join(" "), /IP52/);
+  assert.doesNotMatch(JSON.stringify(archer), /IP65/);
+  const [wash] = findEquipment(items, "lighting", "Solar 7");
+  assert.match(wash.specs.join(" "), /IP20/);
+  assert.doesNotMatch(JSON.stringify(wash), /Solar IP 7|IP65/);
+  assert.deepEqual(findEquipment(items, "lasers", "IP65").map((r) => r.brand), ["Unity"]);
+  assert.deepEqual(findEquipment(items, "lighting", "IP65").map((r) => r.name), ["ArtFox IPStrobe M Artnet (IP65)"]);
+});
+
+test("ProX rigging, ArtFox power and the unmarked lift stay distinct", () => {
+  assert.equal(findEquipment(items, "rigging", "ProX").length, 7);
+  assert.equal(findEquipment(items, "power", "ArtFox").length, 3);
+  assert.equal(findEquipment(items, "power", "ProX").length, 0);
+  const lift = inquiryRental(items, "Heavy-Duty Truss Lift / Crank Stand")!;
+  assert.equal(lift.brand, "");
+  assert(referenceOnly(lift));
+  assert.doesNotMatch(JSON.stringify(lift), /Global Truss|\d+\s*(ft|lbs?|kg)/i);
+  for (const item of items) {
+    assert.ok(item.imageUrl);
+    assert.equal(!!referenceOnly(item), !!item.referencePhoto, item.slug);
+  }
 });
 
 test("existing rental inquiries resolve to public models only", () => {
