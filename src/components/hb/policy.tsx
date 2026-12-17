@@ -1,4 +1,5 @@
 import { getSite } from "@/lib/site";
+import Link from "next/link";
 import { Trail } from "./structure";
 
 export async function Policy({ name, path }: { name: "privacy" | "terms"; path: string }) {
@@ -18,6 +19,9 @@ export async function Policy({ name, path }: { name: "privacy" | "terms"; path: 
       <p>
         For questions about {name === "privacy" ? "this policy" : "these terms"}, contact {site.brand.name} at{" "}
         <a href={"mailto:" + site.brand.email}>{site.brand.email}</a>.
+        {name === "terms" && (
+          <> See our <Link href="/privacy-policy">Privacy Policy</Link> for how we handle personal information.</>
+        )}
       </p>
     </main>
   );

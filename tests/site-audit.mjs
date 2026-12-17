@@ -12,6 +12,18 @@ assert(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
 const sitemap = await (await get("/sitemap.xml")).text();
 const addresses = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
 const urls = new Set(addresses);
+const staffPath = "/staff-alerts/consent";
+assert(!urls.has(origin + staffPath));
+const consent = await get(staffPath);
+assert.equal(consent.status, 200);
+const script = (await consent.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+assert.match(script, /name="robots" content="noindex/);
+assert.doesNotMatch(script, /<form\b|<input\b|href="tel:/);
+assert.doesNotMatch(script.replace(/<[^>]+>/g, " "), /\d{3}[-. ]?\d{3}[-. ]?\d{4}/);
+for (const phrase of [
+  'href="/privacy-policy"', 'href="/terms-of-use"', "Message and data rates may apply",
+  "HELP", "STOP", "yes or no", "one automated text per new inquiry",
+]) assert(script.includes(phrase), phrase);
 assert.equal(urls.size, 59);
 assert.equal(addresses.length, urls.size);
 const data = JSON.parse(readFileSync("src/data/data.json", "utf8"));
@@ -39,6 +51,12 @@ for (const url of urls) {
   assert.equal(res.status, 200, path);
   assert.doesNotMatch(res.headers.get("x-robots-tag") || "", /noindex|nosnippet|none/i, path);
   const html = await res.text();
+  assert(!html.includes('href="' + staffPath + '"'), path + " links to unlisted script");
+  if (path === "/privacy-policy") assert.match(html, /text messaging originator opt-in data and consent/);
+  if (path === "/terms-of-use") {
+    for (const phrase of ["Staff text alerts", "STOP", "HELP", "Message and data rates may apply", 'href="/privacy-policy"'])
+      assert(html.includes(phrase), phrase);
+  }
   assert.doesNotMatch(html, /info@hotbeamproductions\.com/i, path);
   assert.match(html, /mailto:contact@hotbeamproductions\.com/i, path);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
