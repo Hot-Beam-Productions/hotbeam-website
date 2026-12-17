@@ -90,6 +90,13 @@ export default async function Page(props: Props) {
               <p>{s.description}</p>
             </section>
           ))}
+          {section === "conference-av" && (
+            <p>
+              <a className="hb-proposal-email" href={"mailto:" + site.brand.email}>
+                {site.brand.email}
+              </a>
+            </p>
+          )}
           <More href={productionContact(section)}>{p.cta}</More>
           <ServiceLinks site={site} except={section} />
         </article>

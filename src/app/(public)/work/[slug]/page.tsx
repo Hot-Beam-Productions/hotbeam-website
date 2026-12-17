@@ -13,6 +13,7 @@ import {
   services,
 } from "@/components/catalog/entries";
 import { isSupportedVideoUrl, stripMediaUrlDecorators } from "@/lib/media-url";
+import { specialties as specialtyPages } from "@/lib/production-links";
 import { getSite, pageMeta } from "@/lib/site";
 import styles from "@/components/catalog/catalog.module.css";
 
@@ -22,7 +23,7 @@ interface Props {
 
 async function getProject({ params }: Props) {
   const { slug } = await params;
-  const { work, brand } = await getSite();
+  const { work, brand, pages } = await getSite();
   const project = work.projects.find((p) => p.slug === slug);
   if (!project) notFound();
   const media = projectMedia(project);
@@ -31,6 +32,7 @@ async function getProject({ params }: Props) {
     project,
     brand,
     work,
+    pages,
     media,
     image: image && stripMediaUrlDecorators(image),
     path: `/work/${slug}`,
@@ -48,11 +50,15 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function ProjectPage(props: Props) {
-  const { project, brand, work, path, media, image } = await getProject(props);
+  const { project, brand, work, pages, path, media, image } = await getProject(props);
   const event = eventFor(project);
   const story = project.longDescription?.trim();
   const publicClient = project.client && project.client !== "Private corporate client" ? project.client : "";
   const specialties = project.services.filter((service) => ["lasers", "lighting", "video"].includes(service));
+  // A page can feature the project without describing the entire scope of the show.
+  const relatedPages = specialtyPages.filter((slug) =>
+    pages[slug].credits.some((credit) => credit.project === project.slug),
+  );
 
   return (
     <main id="main" className={styles.catalog}>
@@ -139,6 +145,12 @@ export default async function ProjectPage(props: Props) {
               {event?.label || "Production services"}
               <ChevronRight aria-hidden="true" />
             </Link>
+            {relatedPages.map((slug) => (
+              <Link key={slug} href={`/${slug}`}>
+                {pages[slug].title}
+                <ChevronRight aria-hidden="true" />
+              </Link>
+            ))}
             {specialties.map((key) => (
               <Link key={key} href={`/${key}`}>
                 {services[key]}

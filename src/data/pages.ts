@@ -10,7 +10,7 @@ const oddMob = "odd-mob-fox-boulder";
 export const home = {
   title: "Full-Service Live Event Production",
   description:
-    "Hot Beam Productions specializes in lighting, lasers and video for concerts, tours, corporate events and festivals nationwide.",
+    "Hot Beam Productions is a live event production company based in Boulder, Colorado. We produce concerts, corporate events and festivals in Denver and across the country. Our in-house teams design and run lighting, lasers and video.",
   cta: "Request a proposal",
   reel: {
     imageUrl: "/reel/show-loop.webp?v=4",
@@ -26,7 +26,7 @@ export const home = {
   rentalDescription:
     "Lighting, lasers, LED video, staging and DJ backline are available as individual rentals or complete production packages.",
   rentalLink: "Browse equipment",
-  seoTitle: "Live Event Production & AV Services in Colorado",
+  seoTitle: "Colorado Live Event Production Company",
   seoDescription:
     "Full-service production for concerts, corporate events and festivals in Denver, Boulder and nationwide. See Hot Beam’s work and request a proposal.",
 };
@@ -114,7 +114,7 @@ export const pages = {
   "concerts-touring": {
     title: "Concerts & Touring",
     description:
-      "Hot Beam provides concert production for artists, promoters and touring teams, from a single headline show to a national tour.",
+      "Hot Beam provides concert production for artists, promoters and touring crews, from one night in Denver or Boulder to a national tour.",
     imageUrl: "/shows/banners/concerts.webp",
     cta: "Request a proposal",
     heading: "Concert production",
@@ -138,18 +138,19 @@ export const pages = {
     ],
     creditHeading: "Selected concerts",
     credits: [
-      story(oddMob, "Odd Mob at the Fox Theatre"),
+      story(oddMob, "Odd Mob at the Fox Theatre in Boulder"),
+      story("its-murph-mission-ballroom-lasers", "it’s murph at Mission Ballroom in Denver"),
       story(vail, "Louis the Child at Dobson Arena"),
       story(omnom, "OMNOM at Indiana University"),
     ],
-    seoTitle: "Concert Production & Touring Support",
+    seoTitle: "Colorado Concert Production & Touring Support",
     seoDescription:
-      "Concert production, stage design, touring crews and local support for artists and promoters. See shows at the Fox Theatre, Dobson Arena and Indiana University.",
+      "Concert production and tour support in Denver, Boulder and nationwide. See our work at Mission Ballroom, the Fox Theatre and Indiana University.",
   },
   "corporate-events": {
     title: "Corporate Event Production",
     description:
-      "Hot Beam partners with companies and agencies to produce conferences, product launches, awards shows and private concerts nationwide.",
+      "We produce conferences, product launches, awards shows and private concerts for companies and agencies in Denver, across Colorado and nationwide.",
     imageUrl: "/shows/banners/corporate.webp?v=3",
     cta: "Request a proposal",
     heading: "Corporate AV & show production",
@@ -374,8 +375,8 @@ export const pages = {
         "Our production manager leads the crew through the program. Hot Beam runs lighting, cameras and screens, with microphones and the room mix handled by our audio partner.",
       ),
       scope(
-        "Venue & agency coordination",
-        "We review your agenda and the venue’s AV proposal together. Our team can manage the full production or provide the additional equipment and operators your program requires.",
+        "Working with your venue",
+        "Have an agenda or an AV proposal from your venue? Email it to us with your event details. We’ll review what the room includes and where you may need additional equipment or crew.",
       ),
     ],
     creditHeading: "Corporate AV in Colorado",

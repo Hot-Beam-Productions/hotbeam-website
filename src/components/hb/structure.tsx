@@ -62,6 +62,7 @@ export function ServiceLinks({ site, except }: { site: Website; except?: Product
     if (child) links.unshift(child);
     const parent = marketFor(except);
     if (parent && parent !== except) links.unshift(parent);
+    if (except === "production" || except === "lighting" || except === "video") links.push("conference-av");
   }
   return (
     <nav className="hb-service-links" aria-label="Related services">

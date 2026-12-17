@@ -45,6 +45,17 @@ for (const path of [
 }
 const titles = new Set(),
   descriptions = new Set();
+const relatedSpecialties = new Map([
+  ["/corporate-events", "/conference-av"],
+  ["/production", "/conference-av"],
+  ["/lighting", "/conference-av"],
+  ["/video", "/conference-av"],
+  ["/work/fort-collins-video-wall", "/conference-av"],
+  ["/concerts-touring", "/college-concerts"],
+  ["/work/omnom-a-sig-indiana-university", "/college-concerts"],
+  ["/work/proppa-sae-boulder", "/college-concerts"],
+  ["/work/gudfella-chi-psi-boulder", "/college-concerts"],
+]);
 for (const url of urls) {
   const path = new URL(url).pathname;
   const res = await get(path, { headers: { "User-Agent": "Googlebot" } });
@@ -67,6 +78,18 @@ for (const url of urls) {
   titles.add(title);
   descriptions.add(description);
   assert.equal(new URL(html.match(/rel="canonical" href="([^"]+)"/)?.[1]).href, url, path + " canonical");
+  if (path === "/") {
+    assert.equal(title, "Colorado Live Event Production Company | Hot Beam Productions");
+    assert.match(html, /based in Boulder, Colorado/);
+  }
+  if (path === "/conference-av") {
+    assert.match(html, /class="hb-proposal-email" href="mailto:contact@hotbeamproductions\.com"/);
+    assert(html.includes('href="/contact?type=production&amp;event=corporate-events"'));
+  }
+  if (path === "/concerts-touring") {
+    assert(html.includes('href="/work/its-murph-mission-ballroom-lasers"'));
+    assert(html.includes("Mission Ballroom in Denver"));
+  }
   assert(!html.match(/<meta name="robots" content="noindex/), path);
   assert(!html.includes("we regularly work in Denver and Fort Collins"));
   if (path === "/about") {
@@ -134,10 +157,15 @@ for (const url of urls) {
       name,
     );
   }
-  if (path === "/corporate-events" || path === "/concerts-touring") {
-    assert(
-      html.includes(path === "/corporate-events" ? 'href="/conference-av"' : 'href="/college-concerts"'),
-    );
+  const specialty = relatedSpecialties.get(path);
+  if (specialty || path.startsWith("/work/")) {
+    const related = html.match(/<nav[^>]*aria-label="Related services"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
+    const links = [...related.matchAll(/href="(\/(?:conference-av|college-concerts))"/g)].map((m) => m[1]);
+    assert.deepEqual(links, specialty ? [specialty] : [], path);
+  }
+  if (path === "/work/fort-collins-video-wall") {
+    const project = structured.find((node) => node["@type"] === "CreativeWork");
+    assert(!project.about.some((service) => service.url === origin + "/conference-av"));
   }
   if (path === "/video" || path === "/conference-av") {
     assert(html.includes('href="/rentals/led-video-wall-panel-500mm-2-9mm"'));

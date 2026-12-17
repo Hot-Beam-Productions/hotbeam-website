@@ -437,6 +437,12 @@
 .hb-details p {
   max-width: 62ch;
 }
+.hb-proposal-email {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .hb-details p + p,
 .hb-details h2 + p {
   margin-top: 1em;
