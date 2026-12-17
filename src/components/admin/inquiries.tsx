@@ -184,23 +184,23 @@ export function Inquiries({ reports }: { reports: boolean }) {
   const [days, setDays] = useState(30);
 
   const load = useCallback(
-    async (period: number, cursor?: string, signal?: AbortSignal) => {
-      setPending(true);
-      setError("");
+    (period: number, cursor?: string, signal?: AbortSignal) => {
       const query = new URLSearchParams({ days: String(period) });
       if (cursor) query.set("cursor", cursor);
-      try {
-        const next = await request<InquiryResponse>("/api/admin/inquiries?" + query.toString(), { signal });
-        if (signal?.aborted) return;
-        setResponse((previous) =>
-          cursor && previous ? { ...next, records: [...previous.records, ...next.records] } : next,
-        );
-        setDays(period);
-      } catch (failure) {
-        if (!signal?.aborted) setError(errorMessage(failure));
-      } finally {
-        if (!signal?.aborted) setPending(false);
-      }
+      return request<InquiryResponse>("/api/admin/inquiries?" + query.toString(), { signal })
+        .then((next) => {
+          if (signal?.aborted) return;
+          setResponse((previous) =>
+            cursor && previous ? { ...next, records: [...previous.records, ...next.records] } : next,
+          );
+          setDays(period);
+        })
+        .catch((failure) => {
+          if (!signal?.aborted) setError(errorMessage(failure));
+        })
+        .finally(() => {
+          if (!signal?.aborted) setPending(false);
+        });
     },
     [request],
   );
@@ -210,6 +210,12 @@ export function Inquiries({ reports }: { reports: boolean }) {
     void load(30, undefined, abort.signal);
     return () => abort.abort();
   }, [load]);
+
+  function reload(period: number, cursor?: string) {
+    setPending(true);
+    setError("");
+    void load(period, cursor);
+  }
 
   return (
     <>
@@ -221,7 +227,7 @@ export function Inquiries({ reports }: { reports: boolean }) {
               aria-label="Report period"
               value={days}
               disabled={pending}
-              onChange={(event) => load(Number(event.target.value))}
+              onChange={(event) => reload(Number(event.target.value))}
             >
               {[30, 60, 90].map((n) => (
                 <option key={n} value={n}>
@@ -230,7 +236,7 @@ export function Inquiries({ reports }: { reports: boolean }) {
               ))}
             </select>
           )}
-          <button className="hb-button" onClick={() => load(days)} disabled={pending}>
+          <button className="hb-button" onClick={() => reload(days)} disabled={pending}>
             <RefreshCw size={15} /> Refresh
           </button>
         </div>
@@ -274,7 +280,7 @@ export function Inquiries({ reports }: { reports: boolean }) {
               <button
                 className="hb-button"
                 disabled={pending}
-                onClick={() => load(days, response.nextCursor!)}
+                onClick={() => reload(days, response.nextCursor!)}
               >
                 Load older inquiries
               </button>

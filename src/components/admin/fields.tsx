@@ -410,8 +410,10 @@ function Field(props: FieldProps) {
   );
 }
 
-export function ContentFields({ value, setValue, sectionKey, uploading }: Props) {
-  if (sectionKey === "about" && value.showStats === undefined) value = { ...value, showStats: false };
+export function ContentFields({ value: saved, setValue, sectionKey, uploading }: Props) {
+  const value = sectionKey === "about" && saved.showStats === undefined
+    ? { ...saved, showStats: false }
+    : saved;
   const blocks = new Map<string, string[]>();
   for (const key of Object.keys(value)) {
     if (hiddenFields.has(key)) continue;
