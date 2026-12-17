@@ -317,7 +317,12 @@ try {
     );
     assert.equal(await page.locator("main img").count(), 0);
     await go("/work");
-    assert.equal(await page.locator('main a[href^="/work/"]').count(), 5);
+    assert.equal(await page.locator('main a[href^="/work/"]').count(), 6);
+    await go("/work/fisher-bloomington-speedway");
+    const fisherPhotos = page.locator('main figure img[src*="/shows/fisher/"]');
+    assert.equal(await fisherPhotos.count(), 2);
+    await checkImageFrames(fisherPhotos, "cover");
+    assert.match(await page.locator("main aside").innerText(), /Stage management/i);
     await go("/work/proppa-sae-boulder");
     assert.equal(
       await page.locator("main h1").textContent(),

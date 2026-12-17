@@ -18,7 +18,7 @@ test("each starting page, project and equipment record can round-trip through th
     "../src/lib/content-store"
   );
   const all = await editorSections();
-  assert.equal(all.length, 61);
+  assert.equal(all.length, 62);
   assert(all.some((s) => s.key === "rental:led-video-wall-panel-500mm-2-9mm"));
   assert(all.some((s) => s.key === "rental:novastar-vx400"));
   const retiredWall = "rental:premium-led-video-wall-system-2-8mm-vx400";
@@ -30,6 +30,19 @@ test("each starting page, project and equipment record can round-trip through th
     assert.deepEqual(after.published, published, key);
     assert.equal(after.draft, null);
   }
+  await t.test("project Instagram links are optional and restricted to posts and reels", async () => {
+    const key = "project:fisher-bloomington-speedway";
+    const value = { ...all.find((s) => s.key === key)!.published! };
+    assert.match(String(value.instagramPostUrl), /victorylapindiana\/p\//);
+    for (const instagramPostUrl of ["https://instagram.com.example.org/p/123/", "https://instagram.com/"]) {
+      await assert.rejects(
+        changeSection({ key, action: "save", value: { ...value, instagramPostUrl }, revision: 2 }),
+        /links and media addresses/,
+      );
+    }
+    delete value.instagramPostUrl;
+    await changeSection({ key, action: "save", value, revision: 2 });
+  });
   await t.test("publishing one section keeps a different draft private and rejects stale edits", async () => {
     const key = "home",
       before = all.find((s) => s.key === key)!.published!;

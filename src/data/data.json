@@ -193,16 +193,38 @@
           "lighting",
           "lasers"
         ],
-        "description": "Hot Beam managed production and operations for the New Year’s Eve show, including lighting and laser design.",
-        "longDescription": "We staffed the production, handled the rigging and operated the laser show live for Louis the Child.",
+        "description": "Hot Beam supplied the lasers and managed production and operations for Louis the Child’s New Year’s Eve show in Vail.",
+        "longDescription": "We provided the crew, handled the rigging and designed the lighting. Our laser team designed the show and ran it live.",
         "mainImageUrl": "",
         "gallery": [],
         "featured": true,
         "eventType": "concerts-touring",
         "performer": "Louis the Child",
         "seoTitle": "Louis the Child at Dobson Arena",
-        "seoDescription": "Hot Beam managed production for Louis the Child at Dobson Arena in Vail, including rigging, crew, lighting design and laser operation.",
-        "role": "Production management, staffing, rigging, lighting design and laser operation"
+        "seoDescription": "Hot Beam managed production for Louis the Child at Dobson Arena in Vail, supplied the laser systems and handled lighting design, rigging and staffing.",
+        "role": "Production and operations management, staffing, rigging, lighting design, laser equipment, laser design and operation"
+      },
+      {
+        "id": "fisher-bloomington-speedway",
+        "slug": "fisher-bloomington-speedway",
+        "title": "FISHER at Bloomington Speedway",
+        "client": "",
+        "location": "Bloomington, Indiana",
+        "eventDate": "2026-10-29",
+        "services": [],
+        "description": "Hot Beam provided stage management for FISHER’s Indiana debut.",
+        "longDescription": "Victory Lap Indiana brought FISHER and AYYBO to the speedway for an outdoor concert during homecoming week.",
+        "mainImageUrl": "/shows/fisher/bloomington-speedway.webp",
+        "gallery": [
+          "/shows/fisher/side-stage.webp"
+        ],
+        "instagramPostUrl": "https://www.instagram.com/victorylapindiana/p/DfIV1Gtlrgh/",
+        "featured": true,
+        "eventType": "concerts-touring",
+        "performer": "FISHER",
+        "seoTitle": "FISHER at Bloomington Speedway",
+        "seoDescription": "Hot Beam Productions handled stage management for FISHER’s Indiana debut at Bloomington Speedway during homecoming week.",
+        "role": "Stage management"
       },
       {
         "id": "omnom-a-sig-indiana-university",

@@ -22,10 +22,14 @@ function validatedShape(value: unknown, template: unknown, field = "content"): b
   if (field === "mobileVideoUrl" && value === undefined) return true;
   // Older About pages predate the optional company figures display.
   if (field === "showStats" && value === undefined) return true;
+  // Projects published before social galleries have no post link.
+  if (field === "instagramPostUrl" && value === undefined) return true;
   if (typeof template === "string") {
     if (typeof value !== "string" || value.length > 16000) return false;
     if (field === "href") return /^\/(?![\/\\])[^\s\\]*$/.test(value);
     if (field === "instagramUrl") return /^https:\/\/(www\.)?instagram\.com\//.test(value);
+    if (field === "instagramPostUrl" && value)
+      return /^https:\/\/(www\.)?instagram\.com\/([\w.]+\/)?(p|reel)\/[\w-]+\/?$/.test(value);
     if (field === "phoneHref") return /^\+?[\d -]{7,24}$/.test(value);
     if (field === "email") return z.email().safeParse(value).success;
     if (/^(mainImageUrl|imageUrl|videoUrl|mobileVideoUrl|gallery|heroLogo)$/.test(field) && value) {

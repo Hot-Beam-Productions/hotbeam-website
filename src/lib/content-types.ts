@@ -29,6 +29,7 @@ export const projectTemplate = {
   mainImageUrl: "",
   gallery: [],
   photoCredit: "",
+  instagramPostUrl: "",
   featured: false,
   hidden: false,
   order: 100,

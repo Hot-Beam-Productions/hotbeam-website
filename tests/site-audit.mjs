@@ -24,7 +24,7 @@ for (const phrase of [
   'href="/privacy-policy"', 'href="/terms-of-use"', "Message and data rates may apply",
   "HELP", "STOP", "yes or no", "one automated text per new inquiry",
 ]) assert(script.includes(phrase), phrase);
-assert.equal(urls.size, 59);
+assert.equal(urls.size, 60);
 assert.equal(addresses.length, urls.size);
 const data = JSON.parse(readFileSync("src/data/data.json", "utf8"));
 for (const path of [
@@ -111,6 +111,18 @@ for (const url of urls) {
   assert.doesNotMatch(html, /<time\b|2026-12-31|2025-03-29|2025-10-22|2024-11-16/, path);
   if (path === "/work/louis-the-child-new-years-eve-vail") {
     assert.match(html, /managed production and operations/);
+    assert.match(visible, /supplied the lasers/);
+  }
+  if (path === "/lasers") assert.match(visible, /supplied the lasers/);
+  if (path === "/work/fisher-bloomington-speedway") {
+    assert.match(visible, /stage management for FISHER/);
+    assert(!html.includes("2026-10-29"));
+    assert(html.includes(origin + "/shows/fisher/bloomington-speedway.webp"));
+    assert(html.includes("/shows/fisher/side-stage.webp"));
+    assert(html.includes('href="https://www.instagram.com/victorylapindiana/p/DfIV1Gtlrgh/"'));
+  }
+  if (["/concerts-touring", "/production", "/site-map"].includes(path)) {
+    assert(html.includes('href="/work/fisher-bloomington-speedway"'), path);
   }
   if (path === "/work/omnom-a-sig-indiana-university") {
     assert(html.includes(origin + "/shows/omnom/indiana-university.webp"));
@@ -132,6 +144,7 @@ for (const url of urls) {
     const featured = [...html.matchAll(/<a\b[^>]*?href="(\/work\/[^"]+)"/g)].map((match) => match[1]);
     assert.deepEqual(featured, [
       "/work/louis-the-child-new-years-eve-vail",
+      "/work/fisher-bloomington-speedway",
       "/work/omnom-a-sig-indiana-university",
       "/work/private-client-timecoded-light-show-peak-crested-butte",
       "/work/foam-wonderland-denver",
@@ -249,6 +262,8 @@ for (const path of ["integrations", "reports", "inquiries/health"]) {
 }
 assert.equal((await get("/api/cron/inquiries")).status, 403);
 const directory = await (await get("/llms.txt")).text();
+assert.match(directory, /fisher-bloomington-speedway.*stage management/);
+assert.match(directory, /louis-the-child-new-years-eve-vail.*supplied the lasers/);
 assert.match(directory, /contact@hotbeamproductions\.com/);
 assert.match(directory, /Proppa at the University of Colorado Boulder/);
 assert.doesNotMatch(directory, /one business day|Denver-based|\bbunt\b|\bCU Boulder\b/i);

@@ -1,6 +1,7 @@
 import catalog from "./data.json";
 
 const vail = "louis-the-child-new-years-eve-vail";
+const fisher = "fisher-bloomington-speedway";
 const omnom = "omnom-a-sig-indiana-university";
 const crested = "private-client-timecoded-light-show-peak-crested-butte";
 const foam = "foam-wonderland-denver";
@@ -138,6 +139,7 @@ export const pages = {
     ],
     creditHeading: "Selected concerts",
     credits: [
+      story(fisher, "FISHER at Bloomington Speedway"),
       story(oddMob, "Odd Mob at the Fox Theatre in Boulder"),
       story("its-murph-mission-ballroom-lasers", "it’s murph at Mission Ballroom in Denver"),
       story(vail, "Louis the Child at Dobson Arena"),
@@ -244,6 +246,7 @@ export const pages = {
     creditHeading: "Selected productions",
     credits: [
       story(omnom, "OMNOM at Indiana University"),
+      story(fisher, "FISHER at Bloomington Speedway"),
       story(crested, "Mountaintop laser projection", "Crested Butte, Colorado"),
       story(vail, "Louis the Child at Dobson Arena"),
     ],
@@ -278,6 +281,7 @@ export const pages = {
     ],
     creditHeading: "Selected laser shows",
     credits: [
+      story(vail, "Louis the Child at Dobson Arena"),
       story(foam, "Foam Wonderland Denver"),
       story(crested, "Mountaintop laser projection", "Crested Butte, Colorado"),
       story("its-murph-mission-ballroom-lasers", "it’s murph at Mission Ballroom"),

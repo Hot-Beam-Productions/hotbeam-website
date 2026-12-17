@@ -74,6 +74,10 @@ export function projectMedia(project: Pick<ProjectItem, "mainImageUrl" | "galler
 
 // Pin descriptions to the actual files so a replacement never inherits the old caption.
 const showPhotos: Record<string, string> = {
+  "/shows/fisher/bloomington-speedway.webp":
+    "FISHER raising both arms above the DJ booth as the crowd at Bloomington Speedway cheers under red lights",
+  "/shows/fisher/side-stage.webp":
+    "Side-stage view of FISHER at the decks with white beams crossing above the crowd in Bloomington",
   "/shows/proppa/stage.webp":
     "Magenta lasers over the crowd during Proppa’s outdoor set at the University of Colorado Boulder",
   "/shows/proppa/booth.webp":

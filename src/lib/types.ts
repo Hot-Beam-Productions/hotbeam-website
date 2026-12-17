@@ -57,6 +57,7 @@ export interface ProjectItem {
   performer?: string;
   partner?: string;
   photoCredit?: string;
+  instagramPostUrl?: string;
   eventType?: string;
   id: string;
   slug: string;

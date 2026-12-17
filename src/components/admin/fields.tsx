@@ -37,6 +37,7 @@ const names: Record<string, string> = {
   mainImageUrl: "Project photo",
   imageUrl: "Image",
   photoCredit: "Photographer credit",
+  instagramPostUrl: "Instagram post or reel link (optional)",
   referencePhoto: "Example photo only (exclude from search and social images)",
   founder: "List under founders",
   laserSafetyOfficer: "Laser Safety Officer (LSO)",
@@ -78,7 +79,7 @@ const media = new Set([
   "mobileVideoUrl",
   "gallery",
 ]);
-const mediaKeys = new Set([...media, "referencePhoto", "reel", "photoCredit", "alt"]);
+const mediaKeys = new Set([...media, "referencePhoto", "reel", "photoCredit", "instagramPostUrl", "alt"]);
 const repeatable = new Set(["specs", "story", "gallery", "team", "frequentlyRentedTogether"]);
 const privateProjects = new Set([
   "project:private-client-timecoded-light-show-peak-crested-butte",
@@ -400,7 +401,10 @@ function Field(props: FieldProps) {
           id={id}
           type={field === "eventDate" ? "date" : "text"}
           value={text}
-          onChange={(e) => change(e.target.value)}
+          onChange={(e) => {
+            const next = e.target.value;
+            change(field === "instagramPostUrl" ? next.trim().split(/[?#]/)[0] : next);
+          }}
         />
       )}
       {field === "client" && (
@@ -411,9 +415,9 @@ function Field(props: FieldProps) {
 }
 
 export function ContentFields({ value: saved, setValue, sectionKey, uploading }: Props) {
-  const value = sectionKey === "about" && saved.showStats === undefined
-    ? { ...saved, showStats: false }
-    : saved;
+  const value = { ...saved };
+  if (sectionKey === "about") value.showStats ??= false;
+  if (sectionKey.startsWith("project:")) value.instagramPostUrl ??= "";
   const blocks = new Map<string, string[]>();
   for (const key of Object.keys(value)) {
     if (hiddenFields.has(key)) continue;

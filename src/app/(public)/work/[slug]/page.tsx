@@ -109,7 +109,16 @@ export default async function ProjectPage(props: Props) {
                 alt={projectImageAlt(project, src, i)}
               />
             ))}
-            {project.photoCredit && <figcaption>Photography by {project.photoCredit}</figcaption>}
+            {(project.photoCredit || project.instagramPostUrl) && (
+              <figcaption>
+                {project.photoCredit && <span>Photography by {project.photoCredit}</span>}
+                {project.instagramPostUrl && (
+                  <a href={project.instagramPostUrl} target="_blank" rel="noopener noreferrer">
+                    View the show on Instagram <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </figcaption>
+            )}
           </figure>
         )}
         <aside className={styles.aside}>

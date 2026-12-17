@@ -257,8 +257,18 @@
 }
 .gallery figcaption {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.5em;
   color: var(--muted);
   font-size: 0.86em;
+}
+.gallery figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.gallery figcaption a:hover {
+  color: var(--accent);
 }
 .show:has(img) {
   aspect-ratio: 3 / 2;

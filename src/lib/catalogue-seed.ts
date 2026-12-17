@@ -28,7 +28,7 @@ const work = {
   },
   seoTitle: "Concerts, Corporate Events & Festivals",
   seoDescription:
-    "Selected work by Hot Beam Productions, including Louis the Child in Vail, OMNOM at Indiana University and a mountaintop laser show in Crested Butte.",
+    "Explore Hot Beam’s work with FISHER at Bloomington Speedway, Louis the Child in Vail and OMNOM at Indiana University, plus a laser projection in Crested Butte."
 };
 const rentals = {
   inquiryHeading: "Production packages & individual rentals",

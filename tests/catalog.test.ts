@@ -70,9 +70,22 @@ test("Vail is a production credit with retrospective copy and the original show 
   assert(show.featured);
   assert.deepEqual(show.services, ["rigging", "lighting", "lasers"]);
   assert.match(show.description, /managed production and operations/);
+  assert.match(show.description, /supplied the lasers/);
+  assert.match(show.role ?? "", /laser equipment, laser design and operation/);
   assert.match(show.longDescription, /handled the rigging/);
   assert.match(show.seoDescription ?? "", /managed production/);
   assert.equal(productionInquiry(show), "/contact?type=production&event=concerts-touring");
+});
+
+test("FISHER credits stage management only and includes both Bloomington Speedway views", () => {
+  const show = projects.find((p) => p.performer === "FISHER")!;
+  assert(show.featured);
+  assert.equal(show.role, "Stage management");
+  assert.deepEqual(show.services, []);
+  assert.equal(productionInquiry(show), "/contact?type=production&event=concerts-touring");
+  const images = projectMedia(show);
+  assert.equal(images.length, 2);
+  for (const src of images) assert.match(projectImageAlt(show, src), /FISHER.*Bloomington/);
 });
 
 test("the old truss link redirects to the 2m rental and metre searches ignore wall thickness", async () => {
