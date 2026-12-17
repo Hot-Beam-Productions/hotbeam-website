@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { hubspotConfig, isHubspotId, type HubspotReceipt } from "./hubspot-contacts";
 import { inquiryTypes, sources } from "./leads-types";
 import { productionPaths } from "./production-links";
 import type { Attribution, DeliveryStatus, Inquiry, InquiryReport, Submission } from "./leads-types";
@@ -133,7 +134,7 @@ export interface RecordData extends Submission {
   expiresAt: string;
   deliveries: Delivery[];
   integrations?: {
-    hubspot?: Delivery & { portalId: string };
+    hubspot?: Delivery & { portalId: string } & Partial<HubspotReceipt>;
     posthog?: Delivery & { project: string; session: string };
   };
   nextAttempt: string | null;
@@ -156,6 +157,17 @@ export function newRecord(data: Submission, now: Date, simulate: boolean, smsEna
       attempts: 0,
     })),
     nextAttempt: simulate ? null : now.toISOString(),
+  };
+}
+
+function contactLink(job: NonNullable<RecordData["integrations"]>["hubspot"]) {
+  if (!job || job.status !== "delivered" || !isHubspotId(job.contactId)) return;
+  if (job.action !== "matched" && job.action !== "created") return;
+  const hub = hubspotConfig();
+  if (!hub?.verified || hub.portalId !== job.portalId) return;
+  return {
+    hubspotContactUrl: `https://app-na2.hubspot.com/contacts/${hub.portalId}/record/0-1/${job.contactId}`,
+    hubspotAction: job.action,
   };
 }
 
@@ -184,6 +196,7 @@ export function historyRecord(record: RecordData): Inquiry {
     emailStatus: deliveries[0].status,
     smsStatus: deliveries.slice(1).map((v) => v.status),
     ...(record.integrations?.hubspot && { hubspotStatus: record.integrations.hubspot.status }),
+    ...contactLink(record.integrations?.hubspot),
     ...(record.integrations?.posthog && { posthogStatus: record.integrations.posthog.status }),
   };
 }

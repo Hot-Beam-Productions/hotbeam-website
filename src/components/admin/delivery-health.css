@@ -1,0 +1,48 @@
+.hb-admin .hb-delivery {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 32px;
+  border-block: 1px solid var(--line);
+  padding-block: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.hb-delivery .hb-delivery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.hb-delivery .hb-delivery-head a {
+  min-height: 36px;
+  font-size: 15px;
+}
+.hb-delivery .hb-delivery-head a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hb-delivery dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.hb-delivery dt {
+  font-weight: 700;
+}
+.hb-delivery dd {
+  color: var(--muted);
+  font-size: 15px;
+}
+.hb-delivery [data-state="pending"],
+.hb-delivery [data-state="sending"] {
+  color: #925000;
+}
+.hb-delivery [data-state="failed"],
+.hb-delivery [data-state="unknown"] {
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .hb-delivery dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

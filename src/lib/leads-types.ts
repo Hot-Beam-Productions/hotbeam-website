@@ -35,6 +35,8 @@ export type DeliveryStatus =
   | "unknown"
   | "simulated";
 
+export type HubspotAction = "created" | "matched";
+
 export interface Inquiry extends Submission {
   submittedAt: string;
   expiresAt: string;
@@ -42,6 +44,8 @@ export interface Inquiry extends Submission {
   /** One per recipient in the order Daniel, Beau, Camdan. */
   smsStatus: DeliveryStatus[];
   hubspotStatus?: DeliveryStatus;
+  hubspotContactUrl?: string;
+  hubspotAction?: HubspotAction;
   posthogStatus?: DeliveryStatus;
 }
 

@@ -213,6 +213,12 @@ assert.equal((await get("/rentals/unknown")).status, 404);
 assert.equal((await get("/admin")).headers.get("x-robots-tag")?.includes("noindex"), true);
 assert.equal((await get("/api/admin/content")).status, 403);
 assert.equal((await get("/api/admin/inquiries")).status, 403);
+for (const path of ["integrations", "reports", "inquiries/health"]) {
+  const result = await get("/api/admin/" + path);
+  assert.equal(result.status, 403);
+  assert.match(result.headers.get("cache-control") || "", /no-store/);
+  assert.deepEqual(await result.json(), { success: false, error: "Access denied." });
+}
 assert.equal((await get("/api/cron/inquiries")).status, 403);
 const directory = await (await get("/llms.txt")).text();
 assert.match(directory, /contact@hotbeamproductions\.com/);

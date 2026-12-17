@@ -125,6 +125,7 @@
 }
 .hb-mast nav {
   display: flex;
+  flex-wrap: wrap;
   gap: clamp(18px, 3vw, 42px);
   border-top: 1px solid #3b3d40;
 }
@@ -372,6 +373,9 @@
 }
 .hb-record-body dt {
   color: var(--muted);
+}
+.hb-record-body .hb-contact-link {
+  margin-top: 18px;
 }
 .hb-record-body dd {
   font-weight: 700;
@@ -736,13 +740,22 @@ body:has(.hb-preview[open]) {
   }
   .hb-mast nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 12px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .hb-mast nav.hb-staff-nav {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .hb-mast nav.hb-staff-nav a {
+    grid-column: span 3;
+  }
+  .hb-mast nav.hb-staff-nav a:nth-child(-n+3) {
+    grid-column: span 4;
   }
   .hb-mast nav a {
     padding: 10px 0;
     text-align: center;
-    font-size: 15px;
+    font-size: clamp(13px, 3.85vw, 15px);
   }
   .hb-mark span {
     padding-left: 12px;

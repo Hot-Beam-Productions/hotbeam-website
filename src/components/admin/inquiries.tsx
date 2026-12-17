@@ -1,11 +1,14 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, ChevronDown, RefreshCw } from "lucide-react";
+import { needsAttention } from "@/lib/delivery-health";
+import { inquiriesPerHundred, posthogReports, type ReportResult } from "@/lib/inquiry-insights";
 import type {
   DeliveryStatus,
   Inquiry,
-  InquiryReport,
   InquiryResponse,
   InquiryType,
   ReportRow,
@@ -47,9 +50,16 @@ const timestamp = new Intl.DateTimeFormat("en-US", {
 });
 
 function RecordDetail({ record }: { record: Inquiry }) {
-  const alerts: [string, DeliveryStatus][] = [["Email to shared inbox", record.emailStatus]];
-  if (record.hubspotStatus) alerts.push(["HubSpot contact", record.hubspotStatus]);
-  if (record.posthogStatus) alerts.push(["PostHog inquiry", record.posthogStatus]);
+  const alerts: [string, DeliveryStatus, string?][] = [["Email to shared inbox", record.emailStatus]];
+  if (record.hubspotStatus) {
+    const outcomes = { created: "Created", matched: "Matched" };
+    alerts.push([
+      "HubSpot contact",
+      record.hubspotStatus,
+      record.hubspotAction ? outcomes[record.hubspotAction] : "Matched or created",
+    ]);
+  }
+  if (record.posthogStatus) alerts.push(["PostHog inquiry", record.posthogStatus, "Accepted"]);
   if (record.smsStatus.every((state) => state === "disabled")) {
     alerts.push(["Text alerts", "disabled"]);
   } else {
@@ -79,13 +89,25 @@ function RecordDetail({ record }: { record: Inquiry }) {
       <section>
         <h3>Notifications and integrations</h3>
         <dl>
-          {alerts.map(([label, state]) => (
+          {alerts.map(([label, state, success]) => (
             <Fragment key={label}>
               <dt>{label}</dt>
-              <dd data-state={state}>{statuses[state] || "Unconfirmed"}</dd>
+              <dd data-state={state}>
+                {state === "delivered" && success ? success : statuses[state] || "Unconfirmed"}
+              </dd>
             </Fragment>
           ))}
         </dl>
+        {record.hubspotContactUrl && (
+          <a
+            className="hb-button hb-contact-link"
+            href={record.hubspotContactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open HubSpot contact <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        )}
       </section>
     </div>
   );
@@ -126,7 +148,10 @@ function ReportTable({ title, rows }: { title: string; rows: ReportRow[] }) {
 const searchConsole = "https://search.google.com/search-console";
 const property = "?resource_id=sc-domain%3Ahotbeamproductions.com";
 const performanceReport =
-  searchConsole + "/performance/search-analytics" + property + "&metrics=CLICKS%2CIMPRESSIONS%2CCTR%2CPOSITION";
+  searchConsole +
+  "/performance/search-analytics" +
+  property +
+  "&metrics=CLICKS%2CIMPRESSIONS%2CCTR%2CPOSITION";
 const searchReports = [
   ["Search queries", performanceReport + "&breakdown=query"],
   ["Top pages", performanceReport + "&breakdown=page"],
@@ -152,13 +177,15 @@ function SearchReports() {
   );
 }
 
-function Reports({ report }: { report: InquiryReport }) {
+function Reports({ report, posthogUrl }: ReportResult) {
+  const insights = posthogReports(posthogUrl, report.days);
   return (
     <div className="hb-reports">
       <div className="hb-totals">
         {Object.entries({
           Visits: report.visits,
           Inquiries: report.inquiries,
+          "Per 100 visits": inquiriesPerHundred(report),
           Production: report.byType.production,
           Rentals: report.byType.rental,
           General: report.byType.general,
@@ -170,6 +197,22 @@ function Reports({ report }: { report: InquiryReport }) {
         ))}
       </div>
       <p className="hb-muted">Corporate event requests within production · {report.corporateInquiries}</p>
+      {insights.length > 0 && (
+        <section className="hb-search-reports" aria-labelledby="posthog-title">
+          <h2 id="posthog-title">PostHog</h2>
+          <p className="hb-muted">
+            Explore the last {report.days} days in PostHog. The funnel counts visits that led to an inquiry.
+            Website totals count every submission, including repeat requests.
+          </p>
+          <div className="hb-actions">
+            {insights.map(({ label, url }) => (
+              <a className="hb-button" href={url} key={label} target="_blank" rel="noopener noreferrer">
+                {label} <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
       <SearchReports />
       <ReportTable title="Source" rows={report.bySource} />
       <ReportTable title="First page" rows={report.byLandingPage} />
@@ -180,24 +223,34 @@ function Reports({ report }: { report: InquiryReport }) {
 
 export function Inquiries({ reports }: { reports: boolean }) {
   const { request } = useWorkspace();
+  const review = useSearchParams().get("delivery") === "attention";
   const [response, setResponse] = useState<InquiryResponse>();
+  const [summary, setSummary] = useState<ReportResult>();
   const [expanded, setExpanded] = useState("");
   const [pending, setPending] = useState(true);
   const [error, setError] = useState("");
   const [days, setDays] = useState(30);
+  const records = response?.records || [];
+  const issues = reports ? [] : records.filter(needsAttention);
+  const visible = review ? issues : records;
 
   const load = useCallback(
     (period: number, cursor?: string, signal?: AbortSignal) => {
       const query = new URLSearchParams({ days: String(period) });
       if (cursor) query.set("cursor", cursor);
-      return request<InquiryResponse>("/api/admin/inquiries?" + query.toString(), { signal })
-        .then((next) => {
-          if (signal?.aborted) return;
-          setResponse((previous) =>
-            cursor && previous ? { ...next, records: [...previous.records, ...next.records] } : next,
-          );
-          setDays(period);
-        })
+      const result = reports
+        ? request<ReportResult>("/api/admin/reports?" + query, { signal }).then((next) => {
+            if (signal?.aborted) return;
+            setSummary(next);
+            setDays(period);
+          })
+        : request<InquiryResponse>("/api/admin/inquiries?" + query, { signal }).then((next) => {
+            if (signal?.aborted) return;
+            setResponse((previous) =>
+              cursor && previous ? { ...next, records: [...previous.records, ...next.records] } : next,
+            );
+          });
+      return result
         .catch((failure) => {
           if (!signal?.aborted) setError(errorMessage(failure));
         })
@@ -205,7 +258,7 @@ export function Inquiries({ reports }: { reports: boolean }) {
           if (!signal?.aborted) setPending(false);
         });
     },
-    [request],
+    [request, reports],
   );
 
   useEffect(() => {
@@ -225,6 +278,15 @@ export function Inquiries({ reports }: { reports: boolean }) {
       <div className="hb-topline">
         <h1>{reports ? "Inquiry reports" : "Inquiry history"}</h1>
         <div className="hb-actions">
+          {!reports && (
+            <Link
+              className="hb-button"
+              href={review ? "/admin/inquiries" : "/admin/inquiries?delivery=attention"}
+              scroll={false}
+            >
+              {review ? "Show all inquiries" : "Needs attention" + (response ? ` (${issues.length})` : "")}
+            </Link>
+          )}
           {reports && (
             <select
               aria-label="Report period"
@@ -250,50 +312,56 @@ export function Inquiries({ reports }: { reports: boolean }) {
           {error}
         </p>
       )}
-      {response &&
-        (reports ? (
-          <Reports report={response.report} />
-        ) : (
-          <>
-            <div className="hb-labels hb-lead-grid" aria-hidden="true">
-              <span>From</span>
-              <span>Request</span>
-              <span>Source</span>
-              <span>Received (MT)</span>
-            </div>
-            {!response.records.length && <p className="hb-empty">No inquiries yet.</p>}
-            {response.records.map((record) => (
-              <div key={record.id} className="hb-record">
-                <button
-                  className="hb-row hb-lead-grid"
-                  aria-expanded={expanded === record.id}
-                  aria-controls={expanded === record.id ? "detail-" + record.id : undefined}
-                  onClick={() => setExpanded(expanded === record.id ? "" : record.id)}
-                >
-                  <strong>{record.name}</strong>
-                  <span>{labels[record.type]}</span>
-                  <span className="hb-muted">{sources[record.source]}</span>
-                  <time dateTime={record.submittedAt}>{timestamp.format(new Date(record.submittedAt))}</time>
-                  <ChevronDown size={18} />
-                </button>
-                {expanded === record.id && <RecordDetail record={record} />}
-              </div>
-            ))}
-            {response.nextCursor && (
-              <button
-                className="hb-button"
-                disabled={pending}
-                onClick={() => reload(days, response.nextCursor!)}
-              >
-                Load older inquiries
-              </button>
-            )}
-            <p className="hb-footnote">
-              Website inquiries go to <b>{inquiryMailbox}</b>. Reply in the shared Gmail inbox.
-              Admin keeps each submission for 24 months.
+      {reports && summary && <Reports {...summary} />}
+      {!reports && response && (
+        <>
+          {review && (
+            <p className="hb-muted" role="status">
+              Showing failed or unconfirmed deliveries among {records.length} loaded{" "}
+              {records.length === 1 ? "inquiry" : "inquiries"}.
             </p>
-          </>
-        ))}
+          )}
+          <div className="hb-labels hb-lead-grid" aria-hidden="true">
+            <span>From</span>
+            <span>Request</span>
+            <span>Source</span>
+            <span>Received (MT)</span>
+          </div>
+          {!visible.length && (
+            <p className="hb-empty">{review ? "No loaded inquiries need attention." : "No inquiries yet."}</p>
+          )}
+          {visible.map((record) => (
+            <div key={record.id} className="hb-record">
+              <button
+                className="hb-row hb-lead-grid"
+                aria-expanded={expanded === record.id}
+                aria-controls={expanded === record.id ? "detail-" + record.id : undefined}
+                onClick={() => setExpanded(expanded === record.id ? "" : record.id)}
+              >
+                <strong>{record.name}</strong>
+                <span>{labels[record.type]}</span>
+                <span className="hb-muted">{sources[record.source]}</span>
+                <time dateTime={record.submittedAt}>{timestamp.format(new Date(record.submittedAt))}</time>
+                <ChevronDown size={18} />
+              </button>
+              {expanded === record.id && <RecordDetail record={record} />}
+            </div>
+          ))}
+          {response.nextCursor && (
+            <button
+              className="hb-button"
+              disabled={pending}
+              onClick={() => reload(days, response.nextCursor!)}
+            >
+              Load older inquiries
+            </button>
+          )}
+          <p className="hb-footnote">
+            Website inquiries go to <b>{inquiryMailbox}</b>. Reply in the shared Gmail inbox. Admin keeps each
+            submission for 24 months.
+          </p>
+        </>
+      )}
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash, randomUUID } from "node:crypto";
 import { CaptureError, PostHog } from "posthog-node";
-import { hubspotContact } from "./hubspot-contacts";
+import { hubspotConfig, hubspotContact } from "./hubspot-contacts";
 import { visitSchema, type Delivery, type RecordData } from "./leads-core";
 import { inquiryTypes, type Attribution } from "./leads-types";
 
@@ -9,17 +9,6 @@ type Jobs = NonNullable<RecordData["integrations"]>;
 type Result = "ok" | "failed" | "retry";
 const digest = (input: string) => createHash("sha256").update(input).digest("hex");
 const live = () => process.env.VERCEL_ENV === "production" && process.env.HB_DELIVERY_MODE === "live";
-
-function crm() {
-  const token = process.env.HUBSPOT_ACCESS_TOKEN?.trim();
-  const portalId = process.env.HUBSPOT_PORTAL_ID?.trim();
-  if (live() && process.env.HB_HUBSPOT_ENABLED === "true" && token && portalId && /^\d+$/.test(portalId))
-    return {
-      token,
-      portalId,
-      verified: digest(portalId + ":" + token) === process.env.HUBSPOT_SERVICE_FINGERPRINT,
-    };
-}
 
 function analytics() {
   const key = process.env.POSTHOG_PROJECT_TOKEN?.trim();
@@ -78,7 +67,7 @@ const sessionKey = (id: string) => digest("hotbeam/visit/" + id);
 // Snapshot destinations at intake so enabling a provider or changing accounts
 // never replays old requests into a new destination.
 export function integrationsFor(visitId?: string): Jobs | undefined {
-  const hub = crm(),
+  const hub = hubspotConfig(),
     ph = analytics();
   if (!hub && !ph) return;
   const jobs: Jobs = {};
@@ -149,19 +138,19 @@ export async function captureVisit(item: Attribution & { id: string }, now: Date
 // missing contacts, and analytics retries use a stable UUID and timestamp.
 export async function syncIntegrations(record: RecordData, now: Date, send = fetch): Promise<Jobs> {
   const jobs = { ...record.integrations };
-  async function sync<T extends Delivery>(job: T, run?: () => Promise<Result>): Promise<T> {
+  async function sync<T extends Delivery>(job: T, run?: (next: T) => Promise<Result>): Promise<T> {
     if (job.status !== "pending" && !(job.retryAt && job.retryAt <= now.toISOString())) return job;
     const next = { ...job };
     delete next.retryAt;
     if (!run) return { ...next, status: "disabled" };
     next.attempts++;
-    const result = await run().catch(() => "retry");
+    const result = await run(next).catch(() => "retry");
     next.status = result === "ok" ? "delivered" : "failed";
     if (result === "retry" && next.attempts < 5)
       next.retryAt = new Date(now.getTime() + 60000 * [5, 30, 60, 120][next.attempts - 1]).toISOString();
     return next;
   }
-  const hub = crm(),
+  const hub = hubspotConfig(),
     ph = analytics();
   const { hubspot, posthog } = jobs;
   const [contact, event] = await Promise.all([
@@ -169,7 +158,10 @@ export async function syncIntegrations(record: RecordData, now: Date, send = fet
       sync(
         hubspot,
         hub?.portalId === hubspot.portalId && hub
-          ? () => (hub.verified ? hubspotContact(record, hub, send) : Promise.resolve("failed" as const))
+          ? async (next) => {
+              if (!hub.verified) return "failed";
+              return hubspotContact(record, hub, send, (receipt) => Object.assign(next, receipt));
+            }
           : undefined,
       ),
     posthog &&

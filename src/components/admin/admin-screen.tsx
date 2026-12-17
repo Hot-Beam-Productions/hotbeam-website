@@ -7,6 +7,7 @@ import type { ContentSection } from "@/lib/content-types";
 import { useWorkspace } from "./workspace";
 import { ContentEditor } from "./editor";
 import { Inquiries } from "./inquiries";
+import { Dashboard } from "./dashboard";
 import { Resources } from "./resources";
 
 const groups = ["Website", "Production", "Projects", "Equipment", "Settings"];
@@ -124,7 +125,8 @@ export function AdminScreen({ route }: { route: string[] }) {
     if (!editor.canReadInquiries) return <p className="hb-empty">You don’t have access to inquiry data.</p>;
     return <Inquiries key={area} reports={area === "reports"} />;
   }
-  if (!area || area === "login") return <SectionIndex />;
+  if (!area || area === "login") return editor.canReadInquiries ? <Dashboard /> : <SectionIndex />;
+  if (area === "pages") return <SectionIndex />;
   const collection = area === "portfolio" || (area === "rentals" && id !== "settings") ? area : undefined;
   if (collection && !id) return <SectionIndex key={area} collection={collection} />;
   const key = collection ? listings[collection].prefix + id : area === "edit" ? id : area;

@@ -54,7 +54,7 @@ export function ContentEditor({
   const pending = changed || !!busy;
   useUnsavedWarning(pending);
 
-  const home = collection ? "/admin/" + collection : "/admin";
+  const home = collection ? "/admin/" + collection : "/admin/pages";
   const folder = collection === "rentals" ? "Equipment" : collection ? "Projects" : "Pages";
   const title = saved?.label || (collection === "rentals" ? "New rental" : "New project");
   const url = saved?.path || (collection === "rentals" ? "/rentals/" : "/work/") + address(value);

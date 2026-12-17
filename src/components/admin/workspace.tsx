@@ -42,18 +42,24 @@ function Logo() {
 function Masthead({ access, onExit }: { access: Access; onExit: () => void }) {
   const pathname = usePathname();
   const tabs = [
-    ["Pages", "/admin"],
-    ["Projects", "/admin/portfolio"],
-    ["Equipment", "/admin/rentals"],
     ...(access.editor.canReadInquiries
       ? [
+          ["Dashboard", "/admin"],
           ["Inquiries", "/admin/inquiries"],
           ["Reports", "/admin/reports"],
         ]
       : []),
+    ["Pages", "/admin/pages"],
+    ["Projects", "/admin/portfolio"],
+    ["Equipment", "/admin/rentals"],
     ["Resources", "/admin/resources"],
   ];
-  const current = tabs.slice(1).find(([, url]) => pathname.startsWith(url)) || tabs[0];
+  const current =
+    pathname === "/admin" || pathname === "/admin/login"
+      ? tabs[0][1]
+      : (tabs.find(
+          ([, url]) => url !== "/admin" && (pathname === url || pathname.startsWith(url + "/")),
+        )?.[1] ?? "/admin/pages");
   return (
     <header className="hb-mast">
       <div className="hb-wrap">
@@ -69,9 +75,12 @@ function Masthead({ access, onExit }: { access: Access; onExit: () => void }) {
             </button>
           )}
         </div>
-        <nav aria-label="Administration">
+        <nav
+          aria-label="Administration"
+          className={access.editor.canReadInquiries ? "hb-staff-nav" : undefined}
+        >
           {tabs.map(([title, href]) => (
-            <Link key={href} href={href} aria-current={current[1] === href ? "page" : undefined}>
+            <Link key={href} href={href} aria-current={current === href ? "page" : undefined}>
               {title}
             </Link>
           ))}

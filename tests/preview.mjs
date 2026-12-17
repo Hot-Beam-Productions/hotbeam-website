@@ -159,9 +159,24 @@ try {
     .first()
     .waitFor();
   console.log("Passed three inquiry paths, source retention, simulated delivery and admin history.");
+  const requests = [];
+  const observe = (request) => requests.push(new URL(request.url()).pathname);
+  page.on("request", observe);
+  await go("/admin");
+  await page.getByRole("heading", { name: "Business tools" }).waitFor();
+  await page.getByText(/Latest .*inquir/).first().waitFor();
+  assert.equal(await page.locator(".hb-service").count(), 5);
+  assert.equal(await page.locator(".hb-service [data-state=verified]").count(), 0);
+  assert(await page.locator(".hb-delivery dd").filter({ hasText: /simulated/ }).count() > 0);
+  await page.getByRole("link", { name: "Pages", exact: true }).click();
+  await page.getByRole("heading", { name: "Website pages" }).waitFor();
   await go("/admin/reports");
   const searchPanel = page.getByRole("region", { name: "Google Search Console" });
   await searchPanel.waitFor();
+  page.off("request", observe);
+  assert(requests.includes("/api/admin/inquiries/health"));
+  assert(requests.includes("/api/admin/reports"));
+  assert(!requests.includes("/api/admin/inquiries"), "Summary screens should not request the inbox");
   const links = await searchPanel.getByRole("link").evaluateAll((anchors) =>
     anchors.map((a) => ({ href: a.href, target: a.target, rel: a.rel })),
   );

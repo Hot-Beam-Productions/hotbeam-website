@@ -129,6 +129,10 @@ export class LocalLeads {
     ];
     return { ...history(records, now, cursor), report: summarize(days, batches), local: true };
   }
+
+  async report(days: number, now: Date) {
+    return (await this.list(days, "", now)).report;
+  }
 }
 
 export class LiveLeads {
@@ -172,21 +176,23 @@ export class LiveLeads {
     });
   }
 
+  async report(days: number, now: Date) {
+    const stats = await this.db.collection("hbLeadStats").where("date", ">=", since(days, now)).get();
+    return summarize(
+      days,
+      stats.docs.map((d) => d.data()),
+    );
+  }
+
   async list(days: number, cursor: string, now: Date): Promise<InquiryResponse> {
     const db = this.db;
     let query = db.collection(inbox).orderBy("sortKey", "desc");
     if (cursor) query = query.startAfter(cursor);
-    const [requests, stats] = await Promise.all([
-      query.limit(101).get(),
-      db.collection("hbLeadStats").where("date", ">=", since(days, now)).get(),
-    ]);
+    const [requests, report] = await Promise.all([query.limit(101).get(), this.report(days, now)]);
     const rows = requests.docs.map((result) => result.data() as RecordData);
     return {
       ...history(rows, now, cursor),
-      report: summarize(
-        days,
-        stats.docs.map((d) => d.data()),
-      ),
+      report,
       local: false,
     };
   }

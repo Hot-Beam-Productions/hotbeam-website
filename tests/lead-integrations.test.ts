@@ -326,6 +326,96 @@ test("a key changed without reverifying the Hot Beam portal cannot send contacts
   assert.equal(result.hubspot?.status, "failed");
 });
 
+test("HubSpot links exact matches, new contacts and reconciled conflicts without extra requests", async () => {
+  process.env.HB_POSTHOG_ENABLED = "false";
+  const contactId = "9007199254740993";
+  for (const scenario of ["matched", "created", "conflict"]) {
+    const row = queued();
+    const calls: string[] = [];
+    row.integrations = await syncIntegrations(row, now, async (url) => {
+      calls.push(String(url));
+      if (url === auth) return Response.json({ portalId: 87654 });
+      if (String(url).endsWith("/contacts/search")) {
+        if (scenario !== "matched" && calls.length === 2) return Response.json({ total: 0, results: [] });
+        return Response.json({ total: 1, results: [{ id: contactId, properties: { email: submission.email } }] });
+      }
+      if (scenario === "conflict") return new Response(null, { status: 409 });
+      return Response.json({ id: contactId }, { status: 201 });
+    });
+    assert.equal(calls.length, scenario === "matched" ? 2 : scenario === "created" ? 3 : 4);
+    const action = scenario === "created" ? "created" : "matched";
+    assert.deepEqual(row.integrations.hubspot, {
+      portalId: "87654",
+      status: "delivered",
+      attempts: 1,
+      contactId,
+      action,
+    });
+    const dto = historyRecord(row);
+    assert.equal(dto.hubspotContactUrl, "https://app-na2.hubspot.com/contacts/87654/record/0-1/" + contactId);
+    assert.equal(dto.hubspotAction, action);
+    assert(!("contactId" in dto || "portalId" in dto || "integrations" in dto));
+  }
+});
+
+test("malformed and ambiguous HubSpot results never persist contact identifiers", async () => {
+  process.env.HB_POSTHOG_ENABLED = "false";
+  for (const id of ["123?x", "0", "0001", "../2", "1e2", "12345678901234567890", -2, 9.1, 2 ** 53, ["5"]]) {
+    for (const create of [false, true]) {
+      const jobs = await syncIntegrations(queued(), now, async (url) => {
+        if (url === auth) return Response.json({ portalId: 87654 });
+        if (!create) return Response.json({ total: 1, results: [{ id, properties: { email: submission.email } }] });
+        if (String(url).endsWith("/contacts/search")) return Response.json({ total: 0, results: [] });
+        return Response.json({ id }, { status: 201 });
+      });
+      assert(jobs.hubspot && !("contactId" in jobs.hubspot || "action" in jobs.hubspot));
+    }
+  }
+  for (const [total, email] of [[2, submission.email], [1, "different@example.test"]] as const) {
+    const jobs = await syncIntegrations(queued(), now, async (url) =>
+      url === auth
+        ? Response.json({ portalId: 87654 })
+        : Response.json({ total, results: [{ id: "8", properties: { email } }] }),
+    );
+    assert(jobs.hubspot && !("contactId" in jobs.hubspot || "action" in jobs.hubspot));
+  }
+  for (const status of [201, 403, 503]) {
+    const jobs = await syncIntegrations(queued(), now, async (url) => {
+      if (url === auth) return Response.json({ portalId: 87654 });
+      if (String(url).endsWith("/contacts/search")) return Response.json({ total: 0, results: [] });
+      return Response.json({ id: "8", properties: { email: "different@example.test" } }, { status });
+    });
+    assert(jobs.hubspot && !("contactId" in jobs.hubspot || "action" in jobs.hubspot));
+  }
+});
+
+test("inquiry history hides links for changed portals, unverified credentials and invalid job data", () => {
+  const row = queued();
+  const job = row.integrations!.hubspot!;
+  Object.assign(job, { status: "delivered", contactId: "908", action: "matched" });
+  assert(historyRecord(row).hubspotContactUrl);
+  const hidden = () => {
+    const dto = historyRecord(row);
+    assert.equal(dto.hubspotStatus, job.status);
+    assert(!("hubspotContactUrl" in dto || "hubspotAction" in dto));
+  };
+  process.env.HUBSPOT_PORTAL_ID = "87655";
+  process.env.HUBSPOT_SERVICE_FINGERPRINT = createHash("sha256").update("87655:test-credential").digest("hex");
+  hidden();
+  process.env.HUBSPOT_PORTAL_ID = production.HUBSPOT_PORTAL_ID;
+  hidden();
+  resetFixtureSettings();
+  process.env.HB_HUBSPOT_ENABLED = "false";
+  hidden();
+  resetFixtureSettings();
+  for (const overrides of [{ contactId: "908/../1" }, { action: "unknown" }, { status: "failed" }]) {
+    const original = { ...job };
+    Object.assign(job, overrides);
+    hidden();
+    Object.assign(job, original);
+  }
+});
+
 test("retrying a CRM failure does not resend mail, staff texts or analytics", async () => {
   const row = queued();
   row.submittedAt = row.nextAttempt = new Date().toISOString();
@@ -347,7 +437,7 @@ test("retrying a CRM failure does not resend mail, staff texts or analytics", as
         ? new Response(null, { status: 429 })
         : Response.json({ portalId: 87654 });
     if (String(url).endsWith("/contacts/search"))
-      return Response.json({ total: 1, results: [{ properties: { email: submission.email } }] });
+      return Response.json({ total: 1, results: [{ id: "902", properties: { email: submission.email } }] });
     if (url === posthog) return accepted();
     return Response.json({ id: "mail-receipt" });
   };
@@ -362,6 +452,8 @@ test("retrying a CRM failure does not resend mail, staff texts or analytics", as
     row.integrations!.hubspot!.retryAt = row.nextAttempt = new Date().toISOString();
     await deliver(db, row.id, send);
     assert.equal(row.integrations?.hubspot?.status, "delivered");
+    assert.equal(row.integrations?.hubspot?.contactId, "902");
+    assert.equal(historyRecord(row).hubspotAction, "matched");
     assert.equal(row.nextAttempt, null);
     assert.equal(calls.length, 5);
     assert.equal(calls.filter((call) => call === posthog).length, 1);
