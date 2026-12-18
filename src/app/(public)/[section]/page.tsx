@@ -5,17 +5,10 @@ import { marketFor, productionContact, type ProductionPath } from "@/lib/product
 import { Markets } from "@/components/hb/navigation";
 import { Backdrop, More, ServiceLinks, Structured } from "@/components/hb/structure";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
-import type { ServiceCategory } from "@/lib/types";
+import { CatalogMedia } from "@/components/catalog/catalog-media";
+import { referenceOnly } from "@/components/catalog/entries";
 
 type Props = { params: Promise<{ section: string }> };
-const rentalCategories: Partial<Record<ProductionPath, ServiceCategory>> = {
-  production: "staging",
-  "conference-av": "video",
-  "college-concerts": "audio-dj",
-  lasers: "lasers",
-  lighting: "lighting",
-  video: "video",
-};
 
 async function getPage(props: Props) {
   const site = await getSite();
@@ -37,7 +30,11 @@ export default async function Page(props: Props) {
   const credits = p.credits.flatMap((c) =>
     site.work.projects.filter((proj) => proj.slug === c.project).map((project) => ({ ...c, entry: project })),
   );
-  const equipment = site.rentals.items.filter(({ category }) => category === rentalCategories[section]);
+  const equipment = p.featuredRentals.flatMap((slug) =>
+    site.rentals.items.filter((item) => item.slug === slug),
+  );
+  const services = <ServiceLinks site={site} section={section} />;
+  const shortCredits = credits.length > 0 && credits.length <= 2;
   return (
     <main id="main" data-dept={section}>
       <BreadcrumbJsonLd
@@ -97,34 +94,47 @@ export default async function Page(props: Props) {
               </a>
             </p>
           )}
-          <More href={productionContact(section)}>{p.cta}</More>
-          <ServiceLinks site={site} except={section} />
+          {!shortCredits && services}
         </article>
-        {(credits.length > 0 || equipment.length > 0) && (
+        {credits.length > 0 && (
           <aside className="hb-credits">
-            {credits.length > 0 && <h2>{p.creditHeading}</h2>}
-            {credits.map(({ title, linkLabel, entry, href }, i) => (
-              <article key={i}>
-                <h3>
-                  <Link href={"/work/" + entry.slug}>{title || entry.title}</Link>
-                </h3>
-                <p>{entry.description}</p>
-                <More href={href}>{linkLabel}</More>
-              </article>
-            ))}
-            {equipment.length > 0 && (
-              <nav className="hb-equipment-links" aria-label={site.rentals.heading.title}>
-                <h2>{site.rentals.heading.title}</h2>
-                {equipment.map((item) => (
-                  <More key={item.id} href={"/rentals/" + item.slug}>
-                    {item.name}
-                  </More>
-                ))}
-              </nav>
-            )}
+            <h2>{p.creditHeading}</h2>
+            {credits.map(({ title, linkLabel, entry, href }, i) => {
+              const projectPath = "/work/" + entry.slug;
+              const secondary = href && href !== projectPath;
+              // Older pages repeated "View project" under the linked title.
+              const note = !secondary && linkLabel !== "View project" && !entry.description.includes(linkLabel);
+              return (
+                <article key={i}>
+                  <h3>
+                    <More href={projectPath}>{title || entry.title}</More>
+                  </h3>
+                  {note && <span className="hb-credit-note">{linkLabel}</span>}
+                  <p>{entry.description}</p>
+                  {secondary && linkLabel && <More href={href}>{linkLabel}</More>}
+                </article>
+              );
+            })}
+            {shortCredits && services}
           </aside>
         )}
       </div>
+      {equipment.length > 0 && (
+        <nav className="hb-equipment-links" aria-labelledby="featured-rentals">
+          <h2 id="featured-rentals">{site.rentals.heading.title}</h2>
+          <div>
+            {equipment.map((item) => (
+              <More key={item.id} href={"/rentals/" + item.slug}>
+                <CatalogMedia kind="thumb" src={item.imageUrl} alt="" />
+                <span>
+                  {item.name}
+                  {referenceOnly(item) && <small>Reference photo only</small>}
+                </span>
+              </More>
+            ))}
+          </div>
+        </nav>
+      )}
     </main>
   );
 }

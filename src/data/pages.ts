@@ -8,6 +8,12 @@ const foam = "foam-wonderland-denver";
 const fort = "fort-collins-video-wall";
 const oddMob = "odd-mob-fox-boulder";
 
+const unity = "unity-elite-pro-40-fb4";
+const cdj = "alpha-theta-cdj-3000x-professional-dj-multi-player";
+const matrix = "artfox-matrix-hybrid-cmy-460-moving-head";
+const videoWall = "led-video-wall-panel-500mm-2-9mm";
+const processor = "novastar-vx400";
+
 export const home = {
   title: "Full-Service Live Event Production",
   description:
@@ -106,7 +112,7 @@ export const about = {
 const story = (
   project: string,
   title: string,
-  linkLabel = "View project",
+  linkLabel = "",
   href = "/work/" + project,
 ) => ({ project, title, linkLabel, href });
 const scope = (title: string, description: string) => ({ title, description });
@@ -138,6 +144,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Selected concerts",
+    featuredRentals: [] as string[],
     credits: [
       story(fisher, "FISHER at Bloomington Speedway"),
       story(oddMob, "Odd Mob at the Fox Theatre in Boulder"),
@@ -175,6 +182,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Selected corporate work",
+    featuredRentals: [] as string[],
     credits: [
       story(crested, "Mountaintop laser projection", "Crested Butte, Colorado"),
       story(fort, "Corporate LED video wall", "Fort Collins, Colorado"),
@@ -209,6 +217,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Featured festival",
+    featuredRentals: [] as string[],
     credits: [story(foam, "Foam Wonderland Denver")],
     seoTitle: "Music Festival Production & Staging",
     seoDescription:
@@ -244,6 +253,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Selected productions",
+    featuredRentals: [unity, cdj, matrix],
     credits: [
       story(omnom, "OMNOM at Indiana University"),
       story(fisher, "FISHER at Bloomington Speedway"),
@@ -280,6 +290,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Selected laser shows",
+    featuredRentals: [unity, "able-archer-20w-rgb-laser-projector-fb4-integrated"],
     credits: [
       story(vail, "Louis the Child at Dobson Arena"),
       story(foam, "Foam Wonderland Denver"),
@@ -295,7 +306,7 @@ export const pages = {
     description:
       "Hot Beam designs, programs and operates lighting for touring shows, festivals and corporate stages. We work with complete touring systems and house rigs.",
     imageUrl: "/shows/banners/lighting.webp",
-    cta: "Talk to a lighting designer",
+    cta: "Request a proposal",
     heading: "Lighting design & programming",
     sections: [
       scope(
@@ -316,6 +327,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Selected lighting work",
+    featuredRentals: [matrix, "artfox-solar-7-moving-zoom-wash"],
     credits: [
       story(oddMob, "Odd Mob at the Fox Theatre"),
       story("gudfella-hanger-new-orleans", "GUDFELLA at The Hangar in New Orleans"),
@@ -330,7 +342,7 @@ export const pages = {
     description:
       "Hot Beam provides LED video walls, live camera production and playback for concert stages, festivals and conferences.",
     imageUrl: "/shows/banners/led.webp",
-    cta: "Request a video quote",
+    cta: "Request a proposal",
     heading: "Live event video",
     sections: [
       scope(
@@ -351,6 +363,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Selected video work",
+    featuredRentals: [videoWall, processor],
     credits: [
       story(fort, "Corporate LED video wall", "Fort Collins, Colorado"),
       story(omnom, "OMNOM at Indiana University"),
@@ -364,7 +377,7 @@ export const pages = {
     description:
       "Hot Beam provides audiovisual production for conferences, general sessions and company meetings in Denver and throughout Colorado.",
     imageUrl: "/shows/banners/control.webp",
-    cta: "Request an AV proposal",
+    cta: "Request a proposal",
     heading: "General sessions & keynotes",
     sections: [
       scope(
@@ -385,6 +398,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Corporate AV in Colorado",
+    featuredRentals: [videoWall, processor],
     credits: [story(fort, "Corporate LED video wall", "Fort Collins, Colorado")],
     seoTitle: "Denver Conference AV & Keynote Production",
     seoDescription:
@@ -416,6 +430,7 @@ export const pages = {
       ),
     ],
     creditHeading: "Campus concerts",
+    featuredRentals: [cdj, "pioneer-dj-djm-a9-4-channel-professional-mixer"],
     credits: [
       story(omnom, "OMNOM at Indiana University"),
       story("proppa-sae-boulder", "Proppa at the University of Colorado Boulder"),

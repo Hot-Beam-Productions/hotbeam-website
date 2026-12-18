@@ -167,12 +167,19 @@ export default async function ProjectPage(props: Props) {
                 <ChevronRight aria-hidden="true" />
               </Link>
             ))}
-            {specialties.map((key) => (
-              <Link key={key} href={`/${key}`}>
-                {services[key]}
+            {specialties.length === 3 && event ? (
+              <Link href="/production">
+                Production services
                 <ChevronRight aria-hidden="true" />
               </Link>
-            ))}
+            ) : (
+              specialties.map((key) => (
+                <Link key={key} href={`/${key}`}>
+                  {services[key]}
+                  <ChevronRight aria-hidden="true" />
+                </Link>
+              ))
+            )}
           </nav>
         </aside>
       </div>

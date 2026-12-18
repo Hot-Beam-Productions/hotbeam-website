@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -33,6 +33,53 @@ test("each starting page, project and equipment record can round-trip through th
     assert.deepEqual(after.published, published, key);
     assert.equal(after.draft, null);
   }
+  await t.test("service pages inherit only missing rental selections and respect a cleared list", async () => {
+    const { publishedSections } = await import("../src/lib/content-store");
+    const key = "page:production";
+    const defaults = all.find((s) => s.key === key)!.published!;
+    const picks = defaults.featuredRentals as string[];
+    assert.equal(picks.length, 3);
+    // Simulate a published page and an unpublished draft from an older editor.
+    const file = join(folder, ".hotbeam", "content.json");
+    const stored = JSON.parse(readFileSync(file, "utf8"));
+    const legacy = { ...defaults };
+    delete legacy.featuredRentals;
+    stored[key].published = { ...legacy, title: "Custom title" };
+    stored[key].draft = { ...legacy, title: "Private title" };
+    writeFileSync(file, JSON.stringify(stored));
+
+    const read = async () => (await publishedSections()).find((s) => s.key === key)!.published!;
+    let current = (await editorSections()).find((s) => s.key === key)!;
+    assert.deepEqual(current.published, { ...defaults, title: "Custom title" });
+    assert.deepEqual(current.draft, { ...defaults, title: "Private title" });
+    assert.deepEqual(await read(), current.published);
+    const { nonce, ticket } = createPreview(current);
+    assert.deepEqual((await previewSection(nonce, ticket))?.published, current.draft);
+    async function save(featuredRentals?: unknown) {
+      const value = featuredRentals === undefined ? legacy : { ...legacy, featuredRentals };
+      current = await changeSection({ key, action: "save", revision: current.revision, value });
+    }
+    async function publish() {
+      current = await changeSection({ key, action: "publish", revision: current.revision });
+    }
+    await publish();
+    assert.deepEqual((await read()).featuredRentals, picks);
+    await assert.rejects(save([picks[0], picks[0]]), /three different/);
+    await assert.rejects(save([...picks, "novastar-vx400"]), /three different/);
+    await assert.rejects(save(["/rentals/novastar-vx400"]), /rental list/);
+    await assert.rejects(save([null]), /content fields/);
+    await save([""]);
+    await assert.rejects(publish(), /empty rental slots/);
+    const reordered = [picks[2], picks[0]];
+    await save(reordered);
+    await publish();
+    assert.deepEqual((await read()).featuredRentals, reordered);
+    await save([]);
+    await save(); // A still-open legacy editor must preserve the explicit removal.
+    await publish();
+    assert.deepEqual((await read()).featuredRentals, []);
+    assert.deepEqual((await editorSections()).find((s) => s.key === key)?.published?.featuredRentals, []);
+  });
   await t.test("project Instagram links are optional and restricted to posts and reels", async () => {
     const key = "project:fisher-bloomington-speedway";
     const value = { ...all.find((s) => s.key === key)!.published! };

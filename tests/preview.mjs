@@ -200,6 +200,23 @@ try {
   assert.equal(new URL(links[3].href).pathname, "/search-console/index");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   console.log("Passed private Search Console report links.");
+  await go("/admin/edit/page%3Aproduction");
+  const picks = page.locator(".hb-section").filter({ has: page.getByRole("heading", { name: "Featured rentals" }) });
+  await picks.waitFor();
+  const selected = () => picks.locator("select").evaluateAll((fields) => fields.map((field) => field.value));
+  const original = await selected();
+  assert.equal(original.length, 3);
+  assert.equal(original[0], "unity-elite-pro-40-fb4");
+  assert(await picks.locator("select").nth(1).locator('option[value="' + original[0] + '"]').isDisabled());
+  await picks.getByRole("button", { name: "Move down" }).first().click();
+  assert.deepEqual(await selected(), [original[1], original[0], original[2]]);
+  await picks.getByRole("button", { name: "Move up" }).nth(1).click();
+  await picks.getByRole("button", { name: "Remove item" }).last().click();
+  await picks.getByRole("button", { name: "Add equipment" }).click();
+  await picks.locator("select").last().selectOption(original[2]);
+  assert.deepEqual(await selected(), original);
+  assert.equal(await picks.getByRole("button", { name: "Add equipment" }).count(), 0);
+  console.log("Passed featured rental selection, ordering and removal.");
   const key = "project:preview-" + runId;
   const start = admin.sections.find((s) => s.key === "project:omnom-a-sig-indiana-university").published;
   const entry = {
@@ -296,6 +313,15 @@ try {
     );
     await rentals.getByRole("link", { name: "Browse equipment" }).click();
     await page.waitForURL("**/rentals");
+    await go("/production");
+    const gear = page.locator(".hb-equipment-links a");
+    assert.equal(await gear.count(), 3);
+    await checkImageFrames(gear.locator("img"), "contain");
+    await gear.filter({ hasText: "CDJ-3000X" }).click();
+    await page.waitForURL("**/rentals/alpha-theta-cdj-3000x-professional-dj-multi-player");
+    await page.locator("main a.hb-button").click();
+    await page.waitForURL("**/contact?**");
+    assert.match(await page.locator(".hb-model").innerText(), /CDJ-3000X/);
     for (const [section, file] of [
       ["corporate-events", "corporate"],
       ["festivals", "festivals"],

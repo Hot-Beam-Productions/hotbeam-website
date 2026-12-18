@@ -17,6 +17,16 @@ const allowed = (key: string) => (defaults.has(key) || newItem.test(key)) && !re
 
 export class ContentError extends Error {}
 
+// Older service pages have no rental selection. An explicit empty list hides the section.
+function withFeaturedRentals(section: ContentSection): ContentSection {
+  if (!section.key.startsWith("page:")) return section;
+  const fallback = defaults.get(section.key)?.published?.featuredRentals;
+  if (!Array.isArray(fallback)) return section;
+  const fill = (value: Values | null) =>
+    value && value.featuredRentals === undefined ? { ...value, featuredRentals: [...fallback] } : value;
+  return { ...section, published: fill(section.published), draft: fill(section.draft) };
+}
+
 function validatedShape(value: unknown, template: unknown, field = "content"): boolean {
   // A homepage saved before mobile cuts were supported only has a main loop.
   if (field === "mobileVideoUrl" && value === undefined) return true;
@@ -91,6 +101,15 @@ function validate(key: string, value: Values, publishing: boolean) {
   if (key === "brand" && value.url !== origin)
     throw new ContentError("The primary domain is set by the server.");
   if (/\bbunt\b/i.test(JSON.stringify(value))) throw new ContentError("This project is retired.");
+  if (key.startsWith("page:") && Array.isArray(value.featuredRentals)) {
+    const selected = value.featuredRentals.filter(Boolean);
+    if (value.featuredRentals.length > 3 || new Set(selected).size !== selected.length)
+      throw new ContentError("Choose up to three different featured rentals.");
+    if (selected.some((slug) => !newItem.test("rental:" + slug)))
+      throw new ContentError("Choose equipment from the rental list.");
+    if (publishing && selected.length !== value.featuredRentals.length)
+      throw new ContentError("Choose equipment or remove the empty rental slots.");
+  }
   if (newItem.test(key)) {
     if (value.id !== key.split(":")[1] || value.slug !== value.id)
       throw new ContentError("The saved address cannot change.");
@@ -142,7 +161,7 @@ function merge(changes: Changes) {
   for (const [k, s] of Object.entries(changes)) {
     if (!allowed(k)) continue;
     if (!s.published && !s.draft) all.delete(k);
-    else all.set(k, s);
+    else all.set(k, withFeaturedRentals(s));
   }
   return [...all.values()];
 }
@@ -200,20 +219,25 @@ export const editInput = z.object({
 });
 type Edit = z.infer<typeof editInput>;
 function apply(old: ContentSection | undefined, edit: Edit): ContentSection {
-  const { key, revision, action, value } = edit;
-  const current = old ?? defaults.get(key) ?? itemSection(key, null);
+  const { key, revision, action } = edit;
+  const current = withFeaturedRentals(old ?? defaults.get(key) ?? itemSection(key, null));
   if (current.revision !== revision)
     throw new ContentError("Another editor changed this page. Refresh before saving.");
   if (action === "preview") return current;
+  let draft: Values | null = null;
   if (action === "save") {
-    if (!value) throw new ContentError("The draft is missing.");
-    validate(key, value, false);
+    if (!edit.value) throw new ContentError("The draft is missing.");
+    draft = edit.value;
+    // An editor with an older form open must not reset a saved selection.
+    if (key.startsWith("page:") && draft.featuredRentals === undefined) {
+      draft = { ...draft, featuredRentals: (current.draft ?? current.published)?.featuredRentals };
+    }
+    validate(key, draft, false);
   }
   if (action === "publish") {
     if (!current.draft) throw new ContentError("Save your changes first.");
     validate(key, current.draft, true);
   }
-  const draft = action === "save" ? value! : null;
   const published = action === "publish" ? current.draft : current.published;
   const label = newItem.test(key) ? itemSection(key, published ?? draft).label : current.label;
   const updatedAt = new Date().toISOString();
@@ -296,5 +320,5 @@ export async function previewSection(nonce: string, ticket: string) {
       : ((await getDb().collection("hbContent").doc(key).get()).data() as ContentSection)) ??
     defaults.get(key);
   if (!s || s.revision !== rev) return null;
-  return { ...s, published: s.draft ?? s.published };
+  return withFeaturedRentals({ ...s, published: s.draft ?? s.published });
 }

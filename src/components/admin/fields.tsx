@@ -59,6 +59,8 @@ const names: Record<string, string> = {
   reel: "Homepage showreel",
   specs: "Specifications",
   featuredProjects: "Featured projects",
+  featuredRentals: "Featured rentals",
+  linkLabel: "Project note or alternate link text (optional)",
   longDescription: "Full project story",
   partner: "Partner credit",
   href: "Link destination",
@@ -83,7 +85,8 @@ const media = new Set([
   "gallery",
 ]);
 const mediaKeys = new Set([...media, "referencePhoto", "reel", "photoCredit", "instagramPostUrl", "alt"]);
-const repeatable = new Set(["specs", "story", "gallery", "team", "frequentlyRentedTogether"]);
+const repeatable = new Set(["specs", "story", "gallery", "team", "frequentlyRentedTogether", "featuredRentals"]);
+const rentalPickers = new Set(["featuredEquipment", "frequentlyRentedTogether", "featuredRentals"]);
 const privateProjects = new Set([
   "project:private-client-timecoded-light-show-peak-crested-butte",
   "project:fort-collins-video-wall",
@@ -107,6 +110,7 @@ function groupFor(key: string) {
       "principles",
       "specs",
       "frequentlyRentedTogether",
+      "featuredRentals",
       "links",
       "categories",
     ].includes(key)
@@ -123,11 +127,12 @@ type FieldProps = {
   uploading: Props["uploading"];
   sectionKey: string;
   index?: number;
+  selected?: unknown[];
 };
 
-function Picker({ value, change, field, index, sectionKey }: FieldProps) {
+function Picker({ value, change, field, index, sectionKey, selected }: FieldProps) {
   const { sections } = useWorkspace();
-  const prefix = ["featuredEquipment", "frequentlyRentedTogether"].includes(field) ? "rental:" : "project:";
+  const prefix = rentalPickers.has(field) ? "rental:" : "project:";
   const items = sections
     .filter((section) => section.key.startsWith(prefix) && section.key !== sectionKey)
     .map((section) => ({
@@ -148,7 +153,7 @@ function Picker({ value, change, field, index, sectionKey }: FieldProps) {
           <option value={String(value)}>{String(value)} (unavailable)</option>
         )}
         {items.map((item) => (
-          <option key={item.id} value={item.id}>
+          <option key={item.id} value={item.id} disabled={item.id !== value && selected?.includes(item.id)}>
             {item.name}
             {item.listed ? "" : " (unavailable)"}
           </option>
@@ -162,6 +167,7 @@ function Repeating({ items, ...props }: FieldProps & { items: unknown[] }) {
   const { field, change } = props;
   const movable = repeatable.has(field);
   const controls = movable || field === "featuredProjects";
+  const featuredRentals = field === "featuredRentals";
   function move(index: number, direction: number) {
     const next = [...items];
     next.splice(index + direction, 0, ...next.splice(index, 1));
@@ -170,6 +176,11 @@ function Repeating({ items, ...props }: FieldProps & { items: unknown[] }) {
   return (
     <div className="hb-group">
       {["gallery", "featuredProjects"].includes(field) && <h3>{label(field)}</h3>}
+      {featuredRentals && (
+        <p className="hb-muted">
+          Choose up to three rentals in display order. Remove all items to hide this section.
+        </p>
+      )}
       {items.map((item, index) => (
         <div key={index} className="hb-part">
           {isMap(item) ? (
@@ -202,6 +213,7 @@ function Repeating({ items, ...props }: FieldProps & { items: unknown[] }) {
               {...props}
               value={item}
               index={index}
+              selected={featuredRentals ? items : undefined}
               change={(next) => change(items.map((other, i) => (i === index ? next : other)))}
             />
           )}
@@ -231,8 +243,9 @@ function Repeating({ items, ...props }: FieldProps & { items: unknown[] }) {
           )}
         </div>
       ))}
-      {movable && (
+      {movable && (!featuredRentals || items.length < 3) && (
         <button
+          type="button"
           className="hb-button"
           onClick={() =>
             change([
@@ -324,7 +337,7 @@ function Field(props: FieldProps) {
       </fieldset>
     );
   }
-  if (["project", "featuredProjects", "featuredEquipment", "frequentlyRentedTogether"].includes(field)) {
+  if (["project", "featuredProjects"].includes(field) || rentalPickers.has(field)) {
     return <Picker {...props} />;
   }
   if (typeof value === "boolean") {

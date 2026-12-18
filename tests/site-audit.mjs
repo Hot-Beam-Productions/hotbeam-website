@@ -213,12 +213,25 @@ for (const url of urls) {
     assert.equal(structured.find((node) => node["@type"] === "CreativeWork")?.["@id"], url + "#project");
   }
   if (html.includes("data-dept=")) {
+    const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
+    const links = [...main.matchAll(/<a\b[^>]*?href="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(links.filter((href) => href.startsWith("/contact?type=production")).length, 1, path);
+    assert.match(main, />Request a proposal<\/a>/, path);
+    const picks = links.filter((href) => href.startsWith("/rentals/"));
+    assert(picks.length <= 3 && new Set(picks).size === picks.length, path);
+    if (path === "/production") {
+      assert.deepEqual(picks, [
+        "/rentals/unity-elite-pro-40-fb4",
+        "/rentals/alpha-theta-cdj-3000x-professional-dj-multi-player",
+        "/rentals/artfox-matrix-hybrid-cmy-460-moving-head",
+      ]);
+    }
     const service = structured.find((node) => node["@type"] === "Service");
     assert.equal(service?.["@id"], url + "#service");
     assert.equal(service.provider["@id"], org["@id"]);
     for (const credit of service.subjectOf || []) {
       assert(urls.has(credit.url));
-      assert(html.includes('href="' + new URL(credit.url).pathname + '"'));
+      assert.equal(links.filter((href) => href === new URL(credit.url).pathname).length, 1, credit.url);
     }
   }
   assert.doesNotMatch(JSON.stringify(structured), /-reference\.webp|led-panel-500\.webp/);
