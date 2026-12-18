@@ -104,6 +104,12 @@ export function projectMedia(project: Pick<ProjectItem, "mainImageUrl" | "galler
   return [...new Set([project.mainImageUrl, ...project.gallery].filter(usableMedia))];
 }
 
+// Only these edits have matching widescreen posters and no audio track.
+export const highlightPosters = new Map([
+  ["/shows/omnom/highlights.mp4", "/shows/omnom/highlights.webp"],
+  ["/shows/gudfella/highlights.mp4", "/shows/gudfella/highlights.webp"],
+]);
+
 // Pin descriptions to the actual files so a replacement never inherits the old caption.
 const showPhotos: Record<string, string> = {
   "/shows/fisher/bloomington-speedway.webp":
@@ -122,6 +128,14 @@ const showPhotos: Record<string, string> = {
     "Red lasers crossing above the crowd during OMNOM’s set at Indiana University",
   "/shows/omnom/stage.webp":
     "The stage before OMNOM’s set, with a central LED wall, blue light bars and overhead truss",
+  "/shows/omnom/highlights.mp4":
+    "OMNOM at Indiana University, from the crowd, behind the decks and above the stage. Silent video with flashing lights.",
+  "/shows/gudfella/hangar.webp":
+    "Pink and violet lasers framing GUDFELLA on the LED wall at The Hangar in New Orleans",
+  "/shows/gudfella/booth.webp":
+    "Blue spotlights over the audience at The Hangar, seen from behind GUDFELLA’s decks",
+  "/shows/gudfella/highlights.mp4":
+    "GUDFELLA at The Hangar in New Orleans, with moving lights and laser fans above the audience. Silent video with flashing lights.",
   "/shows/odd-mob/fox-theatre.webp":
     "White laser beams over the Fox Theatre crowd, seen from behind the DJ booth at Odd Mob",
   "/shows/odd-mob/audience.webp": "Blue laser beams over the front row at Odd Mob’s Fox Theatre show",

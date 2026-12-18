@@ -44,6 +44,7 @@ export const projectSchema = z.object({
   description: z.string().min(1),
   longDescription: z.string().min(1),
   mainImageUrl: z.string(),
+  listingImageUrl: z.string().optional(),
   gallery: z.array(z.string()),
   featured: z.boolean(),
   order: z.number().int().min(0).optional(),

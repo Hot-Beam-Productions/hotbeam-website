@@ -27,6 +27,7 @@ export const projectTemplate = {
   description: "",
   longDescription: "",
   mainImageUrl: "",
+  listingImageUrl: "",
   gallery: [],
   photoCredit: "",
   instagramPostUrl: "",

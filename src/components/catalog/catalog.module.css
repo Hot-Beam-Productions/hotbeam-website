@@ -294,6 +294,69 @@
   width: 100%;
   max-height: 70vh;
 }
+.highlights {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.highlights video {
+  display: block;
+  aspect-ratio: 2 / 1;
+  height: auto;
+  max-height: none;
+  background: #080b11;
+}
+.player {
+  position: relative;
+}
+.player button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(12px, 2vw, 32px);
+  border: none;
+  background: #080b11 center / cover no-repeat;
+  color: white;
+}
+.player button span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.72em 1em;
+  font: 600 clamp(15px, 1.4vw, 20px) / 1 var(--font-display);
+  text-transform: uppercase;
+  background: #080b11e6;
+  letter-spacing: 0.025em;
+}
+.player button svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+.player button:is(:focus-visible, :hover) span {
+  background: var(--accent);
+}
+.catalog .player button:focus-visible {
+  outline-offset: -4px;
+}
+@media (scripting: enabled) {
+  .player:has(button) video {
+    visibility: hidden;
+  }
+}
+@media (scripting: none) {
+  .player button {
+    display: none;
+  }
+}
+.highlights figcaption {
+  padding-top: 0.65em;
+  font-size: 0.85em;
+  color: var(--muted);
+}
+.highlights ~ .gallery:not(:empty) {
+  grid-row: auto;
+  order: 1;
+}
 .product video {
   height: 100%;
 }

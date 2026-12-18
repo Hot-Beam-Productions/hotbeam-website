@@ -69,6 +69,7 @@ export interface ProjectItem {
   description: string;
   longDescription: string;
   mainImageUrl: string;
+  listingImageUrl?: string;
   gallery: string[];
   featured: boolean;
   order?: number;

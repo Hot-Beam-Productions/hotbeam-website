@@ -141,6 +141,13 @@ for (const url of urls) {
   if (path === "/work/omnom-a-sig-indiana-university") {
     assert(html.includes(origin + "/shows/omnom/indiana-university.webp"));
   }
+  if (path === "/work/gudfella-hanger-new-orleans") {
+    assert(html.includes(origin + "/shows/gudfella/hangar.webp"));
+    assert(html.includes("/shows/gudfella/booth.webp"));
+  }
+  if (path === "/work/gudfella-chi-psi-boulder") {
+    assert(!html.includes("/shows/gudfella/"), "Keep New Orleans media off the Boulder page");
+  }
   if (path === "/work/odd-mob-fox-boulder") {
     assert(html.includes(origin + "/shows/odd-mob/fox-theatre.webp"));
   }
@@ -163,7 +170,11 @@ for (const url of urls) {
       "/work/private-client-timecoded-light-show-peak-crested-butte",
       "/work/foam-wonderland-denver",
       "/work/proppa-sae-boulder",
+      "/work/gudfella-hanger-new-orleans",
     ]);
+    for (const project of data.work.projects.filter((p) => p.featured && p.listingImageUrl)) {
+      assert(html.includes('src="' + project.listingImageUrl + '"'), project.slug + " thumbnail");
+    }
   }
   assert(!html.match(/\bbunt\b|one business day|Denver-based|book now|under construction/i), path);
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, path + " h1");

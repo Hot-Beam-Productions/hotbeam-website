@@ -215,6 +215,7 @@
         "description": "Hot Beam provided stage management for FISHER’s Indiana debut.",
         "longDescription": "Victory Lap Indiana brought FISHER and AYYBO to the speedway for an outdoor concert during homecoming week.",
         "mainImageUrl": "/shows/fisher/bloomington-speedway.webp",
+        "listingImageUrl": "/shows/fisher/cover.webp",
         "gallery": [
           "/shows/fisher/side-stage.webp"
         ],
@@ -243,8 +244,10 @@
         "description": "We led the full production for OMNOM, building the stage around a central LED wall and a canopy of red lasers.",
         "longDescription": "Our crew handled rigging and backline and programmed the lighting, lasers and video. Our audio partner supplied the sound system and engineers.",
         "mainImageUrl": "/shows/omnom/indiana-university.webp",
+        "listingImageUrl": "/shows/omnom/cover.webp",
         "gallery": [
-          "/shows/omnom/stage.webp"
+          "/shows/omnom/stage.webp",
+          "/shows/omnom/highlights.mp4"
         ],
         "featured": true,
         "eventType": "concerts-touring",
@@ -267,6 +270,7 @@
         "description": "We set a 30-minute laser animation to music and projected it from one mountain peak onto another.",
         "longDescription": "A corporate client commissioned the piece for a private event in Crested Butte. We animated their story scene by scene and used timecode to synchronize the projection with the soundtrack.",
         "mainImageUrl": "/shows/crested-butte/projection.webp",
+        "listingImageUrl": "/shows/crested-butte/cover.webp",
         "gallery": [
           "/shows/crested-butte/animation.webp"
         ],
@@ -398,9 +402,13 @@
         ],
         "description": "We designed the lighting and laser layout for GUDFELLA at The Hangar in New Orleans and ran both systems live.",
         "longDescription": "",
-        "mainImageUrl": "",
-        "gallery": [],
-        "featured": false,
+        "mainImageUrl": "/shows/gudfella/hangar.webp",
+        "listingImageUrl": "/shows/gudfella/cover.webp",
+        "gallery": [
+          "/shows/gudfella/booth.webp",
+          "/shows/gudfella/highlights.mp4"
+        ],
+        "featured": true,
         "eventType": "concerts-touring",
         "performer": "GUDFELLA",
         "seoTitle": "GUDFELLA at The Hangar in New Orleans",

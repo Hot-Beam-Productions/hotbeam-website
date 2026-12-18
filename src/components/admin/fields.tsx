@@ -11,6 +11,7 @@ type Props = {
   setValue: (next: Fields) => void;
   sectionKey: string;
   uploading: (pending: boolean) => void;
+  previewListing?: () => void;
 };
 const categories: Record<string, string> = {
   lighting: "Lighting",
@@ -35,6 +36,7 @@ const names: Record<string, string> = {
   order: "Display order",
   cta: "Button text",
   mainImageUrl: "Project photo",
+  listingImageUrl: "Our Work thumbnail",
   imageUrl: "Image",
   photoCredit: "Photographer credit",
   instagramPostUrl: "Instagram post or reel link (optional)",
@@ -71,6 +73,7 @@ const names: Record<string, string> = {
 const hiddenFields = new Set(["id", "slug", "updatedAt", "value"]);
 const media = new Set([
   "mainImageUrl",
+  "listingImageUrl",
   "imageUrl",
   "heroLogo",
   "videoPoster",
@@ -414,10 +417,13 @@ function Field(props: FieldProps) {
   );
 }
 
-export function ContentFields({ value: saved, setValue, sectionKey, uploading }: Props) {
+export function ContentFields({ value: saved, setValue, sectionKey, uploading, previewListing }: Props) {
   const value = { ...saved };
   if (sectionKey === "about") value.showStats ??= false;
-  if (sectionKey.startsWith("project:")) value.instagramPostUrl ??= "";
+  if (sectionKey.startsWith("project:")) {
+    value.instagramPostUrl ??= "";
+    value.listingImageUrl ??= "";
+  }
   const blocks = new Map<string, string[]>();
   for (const key of Object.keys(value)) {
     if (hiddenFields.has(key)) continue;
@@ -448,6 +454,18 @@ export function ContentFields({ value: saved, setValue, sectionKey, uploading }:
                 Upload media you have permission to use. Check the picture, soundtrack and credits before
                 publishing.
               </p>
+            )}
+            {keys.includes("listingImageUrl") && (
+              <div className="hb-actions">
+                <p className="hb-muted">
+                  Our Work uses a 16:9 thumbnail for featured projects. Leave it blank to use the first project photo.
+                </p>
+                {previewListing && (
+                  <button type="button" className="hb-button" onClick={previewListing}>
+                    Preview Our Work
+                  </button>
+                )}
+              </div>
             )}
             {name === "Search preview" && (
               <div className="hb-snippet">

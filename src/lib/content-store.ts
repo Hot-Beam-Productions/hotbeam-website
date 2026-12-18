@@ -22,8 +22,8 @@ function validatedShape(value: unknown, template: unknown, field = "content"): b
   if (field === "mobileVideoUrl" && value === undefined) return true;
   // Older About pages predate the optional company figures display.
   if (field === "showStats" && value === undefined) return true;
-  // Projects published before social galleries have no post link.
-  if (field === "instagramPostUrl" && value === undefined) return true;
+  // Older projects may lack a social link or a dedicated Our Work thumbnail.
+  if ((field === "instagramPostUrl" || field === "listingImageUrl") && value === undefined) return true;
   if (typeof template === "string") {
     if (typeof value !== "string" || value.length > 16000) return false;
     if (field === "href") return /^\/(?![\/\\])[^\s\\]*$/.test(value);
@@ -32,7 +32,9 @@ function validatedShape(value: unknown, template: unknown, field = "content"): b
       return /^https:\/\/(www\.)?instagram\.com\/([\w.]+\/)?(p|reel)\/[\w-]+\/?$/.test(value);
     if (field === "phoneHref") return /^\+?[\d -]{7,24}$/.test(value);
     if (field === "email") return z.email().safeParse(value).success;
-    if (/^(mainImageUrl|imageUrl|videoUrl|mobileVideoUrl|gallery|heroLogo)$/.test(field) && value) {
+    if (/^(mainImageUrl|listingImageUrl|imageUrl|videoUrl|mobileVideoUrl|gallery|heroLogo)$/.test(field) && value) {
+      if (field === "listingImageUrl" && !/\.(?:avif|jpe?g|png|webp)$/i.test(value.split(/[?#]/, 1)[0]))
+        return false;
       if (/["'()<>\\\s]/.test(value)) return false;
       if (/^\/(?!\/)/.test(value)) return true;
       try {

@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { CatalogHeader } from "@/components/catalog/catalog-header";
 import { CatalogMedia } from "@/components/catalog/catalog-media";
-import { eventFor, projectMedia } from "@/components/catalog/entries";
+import { eventFor, projectMedia, usableMedia } from "@/components/catalog/entries";
 import { isSupportedVideoUrl } from "@/lib/media-url";
 import { getSite, pageMeta } from "@/lib/site";
 import styles from "@/components/catalog/catalog.module.css";
@@ -31,7 +31,11 @@ export default async function WorkPage() {
         <section aria-label="Project stories">
           <div className={styles.wrap}>
             {featured.map((project) => {
-              const image = projectMedia(project).find((src) => !isSupportedVideoUrl(src));
+              const thumbnail = project.listingImageUrl;
+              const image =
+                thumbnail && usableMedia(thumbnail) && !isSupportedVideoUrl(thumbnail)
+                  ? thumbnail
+                  : projectMedia(project).find((src) => !isSupportedVideoUrl(src));
               const event = eventFor(project);
               return (
                 <Link href={`/work/${project.slug}`} key={project.id} className={styles.story}>

@@ -319,7 +319,8 @@
   background: linear-gradient(90deg, #080b11 41%, #080b111a 66%);
 }
 .hb-rent .hb-backdrop img {
-  object-position: 50% 62%;
+  object-position: 50% 53%;
+  filter: brightness(1.2);
 }
 .hb-rent p {
   max-width: 46ch;
@@ -363,6 +364,18 @@
 }
 [data-dept="concerts-touring"] .hb-backdrop img {
   object-position: 61% 56%;
+}
+.hb-backdrop img[src^="/shows/banners/load-in."] {
+  object-position: 48% 31%;
+}
+.hb-backdrop img[src^="/shows/banners/laser-design."] {
+  object-position: 50% 72%;
+}
+.hb-backdrop img[src^="/shows/banners/led."] {
+  object-position: 50% 37%;
+}
+.hb-backdrop img[src^="/shows/banners/college."] {
+  object-position: 50% 63%;
 }
 .hb-event-hero {
   display: grid;
@@ -409,6 +422,9 @@
   }
   [data-dept="video"] .hb-backdrop {
     left: 42%;
+  }
+  [data-dept="lasers"] .hb-backdrop {
+    left: 44%;
   }
   [data-dept="conference-av"] .hb-backdrop {
     left: 48%;
@@ -669,8 +685,15 @@
   .hb-banner:before {
     background: linear-gradient(transparent 38%, #070f11c7 74%, #070f11);
   }
+  .hb-rent {
+    padding-top: min(42vw, 220px);
+  }
+  .hb-rent .hb-backdrop,
   .hb-rent:before {
-    background: linear-gradient(90deg, #080b11ed, #080b11ab);
+    height: min(52vw, 275px);
+  }
+  .hb-rent:before {
+    background: linear-gradient(transparent 40%, #080b11e6 78%, #080b11);
   }
   .hb-banner h1 {
     font-size: clamp(29px, 7.6vw, 39px);

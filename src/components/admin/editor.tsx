@@ -82,7 +82,7 @@ export function ContentEditor({
     }
   }
 
-  async function act(action: Action) {
+  async function act(action: Action, previewListing = false) {
     if (busy) return;
     if (action === "discard" && !window.confirm("Discard this draft and any unsaved edits?")) return;
     if (action === "publish") {
@@ -130,7 +130,8 @@ export function ContentEditor({
       } else if (action === "preview") {
         const result = await send("preview");
         if (!result.previewUrl) throw new Error("Could not open the preview. Your draft is saved.");
-        setPreview(result.previewUrl);
+        const url = new URL(result.previewUrl, window.location.origin);
+        setPreview(previewListing ? "/work" + url.search : result.previewUrl);
         if (current?.draft) setNotice("Draft saved.");
       } else {
         const result = await send(action);
@@ -210,6 +211,9 @@ export function ContentEditor({
             setValue(next);
           }}
           sectionKey={saved?.key || base + "new"}
+          previewListing={
+            collection === "portfolio" && value.featured ? () => act("preview", true) : undefined
+          }
           uploading={(uploading) => setBusy(uploading ? "upload" : null)}
         />
       </fieldset>

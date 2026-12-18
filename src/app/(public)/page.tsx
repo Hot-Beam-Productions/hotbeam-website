@@ -74,7 +74,7 @@ export default async function Home() {
         <ServiceLinks site={site} />
       </section>
       <section className="hb-rent" id="equipment-rentals">
-        <Backdrop src="/shows/banners/console.webp" />
+        <Backdrop src="/shows/banners/backline.webp" />
         <h2>{h.rentalHeading}</h2>
         <p>{h.rentalDescription}</p>
         <Link href="/rentals" className="hb-button">

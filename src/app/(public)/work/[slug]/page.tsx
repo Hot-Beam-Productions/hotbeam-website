@@ -4,9 +4,10 @@ import { ChevronRight } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { CatalogHeader } from "@/components/catalog/catalog-header";
 import { Structured } from "@/components/hb/structure";
-import { CatalogMedia } from "@/components/catalog/catalog-media";
+import { CatalogMedia, ShowHighlights } from "@/components/catalog/catalog-media";
 import {
   eventFor,
+  highlightPosters,
   productionInquiry,
   projectImageAlt,
   projectMedia,
@@ -52,6 +53,9 @@ export async function generateMetadata(props: Props) {
 export default async function ProjectPage(props: Props) {
   const { project, brand, work, pages, path, media, image } = await getProject(props);
   const event = eventFor(project);
+  const film = media.find((src) => highlightPosters.has(src));
+  const poster = film && highlightPosters.get(film);
+  const gallery = media.filter((src) => src !== film);
   const story = project.longDescription?.trim();
   const publicClient = project.client && project.client !== "Private corporate client" ? project.client : "";
   const specialties = project.services.filter((service) => ["lasers", "lighting", "video"].includes(service));
@@ -90,6 +94,9 @@ export default async function ProjectPage(props: Props) {
       />
       <CatalogHeader title={project.title} back={{ href: "/work", label: work.heading.label }} />
       <div className={`${styles.wrap} ${styles.split}`}>
+        {film && poster && (
+          <ShowHighlights key={film} src={film} poster={poster} alt={projectImageAlt(project, film)} />
+        )}
         <article className={styles.copy}>
           <h2>{project.location}</h2>
           <p>{project.description}</p>
@@ -98,14 +105,14 @@ export default async function ProjectPage(props: Props) {
             {work.cta}
           </Link>
         </article>
-        {media.length > 0 && (
+        {gallery.length > 0 && (
           <figure className={styles.gallery}>
-            {media.map((src, i) => (
+            {gallery.map((src, i) => (
               <CatalogMedia
                 key={src}
                 src={src}
                 kind="show"
-                priority={i === 0}
+                priority={!film && i === 0}
                 alt={projectImageAlt(project, src, i)}
               />
             ))}

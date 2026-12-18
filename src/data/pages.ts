@@ -218,7 +218,7 @@ export const pages = {
     title: "Production Services",
     description:
       "Hot Beam brings stage design, technical direction and show operations together for concerts, corporate events and festivals.",
-    imageUrl: "/shows/banners/production.webp",
+    imageUrl: "/shows/banners/load-in.webp",
     cta: "Request a proposal",
     heading: "Full-service event production",
     sections: [
@@ -258,7 +258,7 @@ export const pages = {
     title: "Laser Shows & Projection",
     description:
       "We design and operate laser shows for touring artists, festivals and corporate events. Our designers also create original laser animations for large-scale projection.",
-    imageUrl: "/shows/banners/lasers.webp",
+    imageUrl: "/shows/banners/laser-design.webp",
     cta: "Request a proposal",
     heading: "Laser design & programming",
     sections: [
@@ -318,6 +318,7 @@ export const pages = {
     creditHeading: "Selected lighting work",
     credits: [
       story(oddMob, "Odd Mob at the Fox Theatre"),
+      story("gudfella-hanger-new-orleans", "GUDFELLA at The Hangar in New Orleans"),
       story(omnom, "OMNOM at Indiana University"),
     ],
     seoTitle: "Stage Lighting Design & Programming",
@@ -328,7 +329,7 @@ export const pages = {
     title: "LED Video Walls & Cameras",
     description:
       "Hot Beam provides LED video walls, live camera production and playback for concert stages, festivals and conferences.",
-    imageUrl: "/shows/banners/video.webp",
+    imageUrl: "/shows/banners/led.webp",
     cta: "Request a video quote",
     heading: "Live event video",
     sections: [
@@ -362,7 +363,7 @@ export const pages = {
     title: "Conference AV",
     description:
       "Hot Beam provides audiovisual production for conferences, general sessions and company meetings in Denver and throughout Colorado.",
-    imageUrl: "/shows/banners/conference.webp",
+    imageUrl: "/shows/banners/control.webp",
     cta: "Request an AV proposal",
     heading: "General sessions & keynotes",
     sections: [
@@ -393,7 +394,7 @@ export const pages = {
     title: "College Concert Production",
     description:
       "Hot Beam produces concerts for universities, student organizations and fraternities. We manage the technical production directly with the artist and campus.",
-    imageUrl: "/shows/omnom/stage.webp",
+    imageUrl: "/shows/banners/college.webp",
     cta: "Request a proposal",
     heading: "Campus shows",
     sections: [

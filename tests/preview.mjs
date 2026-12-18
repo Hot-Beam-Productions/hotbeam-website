@@ -207,7 +207,7 @@ try {
     id: key.slice(8),
     slug: key.slice(8),
     title: "Test draft " + runId,
-    featured: false,
+    featured: true,
   };
   const upload = await page.request.post(root + "/api/upload", {
     multipart: {
@@ -217,7 +217,7 @@ try {
   assert.equal(upload.status(), 200);
   const { url } = await upload.json();
   assert.match(url, /^\/api\/media\/[0-9a-f-]{36}\.webp$/);
-  entry.mainImageUrl = url;
+  entry.listingImageUrl = url;
   let revision = 0;
   try {
     const save = await send({ action: "save", key, revision, value: entry });
@@ -226,6 +226,11 @@ try {
     assert.equal((await send({ action: "save", key, revision: 0, value: entry })).status(), 409);
     const { previewUrl } = await (await send({ action: "preview", key, revision })).json();
     assert.match(await (await page.request.get(root + previewUrl)).text(), new RegExp(entry.title));
+    const workPreview = root + "/work" + new URL(previewUrl, root).search;
+    const previewHtml = await (await page.request.get(workPreview)).text();
+    assert(previewHtml.includes('src="' + url + '"'), "An editor can preview the private thumbnail");
+    const publicWork = await (await fetch(workPreview)).text();
+    assert(!publicWork.includes(entry.title) && !publicWork.includes(url), "Draft stays off public Our Work");
     assert.equal((await fetch(root + previewUrl)).status, 404, "Preview must require a cookie");
     assert.equal((await page.request.get(root + "/work/" + entry.slug)).status(), 404);
     assert.doesNotMatch(await (await fetch(root + "/sitemap.xml")).text(), new RegExp(entry.slug));
@@ -317,7 +322,7 @@ try {
     );
     assert.equal(await page.locator("main img").count(), 0);
     await go("/work");
-    assert.equal(await page.locator('main a[href^="/work/"]').count(), 6);
+    assert.equal(await page.locator('main a[href^="/work/"]').count(), 7);
     await go("/work/fisher-bloomington-speedway");
     const fisherPhotos = page.locator('main figure img[src*="/shows/fisher/"]');
     assert.equal(await fisherPhotos.count(), 2);
@@ -330,10 +335,23 @@ try {
     );
     assert.equal(await page.locator("main figure img").count(), 2);
     await checkImageFrames(page.locator("main figure img"), "cover");
-    await go("/work/omnom-a-sig-indiana-university");
     const gallery = page.locator("main figure img");
-    assert.equal(await gallery.count(), 2);
-    await checkImageFrames(gallery, "cover");
+    for (const [slug, artist] of [
+      ["omnom-a-sig-indiana-university", "omnom"],
+      ["gudfella-hanger-new-orleans", "gudfella"],
+    ]) {
+      await go("/work/" + slug);
+      assert.equal(await gallery.count(), 2);
+      await checkImageFrames(gallery, "cover");
+      const film = page.locator("main video[controls][playsinline][preload=none]:not([autoplay])");
+      assert.equal(await film.getAttribute("poster"), "/shows/" + artist + "/highlights.webp");
+      assert.equal(await film.getAttribute("src"), "/shows/" + artist + "/highlights.mp4");
+      const bounds = await film.boundingBox();
+      assert(bounds && Math.abs(bounds.width - bounds.height * 2) < 2, artist + " film aspect ratio");
+      await page.getByRole("button", { name: /^Play highlights/ }).click();
+      await page.waitForFunction(() => document.querySelector("main video")?.currentTime > 0);
+      await film.evaluate((video) => video.pause());
+    }
     await go("/work/private-client-timecoded-light-show-peak-crested-butte");
     assert.equal(await gallery.count(), 2);
     await checkImageFrames(gallery, "cover");

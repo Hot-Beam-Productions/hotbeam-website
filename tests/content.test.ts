@@ -109,6 +109,40 @@ test("each starting page, project and equipment record can round-trip through th
     assert.equal(published.published?.showStats, true);
     assert.deepEqual(published.published?.stats, original.stats);
   });
+  await t.test("Our Work thumbnails are optional private drafts and independent of project photos", async () => {
+    const { referencesMedia } = await import("../src/lib/hb-media");
+    const key = "project:omnom-a-sig-indiana-university";
+    let current = (await editorSections()).find((s) => s.key === key)!;
+    const legacy = { ...current.published! };
+    delete legacy.listingImageUrl;
+    const url = "/api/media/132899fc-20a7-487e-b843-b3167ae7f68d.webp";
+    async function save(fields: Record<string, unknown>) {
+      current = await changeSection({
+        key,
+        action: "save",
+        revision: current.revision,
+        value: { ...legacy, ...fields },
+      });
+    }
+    await save({});
+    for (const listingImageUrl of ["https://example.org/photo.webp", "//example.org/bad.jpg", "/clip.mp4?x=.webp"]) {
+      await assert.rejects(save({ listingImageUrl }), /media addresses/);
+    }
+    const listingImageUrl = url + "?v=1#fp=32,50";
+    await save({ listingImageUrl, featured: true });
+    assert.equal(referencesMedia(current.published, url), false);
+    const { nonce, ticket } = createPreview(current);
+    assert.equal((await previewSection(nonce, ticket))?.published?.listingImageUrl, listingImageUrl);
+    current = await changeSection({ key, action: "publish", revision: current.revision });
+    assert.equal(current.published?.mainImageUrl, legacy.mainImageUrl);
+    assert.deepEqual(current.published?.gallery, legacy.gallery);
+    assert.equal(referencesMedia(current.published, url), true);
+    assert.equal(referencesMedia({ ...current.published, hidden: true }, url), false);
+    assert.equal(referencesMedia({ ...current.published, featured: false }, url), false);
+    await save({ listingImageUrl: "" });
+    current = await changeSection({ key, action: "publish", revision: current.revision });
+    assert.equal(referencesMedia(current.published, url), false);
+  });
   await t.test("mobile showreels are optional, validated and only public while published", async () => {
     const { referencesMedia } = await import("../src/lib/hb-media");
     const key = "home";

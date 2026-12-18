@@ -11,6 +11,7 @@ export const mediaCookie = "hb-media";
 const ttl = 900;
 const mediaFields = new Set([
   "mainImageUrl",
+  "listingImageUrl",
   "imageUrl",
   "heroLogo",
   "videoPoster",
@@ -54,7 +55,11 @@ export function referencesMedia(value: unknown, url: string, field = ""): boolea
   if (typeof value === "string") return mediaFields.has(field) && value.split(/[?#]/, 1)[0] === url;
   if (Array.isArray(value)) return value.some((item) => referencesMedia(item, url, field));
   if (!value || typeof value !== "object" || ("hidden" in value && value.hidden)) return false;
-  return Object.entries(value).some(([name, child]) => referencesMedia(child, url, name));
+  return Object.entries(value).some(([name, child]) => {
+    // The Our Work page only renders a thumbnail while the project is featured.
+    if (name === "listingImageUrl" && !("featured" in value && value.featured)) return false;
+    return referencesMedia(child, url, name);
+  });
 }
 
 function mediaType(key: string) {
