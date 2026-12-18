@@ -122,6 +122,8 @@ const showPhotos: Record<string, string> = {
     "White lasers above the courtyard at the University of Colorado Boulder, seen from behind Proppa’s DJ booth",
   "/shows/crested-butte/projection.webp":
     "Violet, red and white laser beams fanning out above the field in Crested Butte",
+  "/shows/crested-butte/ridgeline.webp":
+    "Blue beams frame a red and gold laser animation below the mountain ridge in Crested Butte",
   "/shows/crested-butte/animation.webp":
     "A frame of the laser animation in blue and gold against the trees in Crested Butte",
   "/shows/omnom/indiana-university.webp":

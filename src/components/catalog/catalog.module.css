@@ -275,7 +275,7 @@
   aspect-ratio: 3 / 2;
 }
 /* Keep both edges of the widescreen showreel frames in view. */
-.show:has(img:is([src^="/shows/proppa/"], [src^="/shows/crested-butte/"])) {
+.show:has(img:is([src*="/shows/proppa/"], [src*="/shows/crested-butte/"])) {
   aspect-ratio: 16 / 9;
 }
 @media (min-width: 721px) {

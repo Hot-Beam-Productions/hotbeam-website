@@ -220,6 +220,9 @@
   width: 100%;
   margin-bottom: clamp(20px, 1.9vw, 28px);
 }
+.hb-public img:is([src$="/shows/crested-butte/ridgeline.webp"], [src$="/shows/crested-butte/violet-beams.webp"]) {
+  filter: brightness(1.27) saturate(1.12);
+}
 /* A single show photo sits alongside both credits on wide screens. */
 @media (min-width: 701px) {
   .hb-spread {
