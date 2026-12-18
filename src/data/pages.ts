@@ -227,7 +227,7 @@ export const pages = {
     title: "Production Services",
     description:
       "Hot Beam brings stage design, technical direction and show operations together for concerts, corporate events and festivals.",
-    imageUrl: "/shows/banners/load-in.webp",
+    imageUrl: "/shows/banners/omnom-production.webp",
     cta: "Request a proposal",
     heading: "Full-service event production",
     sections: [

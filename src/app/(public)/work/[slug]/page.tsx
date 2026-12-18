@@ -57,6 +57,8 @@ export default async function ProjectPage(props: Props) {
   const poster = film && highlightPosters.get(film);
   const gallery = media.filter((src) => src !== film);
   const story = project.longDescription?.trim();
+  // Hot Beam's role at Bloomington Speedway was limited to stage management.
+  const credit = project.id === "fisher-bloomington-speedway" ? "contributor" : "creator";
   const publicClient = project.client && project.client !== "Private corporate client" ? project.client : "";
   const specialties = project.services.filter((service) => ["lasers", "lighting", "video"].includes(service));
   // A page can feature the project without describing the entire scope of the show.
@@ -83,7 +85,7 @@ export default async function ProjectPage(props: Props) {
           url: brand.url + path,
           description: project.description,
           contentLocation: { "@type": "Place", name: project.location },
-          creator: { "@id": brand.url + "/#organization" },
+          [credit]: { "@id": brand.url + "/#organization" },
           about: [event?.path || "production", ...specialties].map((slug) => ({
             "@type": "Service",
             "@id": brand.url + "/" + slug + "#service",

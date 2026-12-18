@@ -62,6 +62,7 @@ export default async function Page(props: Props) {
               "@id": site.brand.url + "/work/" + entry.slug + "#project",
               url: site.brand.url + "/work/" + entry.slug,
               name: entry.title,
+              description: entry.description,
             })),
           }),
           provider: { "@id": site.brand.url + "/#organization" },

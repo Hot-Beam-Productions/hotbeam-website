@@ -362,8 +362,8 @@
 [data-dept="concerts-touring"] .hb-backdrop img {
   object-position: 61% 56%;
 }
-.hb-backdrop img[src^="/shows/banners/load-in."] {
-  object-position: 48% 31%;
+.hb-backdrop img[src^="/shows/banners/omnom-production."] {
+  object-position: 50% 43%;
 }
 .hb-backdrop img[src^="/shows/banners/laser-design."] {
   object-position: 50% 72%;
@@ -417,6 +417,7 @@
     left: 26%;
     mask-image: linear-gradient(to right, transparent, black 33%);
   }
+  [data-dept="production"] .hb-backdrop,
   [data-dept="video"] .hb-backdrop {
     left: 42%;
   }

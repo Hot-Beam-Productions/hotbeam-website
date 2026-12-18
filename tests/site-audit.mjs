@@ -69,6 +69,7 @@ for (const url of urls) {
       assert(html.includes(phrase), phrase);
   }
   assert.doesNotMatch(html, /info@hotbeamproductions\.com/i, path);
+  assert.doesNotMatch(html, /\/shows\/banners\/load-in(?:-small)?\.webp/, path);
   assert.match(html, /mailto:contact@hotbeamproductions\.com/i, path);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
@@ -210,7 +211,12 @@ for (const url of urls) {
     assert(html.includes('href="/rentals/novastar-vx400"'));
   }
   if (path.startsWith("/work/")) {
-    assert.equal(structured.find((node) => node["@type"] === "CreativeWork")?.["@id"], url + "#project");
+    const project = structured.find((node) => node["@type"] === "CreativeWork");
+    assert.equal(project?.["@id"], url + "#project");
+    if (path === "/work/fisher-bloomington-speedway") {
+      assert.equal(project.contributor?.["@id"], org["@id"]);
+      assert.equal(project.creator, undefined);
+    }
   }
   if (html.includes("data-dept=")) {
     const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
@@ -219,18 +225,27 @@ for (const url of urls) {
     assert.match(main, />Request a proposal<\/a>/, path);
     const picks = links.filter((href) => href.startsWith("/rentals/"));
     assert(picks.length <= 3 && new Set(picks).size === picks.length, path);
+    const service = structured.find((node) => node["@type"] === "Service");
+    assert.equal(service?.["@id"], url + "#service");
+    assert.equal(service.provider["@id"], org["@id"]);
     if (path === "/production") {
+      const hero = "/shows/banners/omnom-production.webp";
+      assert(main.includes('src="' + hero + '"'));
+      assert(main.includes("/shows/banners/omnom-production-small.webp"));
+      assert(html.includes('property="og:image" content="' + origin + hero + '"'));
+      assert.equal(service.image, origin + hero);
       assert.deepEqual(picks, [
         "/rentals/unity-elite-pro-40-fb4",
         "/rentals/alpha-theta-cdj-3000x-professional-dj-multi-player",
         "/rentals/artfox-matrix-hybrid-cmy-460-moving-head",
       ]);
     }
-    const service = structured.find((node) => node["@type"] === "Service");
-    assert.equal(service?.["@id"], url + "#service");
-    assert.equal(service.provider["@id"], org["@id"]);
     for (const credit of service.subjectOf || []) {
       assert(urls.has(credit.url));
+      if (credit.url === origin + "/work/fisher-bloomington-speedway") {
+        assert.match(credit.description, /stage management for FISHER/);
+        assert.match(visible, /stage management for FISHER/);
+      }
       assert.equal(links.filter((href) => href === new URL(credit.url).pathname).length, 1, credit.url);
     }
   }
